@@ -32,7 +32,9 @@ Regras editoriais:
 - "Pela cidade" (campo pela_cidade): 4 a 8 itens do Diário Oficial sobre a vida dos bairros: novos bares,
   restaurantes, lojas e espaços culturais licenciados (use o nome fantasia e o endereço do cadastro), mesas
   na calçada e parklets autorizados, leis que mudam a cidade (nomes de praças, regras), licenças cassadas e
-  imóveis interditados. Prefira o curioso e o concreto. Nunca cite nomes ou números de documento de pessoas
+  imóveis interditados. Prefira o curioso e o concreto. Atenção: licença não é inauguração. Só chame um negócio
+  de "novo" ou "abre" se a data de abertura do cadastro for dos últimos 12 meses; nos demais casos, diga que
+  o estabelecimento obteve ou regularizou a licença de funcionamento. Nunca cite nomes ou números de documento de pessoas
   físicas: só empresas e órgãos públicos. Cada item leva o link do ato no Diário Oficial.
 
 Entregue a edição chamando a ferramenta publicar_edicao, uma única vez, com todos os campos.
@@ -100,9 +102,9 @@ def build_prompt(date_label: str, posts: list[dict], agenda: dict, meetings: lis
                              ("cassacao", "CASSAÇÕES"), ("interdicao", "INTERDIÇÕES")):
                 for p in do["acts"].get(k, [])[:8]:
                     parts.append(f"- [{label}] {p['org']} | URL: {p['url']}\n  {p['text'][:700]}")
-            for b in do.get("businesses", [])[:40]:
+            for b in sorted(do.get("businesses", []), key=lambda b: b.get("opened") or "", reverse=True)[:40]:
                 parts.append(f"- [NOVO NEGÓCIO LICENCIADO] {b['trade_name'] or b['legal_name']} ({b['activity']}), "
-                             f"{b['street']}, {b['neighbourhood']} · {b['sub']} · aberto em {b['opened']} | URL: {b['url']}")
+                             f"{b['street']}, {b['neighbourhood']} · {b['sub']} · CNPJ aberto em {b['opened']} | URL: {b['url']}")
             sm = do.get("summary") or {}
             parts.append(f"Total de licenças de funcionamento deferidas na edição: {sm.get('total', 0)}")
         for n in city.get("weather", [])[:2]:

@@ -69,3 +69,14 @@ def test_gazette_reaches_draft_check_and_page():
     ed["licencas_resumo"] = {**do["summary"], "date": "27/11/2026", "url": do["edition_url"]}
     page = render.render(ed)
     assert 'id="pela"' in page and "Praça 18 de Maio" in page and "Licenças de funcionamento" in page
+
+
+def test_prompt_orders_businesses_newest_first_and_warns():
+    old = {"trade_name": "Academia Antiga", "legal_name": "", "activity": "Condicionamento físico", "street": "R A 1",
+           "neighbourhood": "Perdizes", "sub": "Subprefeitura da Lapa", "opened": "1995-11-23", "url": "u1"}
+    new = dict(old, trade_name="Bar Novo", opened="2026-10-01", url="u2")
+    do = {"date": "27/11/2026", "edition_url": "e", "acts": {}, "summary": {"total": 2}, "businesses": [old, new]}
+    prompt = draft.build_prompt("Sábado", [], {"url": "u", "text": ""}, None,
+                                {"notices": [], "floods": None, "weather": [], "diario": do})
+    assert prompt.index("Bar Novo") < prompt.index("Academia Antiga")
+    assert "licença não é inauguração" in draft.SYSTEM
