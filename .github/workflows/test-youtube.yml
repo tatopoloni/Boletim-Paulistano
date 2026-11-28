@@ -1,0 +1,15 @@
+# Temporary: checks whether GitHub's servers can fetch audio from a Council YouTube recording.
+name: Test YouTube audio
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -q yt-dlp && sudo apt-get install -y -q ffmpeg > /dev/null
+      - name: Download first 60s of audio
+        run: |
+          yt-dlp -f bestaudio --download-sections "*0-60" -x --audio-format mp3 -o "teste.%(ext)s" "https://www.youtube.com/watch?v=2m1xDIf7Leg" 2>&1 | tail -15
+          ls -la teste.* || echo "NO AUDIO"
+      - name: Video list via channel RSS (no download)
+        run: |
+          curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=2m1xDIf7Leg&format=json" | head -c 400; echo
