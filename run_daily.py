@@ -32,6 +32,9 @@ def gather_diario(today: datetime) -> dict | None:
     licencas = acts.pop("licenca", [])
     return {"date": day.strftime("%d/%m/%Y"), "edition_url": diario.edition_url(day), "acts": acts,
             "summary": diario.licence_summary(licencas),
+            "health": diario.parse_health(pubs),
+            "money": diario.money_summary(diario.parse_contracts(pubs)),
+            "tenders": diario.parse_tenders(pubs),
             "businesses": diario.enrich(diario.licence_companies(licencas))}
 
 
@@ -50,7 +53,9 @@ def gather_city(today: datetime) -> dict:
     if city["diario"]:
         d = city["diario"]
         print(f"gazette {d['date']}: " + ", ".join(f"{k} {len(v)}" for k, v in d["acts"].items())
-              + f", {len(d['businesses'])} street-level businesses")
+              + f", {len(d['businesses'])} street-level businesses, {len(d['health'])} health-inspection businesses, "
+              + f"{d['money']['count']} contracts (R$ {d['money']['total']:,.0f} + ceilings R$ {d['money']['atas_total']:,.0f}), "
+              + f"{len(d['tenders'])} tenders")
     print(f"city: {len(city['notices'])} notices, "
           f"{len((city['floods'] or {}).get('points', []))} flood points yesterday, {len(city['weather'])} CGE bulletins")
     return city
@@ -68,8 +73,12 @@ def main():
         return 0
     edition, problems = draft.draft_edition(label(today), posts, agenda, meetings=meetings, city=city)
     if city.get("diario"):
-        edition["licencas_resumo"] = {**city["diario"]["summary"], "date": city["diario"]["date"],
-                                      "url": city["diario"]["edition_url"]}
+        do = city["diario"]
+        edition["licencas_resumo"] = {**do["summary"], "date": do["date"], "url": do["edition_url"]}
+        # Built by code, not by Claude: names, addresses and amounts exactly as published.
+        edition["vigilancia"] = {"date": do["date"], "url": do["edition_url"], "items": do["health"]}
+        edition["dinheiro_resumo"] = {**do["money"], "date": do["date"], "url": do["edition_url"],
+                                      "tenders": len(do["tenders"])}
     edition.update({
         "date": today.strftime("%Y-%m-%d"),
         "date_label": label(today),

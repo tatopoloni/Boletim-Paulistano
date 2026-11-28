@@ -92,6 +92,19 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .bar{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:6px 0}
 .bar i{display:block;height:12px;background:#007E5E;border-radius:2px}
 .bar b{font-variant-numeric:tabular-nums;font-weight:600}
+.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;border-block:1px solid var(--rule);margin:8px 0 18px}
+.money div{padding:12px 16px 12px 0}.money strong{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.money span{font-size:14px;color:var(--soft)}
+.tbl{overflow-x:auto;margin:0 0 18px}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;font-weight:600;color:var(--soft);padding:6px 10px 6px 0;border-bottom:1px solid var(--ink)}
+.tbl td{padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.tbl .act{display:inline-block;font-size:13px;padding:1px 8px;border-radius:9px;margin:0 4px 4px 0;background:var(--panel)}
+.tbl .act.grave{background:color-mix(in srgb,#d6261c 14%,var(--bg));color:var(--red);font-weight:600}
+.tbl .act.ok{background:color-mix(in srgb,#007E5E 16%,var(--bg));color:light-dark(#00553f,#7fd8b9)}
+.note{font-size:14px;color:var(--soft);margin:0 0 6px;max-width:80ch}
+@media(max-width:600px){.tbl table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0;text-align:left}.stack td.v{text-align:left}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.figs strong{font-size:19px}.figs span{font-size:13px;display:block;line-height:1.35}.figs div{padding-right:8px}nav{gap:0 16px}nav a{padding:8px 0}}
 @media(max-width:860px){.top,.town{grid-template-columns:minmax(0,1fr)}.grid,.how .cols,.city{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.alert .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -154,6 +167,49 @@ def town_html(items: list[dict], lic: dict | None) -> str:
             f'<div class="town"><ul class="city">{lis}</ul>{box}</div></section>')
 
 
+def brl(v, compact=False) -> str:
+    if v is None:
+        return "não informado"
+    if compact and v >= 1e6:
+        return f"R$ {v / 1e6:,.1f} mi".replace(",", "X").replace(".", ",").replace("X", ".")
+    return f"R$ {v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def money_html(items: list[dict], m: dict | None) -> str:
+    if not m and not items:
+        return ""
+    head = table = ""
+    if m:
+        head = (f'<div class="money"><div><strong>{brl(m["total"], True)}</strong><span>em contratos, aditivos e parcerias ({m["count"]} extratos)</span></div>'
+                f'<div><strong>{brl(m["atas_total"], True)}</strong><span>em {m["atas_count"]} atas de registro de preços: teto para compras, não gasto</span></div>'
+                f'<div><strong>{m.get("tenders", 0)}</strong><span>licitações abertas ou autorizadas</span></div></div>')
+        rows = "".join(f'<tr><td>{e(c["org"])}</td><td>{e(c["contractor"] or "—")}</td><td>{e(c["object"][:160] + ("…" if len(c["object"]) > 160 else ""))}</td>'
+                       f'<td class="v"><a href="{e(c["url"])}">{brl(c["value"])}</a></td></tr>' for c in m.get("top", []))
+        if rows:
+            table = ('<div class="tbl"><table class="stack"><thead><tr><th>Órgão</th><th>Contratada</th><th>Objeto</th><th>Valor</th></tr></thead>'
+                     f'<tbody>{rows}</tbody></table></div>')
+    lis = f'<ul class="city">{city_items(items, "Diário Oficial da Cidade")}</ul>' if items else ""
+    date = f" de {e(m['date'])}" if m else ""
+    return (f'<section class="sec" id="dinheiro"><h2>Dinheiro público</h2><p class="note">Contratos e licitações publicados no Diário Oficial{date}. '
+            f'Maiores compromissos do dia:</p>{head}{table}{lis}</section>')
+
+
+def health_html(v: dict | None) -> str:
+    if not v or not v.get("items"):
+        return ""
+    def tag(a):
+        low = a.lower()
+        cls = "ok" if low.startswith("desinterdi") else ("grave" if "estabelecimento" in low or low == "interdição" else "")
+        return f'<span class="act {cls}">{e(a)}</span>'
+    rows = "".join(f'<tr><td><b>{e(i["business"])}</b></td><td>{e(i["address"] or "—")}</td><td>{e(i["unit"])}</td>'
+                   f'<td>{"".join(tag(a) for a in i["actions"])}</td><td><a href="{e(i["url"])}">Ato</a></td></tr>' for i in v["items"])
+    return ('<section class="sec" id="vigilancia"><h2>Fiscalização sanitária</h2>'
+            f'<p class="note">Estabelecimentos citados pela Vigilância Sanitária no Diário Oficial de {e(v["date"])}, com os termos do próprio Diário. '
+            'Desinterdição significa que o local foi liberado. As empresas podem apresentar defesa.</p>'
+            '<div class="tbl"><table class="stack"><thead><tr><th>Estabelecimento</th><th>Endereço</th><th>Região</th><th>Ação</th><th></th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div></section>')
+
+
 def render(ed, alerta: dict | None = None):
     lead = ed["lead"]
     figs = "".join(f'<div><strong>{e(f["value"])}</strong><span>{e(f["label"])}</span></div>' for f in ed.get("figures", []))
@@ -178,6 +234,9 @@ def render(ed, alerta: dict | None = None):
     links = [("hoje", "Hoje"), ("semana", "A semana na Câmara")]
     links += [("pela", "Pela cidade")] if town else []
     links += [("cidade", "Trânsito e chuva")] if city else []
+    money, health = money_html(ed.get("dinheiro", []), ed.get("dinheiro_resumo")), health_html(ed.get("vigilancia"))
+    links += [("dinheiro", "Dinheiro público")] if money else []
+    links += [("vigilancia", "Fiscalização")] if health else []
     links += [("camara", "Câmara"), ("como", "Como é feito")]
     nav = "".join(f'<a href="#{a}">{t}</a>' for a, t in links)
     stripe = "".join(f'<i style="background:{c}"></i>' for c in LINE_COLOURS)
@@ -221,6 +280,8 @@ def render(ed, alerta: dict | None = None):
 </section>
 {town}
 {city}
+{money}
+{health}
 <section class="sec" id="camara">
 <h2>Também na Câmara</h2>
 <div class="grid">{stories}</div>
@@ -229,7 +290,7 @@ def render(ed, alerta: dict | None = None):
 <section class="how" id="como"><div class="wrap">
 <h2 style="font-size:22px;margin:0 0 16px">Como é feito</h2>
 <div class="cols">
-<div><h3>Fontes públicas</h3><p>Câmara Municipal (notícias, agenda e sessões gravadas por nós), avisos da CET, de obras e das subprefeituras, dados de chuva do CGE e atos do Diário Oficial.</p></div>
+<div><h3>Fontes públicas</h3><p>Câmara Municipal (notícias, agenda e sessões gravadas por nós), avisos da CET, de obras e das subprefeituras, dados de chuva do CGE e atos do Diário Oficial (licenças, contratos, fiscalização sanitária).</p></div>
 <div><h3>Rascunho por IA</h3><p>Um modelo de IA lê as fontes, escolhe o que importa e escreve um primeiro rascunho em linguagem direta.</p></div>
 <div><h3>Revisão humana</h3><p>Um editor confere nomes, números e contexto antes de publicar. Cada texto leva o link da fonte original.</p></div>
 </div></div></section>

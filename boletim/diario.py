@@ -153,3 +153,165 @@ def licence_summary(licencas: list[dict]) -> dict:
     by_sub = Counter((p["org"] or "?").replace("Subprefeitura de ", "").replace("Subprefeitura da ", "")
                      .replace("Subprefeitura do ", "").replace("Subprefeitura ", "") for p in licencas)
     return {"total": len(licencas), "by_sub": by_sub.most_common(8)}
+
+
+# ---------- Health inspection (Vigilância Sanitária) ----------
+# Notices list entries as "process / business / [CNPJ] / address / document / date" under headings such as
+# "TERMO DE INTERDIÇÃO DE ESTABELECIMENTO" or "TERMO DE INUTILIZAÇÃO DE PRODUTO". The action label is the
+# gazette's own heading, never a paraphrase: closing a business and seizing a product are different things.
+HEADING = re.compile(r"(TERMO DE [A-ZÀ-Ú ]+?|AUTO DE IMPOSI[ÇC][ÃA]O DE PENALIDADE|AUTO DE INFRA[ÇC][ÃA]O)(?=\s*\d{4}\.\d{4}/)")
+PROCESS = re.compile(r"\b\d{4}\.\d{4}/\d{7}-\d\b")
+ADDRESS = re.compile(r"^(rua|r\.|av\.|avenida|av |estrada|estr\.|pra[çc]a|p[çc]a\.|alameda|al\.|travessa|tv\.|largo|rodovia|viela)", re.I)
+# Company markers must be whole words ("SA" inside "SANTOS" is not "S/A"); trade words may be prefixes.
+BUSINESS_WORDS = re.compile(r"\b(ltda|s/a|s\.a\.?|sa|me|epp|eireli|bar|pet|cia)\b", re.I)
+BUSINESS_PREFIX = re.compile(r"\b(drogaria|farm[áa]cia|mercad|supermerc|padaria|panifica|restaurante|lanchonete|pizzaria|"
+                             r"a[çc]ougue|cl[íi]nica|hospital|com[ée]rcio|distribuidora|hortifruti|pastelaria|sorveteria|"
+                             r"confeitaria|buffet|hotel|escola|creche|academia|odonto|laborat|assoc|instituto|empresa)", re.I)
+
+
+def looks_like_business(name: str, has_cnpj: bool) -> bool:
+    return has_cnpj or bool(BUSINESS_WORDS.search(name) or BUSINESS_PREFIX.search(name))
+
+
+SEVERITY = ["interdição de estabelecimento", "interdição total", "interdição parcial", "interdição", "inutilização",
+            "apreensão", "interdição de produto", "imposição de penalidade", "infração", "desinterdição"]
+
+
+def action_label(heading: str) -> str:
+    label = re.sub(r"^(TERMO|AUTO) DE ", "", heading.strip()).lower()
+    return label[:1].upper() + label[1:]
+
+
+def severity(label: str) -> int:
+    low = label.lower()
+    if low.startswith("desinterdi"):
+        return len(SEVERITY)
+    if "interdi" in low and "produto" in low:
+        return SEVERITY.index("interdição de produto")
+    return next((i for i, k in enumerate(SEVERITY) if k in low), len(SEVERITY) - 1)
+
+
+def parse_health(pubs: list[dict]) -> list[dict]:
+    """One entry per business: name, address, inspection unit, the gazette's own action labels, link."""
+    found: dict[str, dict] = {}
+    for p in pubs:
+        if not re.search(r"vigil[âa]ncia (sanit|em sa[úu]de)|UVIS", p["unit"] or "", re.I):
+            continue
+        text = p["text"]
+        marks = list(HEADING.finditer(text))
+        for i, m in enumerate(marks):
+            section = text[m.end(): marks[i + 1].start() if i + 1 < len(marks) else len(text)]
+            for chunk in PROCESS.split(section)[1:]:
+                fields = [f.strip(" .,;") for f in chunk.split("/") if f.strip(" .,;")]
+                if not fields:
+                    continue
+                name = fields[0]
+                cnpj = CNPJ.search(chunk)
+                if not looks_like_business(name, bool(cnpj)) or len(name) > 90:
+                    continue                      # likely a private individual, or a parsing miss: leave out
+                key = name.lower().rstrip(" .")
+                entry = found.setdefault(key, {"business": name, "address": "", "cnpj": "", "actions": [],
+                                               "unit": re.sub(r"\s*-\s*Vigil.*", "", p["unit"] or ""), "url": p["url"]})
+                entry["address"] = entry["address"] or next((f for f in fields[1:] if ADDRESS.match(f)), "")
+                entry["cnpj"] = entry["cnpj"] or (re.sub(r"\D", "", cnpj.group(1)) if cnpj else "")
+                label = action_label(m.group(1))
+                if label not in entry["actions"]:
+                    entry["actions"].append(label)
+    for e in found.values():
+        e["actions"].sort(key=severity)
+    return sorted(found.values(), key=lambda e: severity(e["actions"][0]))
+
+
+# ---------- Public money: contracts and tenders ----------
+CONTRACT_TYPES = re.compile(r"^(extrato|homologa)", re.I)
+TENDER_TYPES = re.compile(r"^(abertura|despacho autorizat[óo]rio de abertura)", re.I)
+MONEY = re.compile(r"R\$\s*([\d.]+,\d{2})")
+VALUE_LABEL = re.compile(r"(valor (total|global|estimado|anual)[^R]{0,40}|valor da contrata[çc][ãa]o[^R]{0,20}|consumo anual global[^R]{0,10}|"
+                         r"perfazendo o valor de|valor:)\s*R\$\s*([\d.]+,\d{2})", re.I)
+
+
+def brl(s: str) -> float:
+    return float(s.replace(".", "").replace(",", "."))
+
+
+def contract_value(text: str) -> float | None:
+    m = VALUE_LABEL.search(text)
+    if m:
+        return brl(m.group(3))
+    vals = [brl(v) for v in MONEY.findall(text)]
+    return max(vals) if vals else None
+
+
+def first(patterns: list[str], text: str, limit: int = 140) -> str:
+    for rx in patterns:
+        m = re.search(rx, text, re.I | re.S)
+        if m:
+            return re.sub(r"\s+", " ", m.group(1)).strip(" .,:-(–")[:limit].rstrip(" (,–-")
+    return ""
+
+
+def parse_contracts(pubs: list[dict]) -> list[dict]:
+    out = []
+    for p in pubs:
+        if not CONTRACT_TYPES.match(p["type"]) or p["type"].lower().startswith("homolog"):
+            continue
+        t = p["text"]
+        contractor = first([r"CONTRATAD[AO](?: ?/ ?DETENTORA)?:\s*(.+?)(?: - | – |,)?\s*CNPJ",
+                            r"Contratado\(a\)\s+(.+?)\s+Tipo de Pessoa",
+                            r"Nome do Contratado \(entidade parceira\)\s+(.+?)\s+CNPJ"], t, 100)
+        obj = first([r"OBJETO(?: DO ADITAMENTO| DO CONTRATO)?:\s*(.+?)(?:VALOR|DOTA[ÇC][ÃA]O|VIG[ÊE]NCIA|PRAZO|CONSUMO|$)",
+                     r"Objeto do Contrato\s+(.+?)\s+Nome do Contratante",
+                     r"S[íi]ntese \(Texto do Despacho\)\s+(.+?)(?:perfazendo|Data de Publica|$)"], t, 260)
+        contractor = re.sub(r"\s+(e|-)$", "", contractor)
+        if len(obj) < 25:                           # label found but text cut short: take a longer stretch
+            obj = first([r"OBJETO[^:]*:\s*(.{25,260})"], t, 260) or obj
+        low = t.lower()
+        flags = [f for f, rx in (("emergencial", r"emergencia"), ("sem licitação", r"dispensa de licita|inexigibilidade"),
+                                 ("emenda parlamentar", r"emenda parlamentar")) if re.search(rx, low)]
+        if re.search(r"ata de registro de pre", p["type"] + " " + low, re.I):
+            kind = "ata de registro de preços"          # a ceiling for future purchases, not money spent
+        elif re.search(r"aditiv|aditamento", p["type"], re.I):
+            kind = "aditivo"
+        elif "termo de fomento" in low or "termo de colabora" in low:
+            kind = "parceria"
+        else:
+            kind = "contrato"
+        out.append({"org": p["org"], "kind": kind, "contractor": contractor, "object": obj,
+                    "value": contract_value(t), "flags": flags, "url": p["url"]})
+    seen, uniq = set(), []
+    for c in out:                                   # the same extract is sometimes published twice
+        key = (re.sub(r"\W", "", c["contractor"].lower()), c["value"], re.sub(r"\W", "", c["object"].lower())[:50])
+        if key not in seen:
+            seen.add(key)
+            uniq.append(c)
+    return uniq
+
+
+def parse_tenders(pubs: list[dict]) -> list[dict]:
+    out = []
+    for p in pubs:
+        if not TENDER_TYPES.match(p["type"]):
+            continue
+        t = p["text"]
+        out.append({"org": p["org"], "object": first([r"Objeto da licita[çc][ãa]o\s+(.+?)\s+Processo",
+                                                      r"objetivando (?:o |a )?(.+?)(?:, com fundamento|\. |$)"], t, 260),
+                    "session": first([r"Data da sess[ãa]o\s+(\d{2}/\d{2}/\d{4})"], t, 10),
+                    "estimate": contract_value(t), "url": p["url"]})
+    return out
+
+
+def money_summary(contracts: list[dict]) -> dict:
+    """Totals keep real commitments (contracts, extensions, partnerships) apart from price-registration ceilings."""
+    spend = [c for c in contracts if c["value"] and c["kind"] != "ata de registro de preços"]
+    atas = [c for c in contracts if c["value"] and c["kind"] == "ata de registro de preços"]
+    by_org = Counter()
+    for c in spend:
+        by_org[c["org"]] += c["value"]
+    pick = lambda cs: [{k: c[k] for k in ("org", "kind", "contractor", "object", "value", "flags", "url")}
+                       for c in sorted(cs, key=lambda c: c["value"], reverse=True)[:6]]
+    return {"count": len(contracts), "total": round(sum(c["value"] for c in spend), 2),
+            "atas_count": len(atas), "atas_total": round(sum(c["value"] for c in atas), 2),
+            "by_org": [(o, round(v, 2)) for o, v in by_org.most_common(5)],
+            "top": pick(spend), "top_atas": pick(atas)[:3],
+            "flagged": [{k: c[k] for k in ("org", "kind", "contractor", "object", "value", "flags", "url")}
+                        for c in contracts if c["flags"]][:8]}

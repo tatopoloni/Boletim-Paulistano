@@ -34,7 +34,14 @@ Regras editoriais:
   na calçada e parklets autorizados, leis que mudam a cidade (nomes de praças, regras), licenças cassadas e
   imóveis interditados. Prefira o curioso e o concreto. Atenção: licença não é inauguração. Só chame um negócio
   de "novo" ou "abre" se a data de abertura do cadastro for dos últimos 12 meses; nos demais casos, diga que
-  o estabelecimento obteve ou regularizou a licença de funcionamento. Nunca cite nomes ou números de documento de pessoas
+  o estabelecimento obteve ou regularizou a licença de funcionamento.
+- "Dinheiro público" (campo dinheiro): 2 a 4 itens sobre contratos, aditivos e licitações do dia. Escolha o
+  que o leitor precisa saber: valores altos, contratações emergenciais ou sem licitação, prorrogações grandes,
+  compras curiosas, licitações que vão abrir. Use os valores exatamente como estão. "Ata de registro de
+  preços" é um teto para compras futuras, não dinheiro gasto: nunca diga que a Prefeitura "gastou" ou
+  "pagou" esse valor. Contratação sem licitação pode ser legal (dispensa, inexigibilidade): informe, não acuse.
+- Fiscalização sanitária: a lista de estabelecimentos é publicada pelo próprio sistema, com os termos do
+  Diário Oficial. Não escreva itens sobre ela. Nunca cite nomes ou números de documento de pessoas
   físicas: só empresas e órgãos públicos. Cada item leva o link do ato no Diário Oficial.
 
 Entregue a edição chamando a ferramenta publicar_edicao, uma única vez, com todos os campos.
@@ -72,6 +79,13 @@ TOOL = {
                                "title": STR, "body": {"type": "string", "description": "1 a 2 frases"},
                                "where": {"type": "string", "description": "Rua e bairro, ou subprefeitura"},
                                "source_url": STR}}},
+            "dinheiro": {"type": "array", "description": "Itens da seção Dinheiro público", "items": {
+                "type": "object", "required": ["kind", "title", "body", "source_url"],
+                "properties": {"kind": {"type": "string", "enum": ["contrato", "aditivo", "parceria", "licitação", "ata de registro de preços"]},
+                               "title": STR, "body": {"type": "string", "description": "1 a 2 frases"},
+                               "value": {"type": "string", "description": "Valor como no Diário, ex.: R$ 119.390.881,50"},
+                               "org": {"type": "string", "description": "Secretaria ou órgão"},
+                               "source_url": STR}}},
             "agenda": {"type": "array", "items": {
                 "type": "object", "required": ["day", "time", "body", "what", "where", "today"],
                 "properties": {"day": {"type": "string", "description": "ex.: Qua 2"}, "time": {"type": "string", "description": "ex.: 10h"},
@@ -105,6 +119,19 @@ def build_prompt(date_label: str, posts: list[dict], agenda: dict, meetings: lis
             for b in sorted(do.get("businesses", []), key=lambda b: b.get("opened") or "", reverse=True)[:40]:
                 parts.append(f"- [NOVO NEGÓCIO LICENCIADO] {b['trade_name'] or b['legal_name']} ({b['activity']}), "
                              f"{b['street']}, {b['neighbourhood']} · {b['sub']} · CNPJ aberto em {b['opened']} | URL: {b['url']}")
+            mo = do.get("money")
+            if mo:
+                brl = lambda v: f"R$ {v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") if v else "valor não informado"
+                parts.append(f"\n== DINHEIRO PÚBLICO NO DIÁRIO DE {do['date']} ==\n{mo['count']} extratos de contrato; "
+                             f"compromissos (contratos, aditivos, parcerias): {brl(mo['total'])}; "
+                             f"atas de registro de preços (tetos, não gasto): {mo['atas_count']} somando {brl(mo['atas_total'])}")
+                for label, rows in (("MAIORES COMPROMISSOS", mo["top"]), ("MAIORES ATAS (TETO)", mo["top_atas"]),
+                                    ("COM ALERTA", mo["flagged"])):
+                    for c in rows:
+                        parts.append(f"- [{label}] {c['org']} → {c['contractor'] or '?'} | {c['kind']} | {brl(c['value'])} "
+                                     f"| {', '.join(c['flags']) or '-'} | {c['object']} | URL: {c['url']}")
+                for t in do.get("tenders", [])[:12]:
+                    parts.append(f"- [LICITAÇÃO] {t['org']} | sessão {t['session'] or '?'} | {t['object']} | URL: {t['url']}")
             sm = do.get("summary") or {}
             parts.append(f"Total de licenças de funcionamento deferidas na edição: {sm.get('total', 0)}")
         for n in city.get("weather", [])[:2]:
@@ -153,7 +180,7 @@ def check(edition: dict, allowed_urls: set[str]) -> list[str]:
         if key not in edition:
             problems.append(f"missing '{key}'")
     used = ([edition.get("lead", {}).get("source_url")] + [s.get("source_url") for s in edition.get("stories", [])]
-            + [c.get("source_url") for c in edition.get("cidade", []) + edition.get("pela_cidade", [])])
+            + [c.get("source_url") for c in edition.get("cidade", []) + edition.get("pela_cidade", []) + edition.get("dinheiro", [])])
     for u in used:
         if u not in allowed_urls:
             problems.append(f"source URL not in today's material: {u}")
@@ -193,4 +220,7 @@ def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None,
             do = city["diario"]
             allowed |= {do["edition_url"]} | {p["url"] for v in do["acts"].values() for p in v if p.get("url")}
             allowed |= {b["url"] for b in do.get("businesses", [])}
+            mo = do.get("money") or {}
+            allowed |= {c["url"] for c in mo.get("top", []) + mo.get("top_atas", []) + mo.get("flagged", [])}
+            allowed |= {t["url"] for t in do.get("tenders", [])}
     return edition, check(edition, allowed)
