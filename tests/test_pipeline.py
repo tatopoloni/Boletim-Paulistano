@@ -22,7 +22,7 @@ class FakeSession:
 
 class FakeClient:
     def __init__(self, reply):
-        self.messages = SimpleNamespace(create=lambda **kw: SimpleNamespace(content=[SimpleNamespace(text=reply)]))
+        self.messages = SimpleNamespace(create=lambda **kw: SimpleNamespace(content=[SimpleNamespace(type="thinking", thinking="..."), SimpleNamespace(type="text", text=reply)]))
 
 
 def test_fetch_posts_cleans_html():

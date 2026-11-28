@@ -69,6 +69,7 @@ def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None)
         system=SYSTEM,
         messages=[{"role": "user", "content": build_prompt(date_label, posts, agenda)}],
     )
-    edition = parse_json(msg.content[0].text)
+    text = "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "text") == "text")
+    edition = parse_json(text)
     allowed = {p["url"] for p in posts}
     return edition, check(edition, allowed)
