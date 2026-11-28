@@ -1,123 +1,142 @@
 {
-  "date": "2026-11-28",
-  "date_label": "Sábado, 28 de novembro de 2026",
-  "status": "rascunho",
-  "note": "Protótipo. Conteúdo real da Câmara Municipal de 26 a 28/11/2026, rascunhado por IA e ainda não revisado por um editor. Diário Oficial entra na próxima fase.",
   "lead": {
     "kicker": "Orçamento 2027",
-    "title": "Prefeitura quer gastar R$ 146,5 bilhões em 2027, e o Tribunal de Contas aponta lacunas na proposta",
+    "title": "Câmara encerra audiências gerais do Orçamento de 2027; TCM aponta falhas na proposta",
     "body": [
-      "A proposta de orçamento da cidade para o ano que vem (PL 752/2026) prevê R$ 146,5 bilhões, alta de 6,6% sobre o orçamento de 2026. Na quinta (26), a Comissão de Finanças e Orçamento fez a última audiência geral sobre o texto, com a Secretaria de Planejamento, a Fazenda e o Tribunal de Contas do Município.",
-      "O auditor do TCM Luciano Teixeira listou recomendações que o tribunal enviou à comissão: falta o demonstrativo exigido pela Lei de Responsabilidade Fiscal que separa despesas obrigatórias das que podem ser cortadas; ações como a merenda escolar aparecem como \"não regionalizáveis\" quando poderiam ser divididas por região; e não há documento ligando o chamado orçamento climático às metas do PlanClima SP.",
-      "Moradores usaram a audiência para pedir mais dinheiro para saúde mental, políticas para idosos, manutenção urbana e valorização de professores. A maratona continua hoje: a 5ª audiência regional, da Zona Leste, é às 10h no CEU Vila Curuça."
+      "A Comissão de Finanças e Orçamento fez na quinta-feira (26/11) a última audiência pública geral sobre o orçamento de 2027. A proposta da Prefeitura (PL 752/2026) estima a receita da cidade em R$ 146,5 bilhões. O valor é 6,6% maior que o da lei orçamentária de 2026.",
+      "O auditor do Tribunal de Contas do Município, Luciano Teixeira, disse que o órgão enviou à comissão um relatório com apontamentos. Segundo ele, falta o demonstrativo exigido pela Lei de Responsabilidade Fiscal, que separa despesas obrigatórias e discricionárias. Ele também citou a necessidade de regionalizar mais ações, como a alimentação escolar, hoje classificada como \"não regionalizável\". Apontou ainda a falta de detalhamento do orçamento climático e de clareza sobre recursos para obras e conservação do patrimônio.",
+      "Moradores e entidades também falaram. Pediram um programa específico de saúde mental, recomposição salarial para professores da Escola Superior de Música, mais verba para o Conselho Municipal do Idoso e atenção à poda de árvores. Neste sábado (28/11), a comissão faz a audiência regional da zona leste, no CEU Vila Curuça."
     ],
-    "source": "Câmara Municipal de São Paulo",
+    "source": "Rede Câmara SP",
     "source_url": "https://www.saopaulo.sp.leg.br/blog/ultima-audiencia-geral-do-orcamento-2027-debate-transparencia-regionalizacao-e-demandas-da-populacao/"
   },
   "figures": [
     {
       "value": "R$ 146,5 bi",
-      "label": "orçamento proposto para 2027"
-    },
-    {
-      "value": "+6,6%",
-      "label": "sobre o orçamento de 2026"
+      "label": "receita estimada no Orçamento 2027, alta de 6,6% sobre 2026"
     },
     {
       "value": "R$ 481 mi",
-      "label": "dívida da Vivo, segundo a CPI"
+      "label": "dívida da Vivo com o município, segundo o presidente da CPI dos Devedores"
+    },
+    {
+      "value": "26/02/2027",
+      "label": "prazo final para aderir ao programa Fique em Dia"
     }
   ],
   "stories": [
     {
       "kicker": "CPI dos Devedores",
-      "title": "Vivo diz à CPI que não reconhece dívida de R$ 481 milhões com a cidade",
-      "body": "Segundo o presidente da CPI, vereador Sansão Pereira (Republicanos), a operadora deve R$ 481 milhões ao município, dos quais R$ 392 milhões em aberto e R$ 89 milhões parcelados. O diretor financeiro da Vivo, Rodrigo Rossi Monari, afirmou que a empresa não reconhece o débito e que venceu processos de IPTU e de taxa de fiscalização. Sansão também citou a Terra Networks, do mesmo grupo, que deve R$ 407,1 milhões de ISS e está na lista pública de devedores do município.",
+      "title": "Vivo diz não reconhecer dívida de R$ 481 milhões com a Prefeitura",
+      "body": "Em reunião da CPI dos Devedores na quinta-feira (26/11), o diretor financeiro da Vivo, Rodrigo Rossi Monari, disse que a empresa não reconhece o débito, apenas as discussões em curso. Segundo o presidente da CPI, Sansão Pereira (Republicanos), R$ 392 milhões estão em aberto e R$ 89 milhões em parcelamento. Monari afirmou que resta um processo de ISS e que a empresa tem decisões favoráveis. Os vereadores pediram que a Vivo avalie aderir ao Fique em Dia. O diretor se comprometeu apenas a fazer a avaliação.",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/cpi-dos-devedores-vivo-nao-reconhece-divida-tributaria-de-r-481-milhoes/"
+    },
+    {
+      "kicker": "Dívida ativa",
+      "title": "Fique em Dia, reaberto até fevereiro, dá até 95% de desconto em juros e multas",
+      "body": "O programa Fique em Dia foi reaberto em 16 de novembro e vai até 26 de fevereiro de 2027. Quem pagar à vista tem até 95% de desconto em juros e multas. No parcelamento em até 60 vezes, o desconto é de 65% nos juros e 55% nas multas. Em até 120 vezes, é de 45% e 35%. Podem aderir pessoas físicas e empresas com débitos em dívida ativa, como IPTU, ISS e ITBI. Segundo a CPI dos Devedores, houve 2.461 acordos, com R$ 126 milhões em débitos negociados. O atendimento é na sala 214 do Palácio Anchieta.",
       "source_url": "https://www.saopaulo.sp.leg.br/blog/cpi-dos-devedores-vivo-nao-reconhece-divida-tributaria-de-r-481-milhoes/"
     },
     {
       "kicker": "Barulho",
-      "title": "Projeto que muda o PSIU perde o trecho sobre obras e grandes eventos",
-      "body": "Na terceira audiência sobre o PL 403/2026, a Prefeitura apresentou um texto substitutivo que tira do projeto o ruído de obras e de grandes eventos, que devem ganhar leis próprias. O secretário das Subprefeituras, Fabricio Cobra Arbex, disse que a proposta flexibiliza o PSIU, cria blitzes e facilita fechar comércios irregulares, sobretudo nas periferias. Nova audiência na quarta (2), às 13h.",
+      "title": "Projeto sobre PSIU deixa de fora ruído de obras e de grandes eventos",
+      "body": "A Comissão de Política Urbana fez na quinta-feira (26/11) a terceira audiência sobre o PL 403/2026, da Prefeitura, que muda regras de fiscalização de ruído e perturbação do sossego. Um substitutivo retirou do texto o barulho de obras e de grandes eventos, que terão legislação própria. Segundo o secretário das Subprefeituras, Fabricio Cobra Arbex, o projeto prevê blitzes, plantão integrado com a segurança e mais facilidade para fechar estabelecimentos ilegais. Moradores do grupo Silêncio é Lei disseram que a proposta flexibiliza regras. Há nova audiência marcada para 2 de dezembro.",
       "source_url": "https://www.saopaulo.sp.leg.br/blog/poluicao-sonora-e-psiu-camara-retoma-debate-sobre-mudancas-nas-regras-de-fiscalizacao/"
     },
     {
-      "kicker": "Bicicleta",
-      "title": "Comissão cobra ciclovias conectadas, e vereadora diz que licitação para chegar a 1.000 km está lenta",
-      "body": "A Comissão de Trânsito discutiu a malha cicloviária com o Instituto Cordial, que apresentou dados indicando risco maior de ultrapassagens perigosas onde não há ciclovia. A vereadora Renata Falzoni (PSB) lembrou a promessa da gestão de passar de 730 km para 1.000 km e pediu bicicletários em trens e terminais da periferia. O presidente da comissão, Nabil Bonduki (PT), disse que as condições estão abaixo do padrão mínimo.",
+      "kicker": "Arborização",
+      "title": "Câmara faz nova audiência sobre divulgação de poda e corte de árvores",
+      "body": "A Comissão de Política Urbana marcou para quarta-feira (2/12), às 10h, nova audiência sobre o PL 775/2026. O projeto, da Prefeitura, altera a lei de 1990 que obriga o Executivo a divulgar informações sobre poda e corte de árvores. A mudança busca adequar essa divulgação às regras de arborização de 2022. Segundo a Prefeitura, o objetivo é dar transparência e permitir que a população acompanhe as intervenções, sem perder agilidade nos serviços. A administração apresentou um substitutivo nesta semana. É possível participar presencialmente, por videoconferência ou por formulário digital.",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/poda-e-corte-de-arvores-comissao-de-politica-urbana-marca-nova-audiencia-publica-sobre-projeto/"
+    },
+    {
+      "kicker": "Mobilidade",
+      "title": "Comissão pede audiência sobre \"bonde digital\" de R$ 2,8 bilhões no centro",
+      "body": "A Comissão de Trânsito aprovou na quinta-feira (26/11) um pedido de audiência pública sobre o VLE, o \"bonde digital\", na região central. Segundo o presidente da comissão, Nabil Bonduki (PT), o custo é de R$ 2,8 bilhões. Outro requerimento aprovado pede debate sobre um programa federal de tarifa zero e sua viabilidade em São Paulo. A comissão também deu parecer favorável ao PL 87/2024, que cria cursos de primeiros socorros para responsáveis por bebês de até dois anos. Na reunião, a vereadora Renata Falzoni (PSB) disse que a licitação para ampliar as ciclovias de 730 km para 1.000 km está lenta.",
       "source_url": "https://www.saopaulo.sp.leg.br/blog/mobilidade-urbana-comissao-quer-integracao-de-trajetos-na-infraestrutura-cicloviaria-da-capital/"
     },
     {
-      "kicker": "Enchentes",
-      "title": "Vereadores pedem à Prefeitura prazos de piscinões no Campo Limpo e em Itaquera",
-      "body": "A Comissão Extraordinária de Meio Ambiente aprovou pedidos de informação sobre alagamentos. Amanda Paschoal (PSOL) quer novos prazos para o Piscinão do Capão Redondo e para a canalização de córregos na Bacia do Pirajuçara. Alessandro Guedes (PT) pediu dados sobre a drenagem dos lagos do Parque do Carmo e o andamento das obras do Piscinão de Itaquera.",
-      "source_url": "https://www.saopaulo.sp.leg.br/blog/campo-limpo-parque-do-carmo-e-itaquera-comissao-aprova-pedidos-de-informacoes/"
+      "kicker": "Cultura",
+      "title": "Prefeitura propõe Sistema Municipal de Cultura; projeto vai a audiência",
+      "body": "A Comissão de Educação, Cultura e Esportes faz audiência pública na quarta-feira (2/12), às 12h, sobre o PL 817/2026. O projeto, enviado pela Prefeitura no início de novembro, institui o Sistema Municipal de Cultura. Segundo o Executivo, o texto prevê conselho paritário com eleição direta da sociedade civil, plano de cultura aprovado por lei, fundo municipal e sistema de informações culturais. Esses são requisitos para a adesão plena ao Sistema Nacional de Cultura. As inscrições para participação virtual vão até as 17h de 1º de dezembro.",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/proposta-para-criar-o-sistema-municipal-de-cultura-sera-discutida-em-audiencia/"
     },
     {
-      "kicker": "Memória",
-      "title": "Livro reúne 118 entrevistas com ex-vereadores, da ditadura à Máfia dos Fiscais",
-      "body": "\"Vossa Excelência, a Memória\" nasceu do programa de mesmo nome da Rede Câmara SP e traz depoimentos de nomes como Luiza Erundina, Gilberto Kassab e Eduardo Suplicy. Lançamento na quinta (3), às 19h, no Plenário 1º de Maio.",
-      "source_url": "https://www.saopaulo.sp.leg.br/blog/de-prisoes-na-ditadura-a-mafia-dos-fiscais-livro-revela-bastidores-da-politica-paulistana/"
+      "kicker": "Enchentes",
+      "title": "Comissão aprova pedidos de informação sobre alagamentos e piscinões",
+      "body": "A Comissão de Meio Ambiente aprovou na quinta-feira (26/11) pedidos de informação à Prefeitura sobre drenagem. Um deles, da vereadora Amanda Paschoal (PSOL), cobra da Siurb o planejamento contra alagamentos no Campo Limpo. Pergunta pelos novos prazos do Piscinão do Capão Redondo e da canalização de córregos na Bacia do Pirajuçara. Dois requerimentos do presidente da comissão, Alessandro Guedes (PT), tratam da drenagem dos lagos 1 e 2 do Parque do Carmo e do andamento das obras do Piscinão de Itaquera.",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/campo-limpo-parque-do-carmo-e-itaquera-comissao-aprova-pedidos-de-informacoes/"
     }
   ],
   "agenda": [
     {
       "day": "Sáb 28",
       "time": "10h",
-      "body": "Comissão de Finanças e Orçamento",
-      "what": "Orçamento 2027: audiência regional da Zona Leste",
-      "where": "CEU Vila Curuça, Av. Marechal Tito, 3.452",
+      "body": "Audiência regional da zona leste sobre a proposta de orçamento da cidade para 2027 (PL 752/2026).",
+      "what": "Audiência pública do Orçamento 2027 – Leste",
+      "where": "CEU Vila Curuça Irene Ramalho, Av. Marechal Tito, 3.452",
       "today": true
     },
     {
-      "day": "Seg 30",
-      "time": "",
-      "body": "Celeg",
-      "what": "Simpósio do Dia do Procurador Legislativo",
-      "where": "Câmara Municipal"
+      "day": "Sáb 28",
+      "time": "10h",
+      "body": "Visitas monitoradas ao Palácio Anchieta, exposições, espaço de leitura e feira de artesanato. Entrada gratuita.",
+      "what": "Câmara Aberta",
+      "where": "Câmara Municipal, Viaduto Jacareí, 100, Bela Vista",
+      "today": true
     },
     {
       "day": "Qua 2",
       "time": "10h",
-      "body": "Comissão de Política Urbana",
-      "what": "PL 775/2026: regras para divulgar poda e corte de árvores",
-      "where": "Salão Nobre e online"
+      "body": "Debate sobre o PL 775/2026, que trata da divulgação de poda e corte de árvores.",
+      "what": "Audiência pública sobre poda e corte de árvores",
+      "where": "Salão Nobre (8º andar) e transmissão online",
+      "today": false
     },
     {
       "day": "Qua 2",
       "time": "12h",
-      "body": "Comissão de Educação e Cultura",
-      "what": "PL 817/2026: cria o Sistema Municipal de Cultura",
-      "where": "Salão Nobre e online · inscrições até 17h de 1/12"
+      "body": "Debate sobre o PL 817/2026, que institui o Sistema Municipal de Cultura.",
+      "what": "Audiência pública sobre o Sistema Municipal de Cultura",
+      "where": "Salão Nobre (8º andar) e transmissão online",
+      "today": false
     },
     {
       "day": "Qua 2",
       "time": "13h",
-      "body": "Comissão de Política Urbana",
-      "what": "PL 403/2026: zoneamento, MEI e barulho (PSIU)",
-      "where": "Salão Nobre e online"
+      "body": "Nova audiência sobre o PL 403/2026, que muda regras de fiscalização de ruído e do PSIU.",
+      "what": "Audiência pública sobre poluição sonora",
+      "where": "Local não informado na agenda",
+      "today": false
     },
     {
       "day": "Qua 2",
       "time": "19h",
-      "body": "Comissão de Trânsito",
-      "what": "Congonhas: flexibilização do horário de voos e impactos no entorno",
-      "where": "Câmara Municipal e online"
+      "body": "Debate sobre flexibilização do horário, previsões da lei municipal e redução de impactos do aeroporto.",
+      "what": "Audiência pública sobre o Aeroporto de Congonhas",
+      "where": "Local não informado na agenda",
+      "today": false
     },
     {
       "day": "Qui 3",
       "time": "19h",
-      "body": "Presidência",
-      "what": "Lançamento do livro \"Vossa Excelência, a Memória\"",
-      "where": "Plenário 1º de Maio"
+      "body": "Lançamento do livro com 118 entrevistas de ex-vereadores e vereadores da Câmara paulistana.",
+      "what": "Livro \"Vossa Excelência, a Memória\"",
+      "where": "Plenário 1º de Maio, Viaduto Jacareí, 100, 1º andar",
+      "today": false
     },
     {
       "day": "Sex 4",
       "time": "15h",
-      "body": "Comissão da Criança e do Adolescente",
-      "what": "PL 7/2025, de Lucas Pavanato (PL): proíbe tratamentos hormonais e cirurgias de mudança de gênero em menores de 18 anos",
-      "where": "Salão Nobre"
+      "body": "Debate sobre o PL 7/2025, do vereador Lucas Pavanato (PL), que proíbe a realização ou o custeio de tratamentos hormonais e cirúrgicos de mudança de gênero em menores de 18 anos no município.",
+      "what": "Audiência pública sobre o PL 7/2025",
+      "where": "Salão Nobre (8º andar) e transmissão online",
+      "today": false
     }
   ],
-  "agenda_source_url": "https://www.saopaulo.sp.leg.br/audienciaspublicas/"
+  "date": "2026-11-28",
+  "date_label": "Sábado, 28 de novembro de 2026",
+  "status": "publicado",
+  "agenda_source_url": "https://www.saopaulo.sp.leg.br/audienciaspublicas/",
+  "checks": []
 }
