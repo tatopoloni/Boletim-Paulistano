@@ -9,21 +9,19 @@ jobs:
       - run: |
           mkdir s && cd s
           get() { curl -sL -m 40 -A "Mozilla/5.0 (Macintosh) BoletimPaulistano" -o "$1" "$2"; echo "$1 $(wc -c < "$1")"; }
-          get cet_home.html "https://prefeitura.sp.gov.br/web/secretaria_executiva_de_transporte_e_mobilidade_urbana/home"
-          get obras_home.html "https://prefeitura.sp.gov.br/web/obras"
-          get subpref_home.html "https://prefeitura.sp.gov.br/web/subprefeituras"
-          get cge_alag.html "https://www.cgesp.org/v3/alagamentos.jsp"
-          get cge_home.html "https://www.cgesp.org/v3/"
-          for f in cet_home obras_home subpref_home; do
-            grep -oE 'href="[^"]*(noticias|/w/)[^"]*"' $f.html | sed 's/href="//;s/"$//' | sort -u > ${f}_links.txt
-          done
-          L=$(grep -iE 'noticias' cet_home_links.txt | head -1)
-          case "$L" in http*) ;; *) L="https://prefeitura.sp.gov.br$L";; esac
-          get cet_list.html "$L"
-          A=$(grep -iE 'interdit|bloque|obras' cet_home_links.txt | head -1)
-          case "$A" in http*) ;; *) A="https://prefeitura.sp.gov.br$A";; esac
-          get cet_article.html "$A"
-          grep -oE '[a-zA-Z0-9_/.-]*\.jsp[^"'"'"' ]*' cge_alag.html cge_home.html | sort -u > cge_endpoints.txt
+          P=https://prefeitura.sp.gov.br/web
+          get cet_list.html "$P/secretaria_executiva_de_transporte_e_mobilidade_urbana/noticias"
+          get obras_list.html "$P/obras/noticias"
+          get subpref_list.html "$P/subprefeituras/noticias"
+          get cet_art1.html "$P/secretaria_executiva_de_transporte_e_mobilidade_urbana/w/cet-realiza-interdi%C3%A7%C3%B5es-na-regi%C3%A3o-central-para-o-festival-consci%C3%AAncia-negra"
+          get cet_art2.html "$P/secretaria_executiva_de_transporte_e_mobilidade_urbana/w/confira-as-mudan%C3%A7as-no-tr%C3%A2nsito-para-corridas-de-rua-neste-domingo"
+          A=$(grep -oE 'href="https://prefeitura.sp.gov.br/web/obras/w/[^"]+"' obras_list.html | grep -viE 'acesso|atas|quadro' | head -1 | sed 's/href="//;s/"$//'); echo "obras article: $A"; get obras_art.html "$A"
+          C=https://www.cgesp.org/v3
+          get cge_rss.xml "$C/feed_rss.jsp"
+          get cge_noticias.html "$C/noticias.jsp"
+          get cge_noticia.html "$C/noticias.jsp?id=56561"
+          get cge_alertas.html "$C/mapas.jsp?arq=alertas"
+          for d in 18/11/2026 24/02/2026 25/01/2026 08/01/2026; do get "cge_alag_$(echo $d | tr / -).html" "$C/alagamentos.jsp?dataBusca=$d"; done
           ls -la
       - name: Push samples branch
         run: |
