@@ -40,6 +40,12 @@ Regras editoriais:
   compras curiosas, licitações que vão abrir. Use os valores exatamente como estão. "Ata de registro de
   preços" é um teto para compras futuras, não dinheiro gasto: nunca diga que a Prefeitura "gastou" ou
   "pagou" esse valor. Contratação sem licitação pode ser legal (dispensa, inexigibilidade): informe, não acuse.
+- Comunicados da Prefeitura: são material de divulgação oficial, não reportagem. Use só os que trazem decisão,
+  dinheiro, prazo, obra ou serviço que muda a vida do morador; ignore eventos promocionais e cerimônias. Atribua
+  sempre ("segundo a Prefeitura", "a Prefeitura anunciou"), use "source": "Prefeitura (comunicado oficial)" e o
+  link do comunicado em source_url. Se houver um ato do Diário Oficial que de fato corresponde ao anúncio
+  (decreto, contrato, licitação), cite o que o ato diz (valor, empresa, prazo) e ponha o link dele em doc_url.
+  Se nenhum ato corresponder, não diga que o ato não existe: no máximo, que ele não aparece na edição do dia.
 - Fiscalização sanitária: a lista de estabelecimentos é publicada pelo próprio sistema, com os termos do
   Diário Oficial. Não escreva itens sobre ela. Nunca cite nomes ou números de documento de pessoas
   físicas: só empresas e órgãos públicos. Cada item leva o link do ato no Diário Oficial.
@@ -64,7 +70,8 @@ TOOL = {
             "stories": {"type": "array", "description": "3 a 6 notícias de 60 a 90 palavras", "items": {
                 "type": "object", "required": ["kicker", "title", "body", "source_url"],
                 "properties": {"kicker": STR, "title": STR, "body": STR, "source_url": STR,
-                               "source": {"type": "string", "description": "Câmara Municipal ou Transcrição da reunião"}}}},
+                               "source": {"type": "string", "description": "Câmara Municipal, Transcrição da reunião ou Prefeitura (comunicado oficial)"},
+                               "doc_url": {"type": "string", "description": "Link do ato do Diário Oficial que confirma o anúncio, se houver"}}}},
             "cidade": {"type": "array", "description": "Avisos da seção Na cidade", "items": {
                 "type": "object", "required": ["kind", "title", "body", "source_url"],
                 "properties": {"kind": {"type": "string", "enum": ["interdição", "obra", "zeladoria", "alagamento", "tempo", "outro"]},
@@ -145,6 +152,13 @@ def build_prompt(date_label: str, posts: list[dict], agenda: dict, meetings: lis
                 parts.append("Decisões:\n" + "\n".join(f"- {d}" for d in m["decisions"]))
             if m.get("quotes"):
                 parts.append("Falas verificadas:\n" + "\n".join(f'- {q["speaker"]} [{q["t"]}]: "{q["text"]}"' for q in m["quotes"]))
+    for a in (city or {}).get("prefeitura", []):
+        if a is (city or {}).get("prefeitura", [])[0]:
+            parts.append("\n== PREFEITURA: COMUNICADOS OFICIAIS (últimas 48h) ==")
+        parts.append(f"\n--- {a['title']}\nURL: {a['url']}\nPublicado: {a['published']}\n{a['summary']}\n{a['text'][:1800]}")
+        for r in a.get("related", []):
+            parts.append(f"  ATO POSSIVELMENTE RELACIONADO NO DIÁRIO ({r['type']}, {r['org']}; termos em comum: "
+                         f"{', '.join(r['matched'])}) | URL: {r['url']}\n  ...{r['snippet']}...")
     parts.append("\n== NOTÍCIAS DA CÂMARA (últimas 48h) ==")
     for p in posts:
         parts.append(f"\n--- {p['title']}\nURL: {p['url']}\nData: {p['date']}\n{p['text']}")
@@ -180,7 +194,8 @@ def check(edition: dict, allowed_urls: set[str]) -> list[str]:
         if key not in edition:
             problems.append(f"missing '{key}'")
     used = ([edition.get("lead", {}).get("source_url")] + [s.get("source_url") for s in edition.get("stories", [])]
-            + [c.get("source_url") for c in edition.get("cidade", []) + edition.get("pela_cidade", []) + edition.get("dinheiro", [])])
+            + [c.get("source_url") for c in edition.get("cidade", []) + edition.get("pela_cidade", []) + edition.get("dinheiro", [])]
+            + [s["doc_url"] for s in edition.get("stories", []) if s.get("doc_url")])
     for u in used:
         if u not in allowed_urls:
             problems.append(f"source URL not in today's material: {u}")
@@ -213,7 +228,8 @@ def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None,
         raise RuntimeError(f"no usable edition after retry: {last_error}")
     allowed = {p["url"] for p in posts} | {m["transcript_url"] for m in (meetings or [])}
     if city:
-        allowed |= {n["url"] for n in city.get("notices", []) + city.get("weather", [])}
+        allowed |= {n["url"] for n in city.get("notices", []) + city.get("weather", []) + city.get("prefeitura", [])}
+        allowed |= {r["url"] for a in city.get("prefeitura", []) for r in a.get("related", [])}
         if city.get("floods"):
             allowed.add(city["floods"]["url"])
         if city.get("diario"):

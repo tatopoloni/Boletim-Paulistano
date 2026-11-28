@@ -315,3 +315,36 @@ def money_summary(contracts: list[dict]) -> dict:
             "top": pick(spend), "top_atas": pick(atas)[:3],
             "flagged": [{k: c[k] for k in ("org", "kind", "contractor", "object", "value", "flags", "url")}
                         for c in contracts if c["flags"]][:8]}
+
+
+# ---------- Linking announcements to the gazette ----------
+STOP = set("""prefeitura paulo cidade municipal secretaria programa projeto pessoas moradores região regiao
+servicos serviços atendimento através atraves também tambem durante segundo partir sobre entre ainda
+milhões milhoes bilhões bilhoes unidade unidades realiza realizou novembro dezembro janeiro outubro""".split())
+
+
+def key_terms(text: str) -> set[str]:
+    """Distinctive terms: proper-name runs and long uncommon words, plus R$ figures."""
+    names = {m.lower() for m in re.findall(r"(?:[A-ZÀ-Ú][\wÀ-ú]+(?:\s+(?:d[aeo]s?\s+)?[A-ZÀ-Ú][\wÀ-ú]+)+)", text)}
+    words = {w for w in re.findall(r"[a-zà-ú]{8,}", text.lower()) if w not in STOP}
+    money = set(re.findall(r"R\$\s*[\d.,]+\s*(?:mil|milh[õo]es|bilh[õo]es)?", text))
+    return {t for t in names | words | money if t.lower() not in STOP and "são paulo" not in t.lower()}
+
+
+def related_acts(announcement: dict, pubs: list[dict], k: int = 3) -> list[dict]:
+    """Gazette acts that share at least two distinctive terms with an announcement (one a proper name or figure)."""
+    terms = key_terms(announcement["title"] + ". " + announcement.get("summary", "") + ". " + announcement.get("text", "")[:1500])
+    strong = {t for t in terms if " " in t or t.startswith("R$")}
+    scored = []
+    for p in pubs:
+        low = p["text"].lower()
+        hits = {t for t in terms if t.lower() in low}
+        if len(hits) >= 2 and hits & strong:
+            scored.append((len(hits & strong) * 3 + len(hits), sorted(hits), p))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    out = []
+    for score, hits, p in scored[:k]:
+        i = p["text"].lower().find(sorted(hits, key=len, reverse=True)[0].lower())
+        out.append({"type": p["type"], "org": p["org"], "url": p["url"], "matched": hits[:6],
+                    "snippet": p["text"][max(0, i - 200): i + 400]})
+    return out

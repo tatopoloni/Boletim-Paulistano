@@ -89,6 +89,36 @@ def fetch_notices(hours: int = 48, per_section: int = 15, session=requests) -> l
     return sorted(out, key=lambda a: a["published"], reverse=True)
 
 
+# ---------- Prefeitura (central press office) ----------
+
+PREF_PAGES = ["https://prefeitura.sp.gov.br/noticias", "https://prefeitura.sp.gov.br/"]
+PREF_SKIP = re.compile(r"agenda-do-prefeito|acesso|lgpd|ouvidoria|servicos")
+
+
+def fetch_prefeitura(hours: int = 48, limit: int = 25, session=requests) -> list[dict]:
+    """Official announcements from the Prefeitura's central news page, last `hours` hours."""
+    cutoff = datetime.now(BRT) - timedelta(hours=hours)
+    urls = []
+    for page_url in PREF_PAGES:
+        try:
+            page = session.get(page_url, headers=HEADERS, timeout=40).text
+        except requests.RequestException as err:
+            print(f"could not list {page_url}: {err}")
+            continue
+        urls += [u for u in re.findall(r'href="(https://prefeitura\.sp\.gov\.br/w/[^"#?]+)"', page)
+                 if not PREF_SKIP.search(u.split("/w/")[1].lower())]
+    out = []
+    for url in list(dict.fromkeys(urls))[:limit]:
+        try:
+            art = parse_article(session.get(url, headers=HEADERS, timeout=40).text, url)
+        except requests.RequestException:
+            continue
+        if art and datetime.fromisoformat(art["published"]) >= cutoff:
+            art["source"] = "Prefeitura (comunicado oficial)"
+            out.append(art)
+    return sorted(out, key=lambda a: a["published"], reverse=True)
+
+
 # ---------- CGE flooding ----------
 
 TOKEN = re.compile(

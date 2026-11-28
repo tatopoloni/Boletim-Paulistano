@@ -258,7 +258,9 @@ def render(ed, alerta: dict | None = None):
     stories = "".join(
         f'<article class="s"><p class="kick">{e(s["kicker"])}</p><h3>{e(s["title"])}</h3>'
         f'<div class="serif"><p>{e(s["body"])}</p></div>'
-        f'<a class="src" href="{e(s["source_url"])}">Fonte: {e(s.get("source") or "Câmara Municipal")}</a></article>'
+        f'<a class="src" href="{e(s["source_url"])}">Fonte: {e(s.get("source") or "Câmara Municipal")}</a>'
+        + (f' · <a class="src" href="{e(s["doc_url"])}">Ato no Diário Oficial</a>' if s.get("doc_url") else "")
+        + '</article>'
         for s in ed.get("stories", [])
     )
     town, city = town_html(ed.get("pela_cidade", []), ed.get("licencas_resumo")), city_html(ed.get("cidade", []))
@@ -268,7 +270,7 @@ def render(ed, alerta: dict | None = None):
     money, health = money_html(ed.get("dinheiro", []), ed.get("dinheiro_resumo")), health_html(ed.get("vigilancia"))
     links += [("dinheiro", "Dinheiro público")] if money else []
     links += [("vigilancia", "Fiscalização")] if health else []
-    links += [("camara", "Câmara"), ("como", "Como é feito")]
+    links += [("camara", "Câmara e Prefeitura"), ("como", "Como é feito")]
     nav = "".join(f'<a href="#{a}">{t}</a>' for a, t in links)
     stripe = "".join(f'<i style="background:{c};flex:{w}"></i>' for c, w in FLAG_STRIPE)
     draft_note = ""
@@ -315,7 +317,7 @@ def render(ed, alerta: dict | None = None):
 {money}
 {health}
 <section class="sec" id="camara">
-<h2>Também na Câmara</h2>
+<h2>Câmara e Prefeitura</h2>
 <div class="grid">{stories}</div>
 </section>
 </main>

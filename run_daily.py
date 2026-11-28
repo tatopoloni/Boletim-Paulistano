@@ -30,7 +30,7 @@ def gather_diario(today: datetime) -> dict | None:
         return None
     acts = diario.pick(pubs)
     licencas = acts.pop("licenca", [])
-    return {"date": day.strftime("%d/%m/%Y"), "edition_url": diario.edition_url(day), "acts": acts,
+    return {"date": day.strftime("%d/%m/%Y"), "edition_url": diario.edition_url(day), "acts": acts, "_pubs": pubs,
             "summary": diario.licence_summary(licencas),
             "health": diario.parse_health(pubs),
             "money": diario.money_summary(diario.parse_contracts(pubs)),
@@ -40,16 +40,22 @@ def gather_diario(today: datetime) -> dict | None:
 
 def gather_city(today: datetime) -> dict:
     """City sources; any one failing must not stop the edition."""
-    city = {"notices": [], "floods": None, "weather": [], "diario": None}
+    city = {"notices": [], "floods": None, "weather": [], "diario": None, "prefeitura": []}
     yesterday = today - timedelta(days=1)
     for key, fn in (("notices", lambda: cidade.fetch_notices(hours=48)),
                     ("floods", lambda: {"url": cidade.flood_url(yesterday), "points": cidade.fetch_floods(yesterday)}),
                     ("weather", lambda: cidade.fetch_cge_news()[:2]),
-                    ("diario", lambda: gather_diario(today))):
+                    ("diario", lambda: gather_diario(today)),
+                    ("prefeitura", lambda: cidade.fetch_prefeitura(hours=48))):
         try:
             city[key] = fn()
         except Exception as err:
             print(f"city source '{key}' failed: {err}")
+    pubs = (city["diario"] or {}).pop("_pubs", [])
+    for a in city["prefeitura"]:                      # announcement -> acts in the latest gazette that may back it
+        a["related"] = diario.related_acts(a, pubs) if pubs else []
+    print(f"prefeitura: {len(city['prefeitura'])} announcements, "
+          f"{sum(1 for a in city['prefeitura'] if a['related'])} with possible gazette acts")
     if city["diario"]:
         d = city["diario"]
         print(f"gazette {d['date']}: " + ", ".join(f"{k} {len(v)}" for k, v in d["acts"].items())
@@ -68,7 +74,7 @@ def main():
     meetings = draft.load_meetings()
     city = gather_city(today)
     print(f"{len(posts)} Council posts, {len(meetings)} recorded meeting reports")
-    if not posts and not meetings and not city["notices"]:
+    if not posts and not meetings and not city["notices"] and not city["prefeitura"]:
         print("Nothing new; nothing to draft.")
         return 0
     edition, problems = draft.draft_edition(label(today), posts, agenda, meetings=meetings, city=city)
