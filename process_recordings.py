@@ -30,7 +30,10 @@ def blob_url(path: Path) -> str:
 
 
 def main() -> int:
-    groq_key = os.environ["GROQ_API_KEY"]
+    groq_key = os.environ.get("GROQ_API_KEY", "")
+    if not groq_key:
+        print("GROQ_API_KEY is not set: add it under Settings → Secrets and variables → Actions.")
+        return 1
     done = 0
     for meta_path in sorted(Path("recordings").glob("*/*/meta.json")):
         folder = meta_path.parent
