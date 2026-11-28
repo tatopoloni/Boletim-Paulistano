@@ -51,6 +51,7 @@ def test_draft_flags_invented_source():
 def test_render_escapes_and_bans_draft(tmp_path):
     ed = json.load(open("data/2026-11-28.json", encoding="utf-8"))
     ed["stories"][0]["title"] = "<script>alert(1)</script>"
+    ed["status"], ed["note"] = "rascunho", "Protótipo de teste"
     html = render.render(ed)
     assert "<script>alert" not in html and "&lt;script&gt;" in html
     assert "Protótipo" in html

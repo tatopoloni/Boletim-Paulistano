@@ -10,7 +10,8 @@ import re
 MODEL = os.environ.get("BOLETIM_MODEL", "claude-sonnet-5-5")
 
 SYSTEM = """Você é o redator do Boletim Paulistano, um site de notícias locais de São Paulo.
-Você recebe material de fontes públicas (notícias e agenda da Câmara Municipal) e escreve a edição do dia.
+Você recebe material de fontes públicas (notícias e agenda da Câmara Municipal e relatórios de reuniões
+gravadas e transcritas pelo próprio Boletim) e escreve a edição do dia.
 
 Regras editoriais:
 - Escreva em português do Brasil, frases curtas, linguagem direta. Nada de adjetivos de opinião.
@@ -21,6 +22,9 @@ Regras editoriais:
   campanhas internas e eventos de cerimônia, a menos que não haja nada mais relevante.
 - Temas polêmicos: descreva o que o projeto propõe, sem tomar partido.
 - Cada texto deve trazer o link exato da fonte usada, copiado do material.
+- Reuniões gravadas: são a nossa reportagem própria, priorize-as quando houver decisão ou debate relevante.
+  Use como citação direta apenas as falas listadas em "Falas verificadas". Nomes marcados "(grafia a
+  confirmar)" devem continuar marcados assim. Nesses textos, use "source": "Transcrição da reunião".
 
 Entregue a edição chamando a ferramenta publicar_edicao, uma única vez, com todos os campos.
 """
@@ -41,7 +45,8 @@ TOOL = {
                 "type": "object", "required": ["value", "label"], "properties": {"value": STR, "label": STR}}},
             "stories": {"type": "array", "description": "3 a 6 notícias de 60 a 90 palavras", "items": {
                 "type": "object", "required": ["kicker", "title", "body", "source_url"],
-                "properties": {"kicker": STR, "title": STR, "body": STR, "source_url": STR}}},
+                "properties": {"kicker": STR, "title": STR, "body": STR, "source_url": STR,
+                               "source": {"type": "string", "description": "Câmara Municipal ou Transcrição da reunião"}}}},
             "agenda": {"type": "array", "items": {
                 "type": "object", "required": ["day", "time", "body", "what", "where", "today"],
                 "properties": {"day": {"type": "string", "description": "ex.: Qua 2"}, "time": {"type": "string", "description": "ex.: 10h"},
@@ -51,12 +56,36 @@ TOOL = {
 }
 
 
-def build_prompt(date_label: str, posts: list[dict], agenda: dict) -> str:
-    parts = [f"Data da edição: {date_label}\n", "== NOTÍCIAS DA CÂMARA (últimas 48h) =="]
+def build_prompt(date_label: str, posts: list[dict], agenda: dict, meetings: list[dict] | None = None) -> str:
+    parts = [f"Data da edição: {date_label}\n"]
+    if meetings:
+        parts.append("== REUNIÕES GRAVADAS E TRANSCRITAS PELO BOLETIM ==")
+        for m in meetings:
+            parts.append(f"\n--- {m['title']}\nÓrgão: {m['body_name']} ({m['kind']}) · {m['room_name']} · início {m['started']}"
+                         f"\nURL: {m['transcript_url']}\nResumo:\n" + "\n".join(m["summary"]))
+            if m.get("decisions"):
+                parts.append("Decisões:\n" + "\n".join(f"- {d}" for d in m["decisions"]))
+            if m.get("quotes"):
+                parts.append("Falas verificadas:\n" + "\n".join(f'- {q["speaker"]} [{q["t"]}]: "{q["text"]}"' for q in m["quotes"]))
+    parts.append("\n== NOTÍCIAS DA CÂMARA (últimas 48h) ==")
     for p in posts:
         parts.append(f"\n--- {p['title']}\nURL: {p['url']}\nData: {p['date']}\n{p['text']}")
     parts.append(f"\n== AGENDA DE AUDIÊNCIAS ==\nURL: {agenda['url']}\n{agenda['text']}")
     return "\n".join(parts)
+
+
+def load_meetings(since_days: int = 2, root: str = "transcripts") -> list[dict]:
+    """Newsworthy meeting reports from the last `since_days` days."""
+    from datetime import date, timedelta
+    from pathlib import Path
+    out = []
+    for i in range(since_days):
+        day = (date.today() - timedelta(days=i)).isoformat()
+        for f in sorted(Path(root, day).glob("*.report.json")):
+            rep = json.loads(f.read_text(encoding="utf-8"))
+            if rep.get("newsworthy"):
+                out.append(rep)
+    return out
 
 
 def parse_json(text: str) -> dict:
@@ -87,11 +116,11 @@ def extract(msg) -> dict:
     return parse_json(text)
 
 
-def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None) -> tuple[dict, list[str]]:
+def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None, meetings: list[dict] | None = None) -> tuple[dict, list[str]]:
     if client is None:
         import anthropic
         client = anthropic.Anthropic()
-    messages = [{"role": "user", "content": build_prompt(date_label, posts, agenda)}]
+    messages = [{"role": "user", "content": build_prompt(date_label, posts, agenda, meetings)}]
     last_error = None
     for _ in range(2):  # one retry
         msg = client.messages.create(model=MODEL, max_tokens=16000, system=SYSTEM, tools=[TOOL], messages=messages)
@@ -102,5 +131,5 @@ def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None)
             last_error = err
     else:
         raise RuntimeError(f"no usable edition after retry: {last_error}")
-    allowed = {p["url"] for p in posts}
+    allowed = {p["url"] for p in posts} | {m["transcript_url"] for m in (meetings or [])}
     return edition, check(edition, allowed)

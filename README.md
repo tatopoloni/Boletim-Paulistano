@@ -21,6 +21,7 @@ A one-person local news site for São Paulo, modeled on Tucson Daily Brief. Each
 | `run_daily.py` | Runs the three steps in order |
 | `data/2026-11-28.json` | The first edition (real Council material, 26–28 Nov 2026) |
 | `.github/workflows/` | `draft.yml` (daily draft + review PR), `publish.yml` (deploy on merge) |
+| `record_streams.py`, `process_recordings.py`, `boletim/streams.py`, `boletim/transcribe.py`, `boletim/report.py` | Meeting recording, transcription and reports (see below) |
 | `tests/` | Offline tests, no network or API key needed: `python -m pytest -q` |
 
 ## Setup (about an hour)
@@ -32,10 +33,25 @@ A one-person local news site for São Paulo, modeled on Tucson Daily Brief. Each
 
 Running it locally: `pip install -r requirements.txt`, then `ANTHROPIC_API_KEY=... python run_daily.py`, then open `site/index.html`.
 
+## Council meetings (live streams)
+
+`record.yml` watches the Council's ten "Auditórios Online" rooms in three windows a day (Mon–Sat, 08:40–23:59 São Paulo time) and records any live broadcast's audio with ffmpeg. The streams come from JMV Stream, which GitHub's servers can reach; YouTube copies of the same meetings are blocked from GitHub.
+
+After each window:
+1. `process_recordings.py` transcribes each meeting with Groq (`whisper-large-v3-turbo`, secret `GROQ_API_KEY`).
+2. Claude writes a meeting report. Every quote is checked word for word against the transcript, and quotes that don't match are dropped.
+3. Transcripts (`transcripts/DATE/room-HHMM.md`) and reports are committed to the repo. Stories link to them, so readers can check a quote.
+4. The 06:00 draft uses the reports from today and yesterday.
+
+The audio is kept as a GitHub artifact for 7 days (Actions → the run → Artifacts), so you can listen to the exact moment of a quote. Groq's free tier transcribes 2 hours of audio per hour; on busy days the job waits out the limit, and adding a card on Groq lifts it.
+
+Test it: Actions → "Record Council streams" → Run workflow, with "minutes" = 5 while a room is live.
+
 ## Known limits and next phases
 
 - **The Diário Oficial blocks foreign visitors.** `diariooficial.prefeitura.sp.gov.br` returns "blocked from your country" outside Brazil. GitHub's runners are abroad, so phase 2 (reading the ~800 daily gazette acts: appointments, contracts, procurement) needs a small server in Brazil, e.g. a VPS in the São Paulo region registered as a self-hosted runner. See the comment in `draft.yml`.
 - **Querido Diário doesn't cover the capital day to day.** Its São Paulo city archive stops in March 2025.
-- **The Council's news is its own press office.** It's accurate on facts but institutional. Independent value comes from phase 3: transcribing committee meetings (live on YouTube and the Câmara's "Auditórios Online") and writing what was actually said and decided.
+- **The Council's news is its own press office.** It's accurate on facts but institutional. The meeting recordings are the independent reporting.
+- **Official transcripts.** The Council publishes stenographic notes of hearings and plenary sessions 1 to 8 days later. They aren't used yet; they could later correct names in our automatic transcripts.
 - **Model choice:** `BOLETIM_MODEL` env var, default `claude-sonnet-5-5`.
 - The code that calls the live Council site and Claude was tested offline with stand-ins. The Council feed and its date filter were confirmed working live on 28 Nov 2026, but the first real end-to-end run will happen when you trigger the workflow.

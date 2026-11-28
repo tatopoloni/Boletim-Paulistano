@@ -26,10 +26,12 @@ def main():
     today = datetime.now(fetch_camara.BRT)
     posts = fetch_camara.fetch_posts(hours=48)
     agenda = fetch_camara.fetch_agenda()
-    if not posts:
-        print("No new Council posts; nothing to draft.")
+    meetings = draft.load_meetings()
+    print(f"{len(posts)} Council posts, {len(meetings)} recorded meeting reports")
+    if not posts and not meetings:
+        print("Nothing new; nothing to draft.")
         return 0
-    edition, problems = draft.draft_edition(label(today), posts, agenda)
+    edition, problems = draft.draft_edition(label(today), posts, agenda, meetings=meetings)
     edition.update({
         "date": today.strftime("%Y-%m-%d"),
         "date_label": label(today),

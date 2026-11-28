@@ -94,7 +94,7 @@ def render(ed):
     stories = "".join(
         f'<article class="s"><p class="kick">{e(s["kicker"])}</p><h3>{e(s["title"])}</h3>'
         f'<div class="serif"><p>{e(s["body"])}</p></div>'
-        f'<a class="src" href="{e(s["source_url"])}">Fonte: Câmara Municipal</a></article>'
+        f'<a class="src" href="{e(s["source_url"])}">Fonte: {e(s.get("source") or "Câmara Municipal")}</a></article>'
         for s in ed.get("stories", [])
     )
     stripe = "".join(f'<i style="background:{c}"></i>' for c in LINE_COLOURS)

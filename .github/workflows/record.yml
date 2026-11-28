@@ -1,0 +1,67 @@
+# Record every live Council broadcast, then transcribe it (Groq) and write a
+# meeting report (Claude). Three windows a day, Monday to Saturday, São Paulo time:
+#   08:40–14:30, 14:20–20:10, 20:00–23:59. Each window waits for the previous one to finish.
+name: Record Council streams
+on:
+  schedule:
+    - cron: "40 11 * * 1-6"   # 08:40 in São Paulo
+    - cron: "20 17 * * 1-6"   # 14:20
+    - cron: "0 23 * * 1-6"    # 20:00
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Short test: record for this many minutes (leave empty for the normal window)"
+        required: false
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    concurrency: { group: recorder, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests && sudo apt-get update -q > /dev/null && sudo apt-get install -y -q ffmpeg > /dev/null
+      - name: Record live rooms
+        run: |
+          if [ -n "${{ inputs.minutes }}" ]; then
+            python record_streams.py --minutes "${{ inputs.minutes }}"
+          else
+            H=$(TZ=America/Sao_Paulo date +%H)
+            if [ "$H" -lt 14 ]; then U=14:30; elif [ "$H" -lt 20 ]; then U=20:10; else U=23:59; fi
+            python record_streams.py --until "$U"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recordings
+          path: recordings/
+          retention-days: 7          # audio kept a week so the editor can check a quote
+          if-no-files-found: ignore
+  process:
+    needs: record
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    concurrency: { group: processor, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        continue-on-error: true      # nothing was live in this window
+        with: { name: recordings, path: recordings/ }
+      - name: Transcribe and report
+        run: python process_recordings.py
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Save transcripts to the repository
+        run: |
+          git config user.name "boletim-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add transcripts/ 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Transcrições e relatórios de reuniões"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done
