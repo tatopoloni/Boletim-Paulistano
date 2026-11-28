@@ -174,6 +174,12 @@ def render(ed, alerta: dict | None = None):
         f'<a class="src" href="{e(s["source_url"])}">Fonte: {e(s.get("source") or "Câmara Municipal")}</a></article>'
         for s in ed.get("stories", [])
     )
+    town, city = town_html(ed.get("pela_cidade", []), ed.get("licencas_resumo")), city_html(ed.get("cidade", []))
+    links = [("hoje", "Hoje"), ("semana", "A semana na Câmara")]
+    links += [("pela", "Pela cidade")] if town else []
+    links += [("cidade", "Trânsito e chuva")] if city else []
+    links += [("camara", "Câmara"), ("como", "Como é feito")]
+    nav = "".join(f'<a href="#{a}">{t}</a>' for a, t in links)
     stripe = "".join(f'<i style="background:{c}"></i>' for c in LINE_COLOURS)
     draft_note = ""
     if ed.get("status") == "rascunho":
@@ -194,7 +200,7 @@ def render(ed, alerta: dict | None = None):
 <div class="stripe" aria-hidden="true">{stripe}</div>
 <header class="mast"><div class="wrap mrow">
 <div><p class="name">Boletim <b>Paulistano</b></p><p class="tag">{e(TAGLINE)}</p></div>
-<nav aria-label="Seções"><a href="#hoje">Hoje</a><a href="#semana">A semana na Câmara</a><a href="#cidade">Trânsito e chuva</a><a href="#pela">Pela cidade</a><a href="#camara">Câmara</a><a href="#como">Como é feito</a></nav>
+<nav aria-label="Seções">{nav}</nav>
 </div></header>
 <main class="wrap">
 <section class="top" id="hoje">
@@ -213,8 +219,8 @@ def render(ed, alerta: dict | None = None):
 <a class="src" href="{e(ed["agenda_source_url"])}">Agenda completa e inscrições</a>
 </aside>
 </section>
-{town_html(ed.get("pela_cidade", []), ed.get("licencas_resumo"))}
-{city_html(ed.get("cidade", []))}
+{town}
+{city}
 <section class="sec" id="camara">
 <h2>Também na Câmara</h2>
 <div class="grid">{stories}</div>

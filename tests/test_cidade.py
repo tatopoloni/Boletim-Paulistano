@@ -68,3 +68,15 @@ def test_city_reaches_draft_and_page():
     ed["cidade"] = [item]
     page = render.render(ed)
     assert 'id="cidade"' in page and "Av. X fechada" in page and "Até 4/12 · Centro" in page
+
+
+def test_menu_only_links_to_sections_on_the_page():
+    ed = json.loads((Path(__file__).parents[1] / "data" / "2026-11-28.json").read_text(encoding="utf-8"))
+    ed.pop("cidade", None), ed.pop("pela_cidade", None), ed.pop("licencas_resumo", None)
+    page = render.render(ed)
+    assert 'href="#cidade"' not in page and 'href="#pela"' not in page
+    for anchor in ("hoje", "semana", "camara", "como"):
+        assert f'href="#{anchor}"' in page and f'id="{anchor}"' in page
+    ed["cidade"] = [{"kind": "obra", "title": "t", "body": "b", "source_url": "u"}]
+    page = render.render(ed)
+    assert 'href="#cidade"' in page and 'id="cidade"' in page
