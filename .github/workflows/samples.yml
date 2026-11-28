@@ -10,14 +10,9 @@ jobs:
           mkdir s && cd s
           D=https://diariooficial.prefeitura.sp.gov.br
           get() { curl -sL -m 60 -A "Mozilla/5.0 (Macintosh) BoletimPaulistano" -c cj -b cj -o "$1" "$2"; echo "$1 $(wc -c < "$1")"; }
-          get do_home.html "$D/"
-          grep -oE '(href|src|action)="[^"]*md_epubli[^"]*"' do_home.html | sed 's/&amp;/\&/g' | sort -u > do_links.txt
-          wc -l do_links.txt
-          n=0
-          for u in $(grep -oE '"[^"]*md_epubli_[a-z_]+\.php[^"]*"' do_links.txt | tr -d '"' | sort -u | head -12); do
-            n=$((n+1)); case "$u" in http*) U="$u";; /*) U="$D$u";; *) U="$D/$u";; esac
-            get "do_page_$n.html" "$U"; echo "$n $U" >> do_pages.txt
-          done
+          for j in edicao.js request.js materias.js funcoes.js util.js; do get "js_$j" "$D/js/$j?1"; done
+          get do_edicao_27.html "$D/md_epubli_controlador.php?acao=edicao_consultar&dta=27%2F11%2F2026"
+          get do_aberto_27.html "$D/md_epubli_controlador.php?acao=diario_aberto&formato=A&dta=27%2F11%2F2026"
           ls -la
       - name: Push samples branch
         run: |
