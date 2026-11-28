@@ -1,4 +1,4 @@
-# Temporary: which city data sources can GitHub's servers reach?
+# Temporary: what is inside the reachable city sources?
 name: Probe city sources
 on: workflow_dispatch
 jobs:
@@ -7,20 +7,17 @@ jobs:
     steps:
       - name: Probe
         run: |
-          probe() { r=$(curl -sL -m 25 -A "Mozilla/5.0 BoletimPaulistano" -o /tmp/b -w "%{http_code} %{size_download}" "$2"); t=$(head -c 3000 /tmp/b | tr -s ' \n\t' ' ' | sed 's/<[^>]*>//g' | head -c 160); echo "SRC $1 | $r | $t"; }
-          probe cet_news "https://prefeitura.sp.gov.br/web/secretaria_executiva_de_transporte_e_mobilidade_urbana/home"
-          probe obras_news "https://prefeitura.sp.gov.br/web/obras"
-          probe subpref_news "https://prefeitura.sp.gov.br/web/subprefeituras"
-          probe prefeitura_news "https://prefeitura.sp.gov.br/noticias"
-          probe cge_alagamentos "https://www.cgesp.org/v3/alagamentos.jsp"
-          probe cge_home "https://www.cgesp.org/v3/"
-          probe sp156_ckan "https://dados.prefeitura.sp.gov.br/api/3/action/package_show?id=dados-do-sp156"
-          probe geosampa_wfs "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/ows?service=WFS&request=GetCapabilities"
-          probe sptrans_news "https://www.sptrans.com.br/noticias"
-          probe metro_home "https://www.metro.sp.gov.br/"
-          probe diretodostrens "https://www.diretodostrens.com.br/api/status"
-          probe sabesp_home "https://www.sabesp.com.br/"
-          probe enel_sp "https://www.enel.com.br/pt-saopaulo.html"
-          probe diario_oficial "https://diariooficial.prefeitura.sp.gov.br/"
-          echo; echo "SP156 resources:"; curl -s -m 25 "https://dados.prefeitura.sp.gov.br/api/3/action/package_show?id=dados-do-sp156" | python3 -c "import json,sys; d=json.load(sys.stdin)['result']; print('modified', d.get('metadata_modified')); [print(' -', r.get('name'), '|', r.get('last_modified') or r.get('created'), '|', r.get('url')) for r in d['resources'][-6:]]" 2>&1 | head -10
-          echo; echo "GeoSampa SP156 layers:"; curl -s -m 25 "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/ows?service=WFS&request=GetCapabilities" | grep -o '<Name>[^<]*</Name>' | grep -iE "156|buraco|solicit|obra|interdi|alaga" | head -20
+          W="https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json"
+          for L in sac_tapa_buraco GEOSAMPA_licenca_obra risco_ocorrencia_alagamento; do
+            echo "== $L"; curl -s -m 60 "$W&typeNames=geoportal:$L&count=2" | python3 -c "
+          import json,sys; d=json.load(sys.stdin); print('total', d.get('numberMatched'), d.get('totalFeatures'))
+          for f in d['features'][:2]: print({k:v for k,v in f['properties'].items()})" 2>&1 | head -c 1500; echo
+          done
+          echo "== tapa-buraco newest"; curl -s -m 90 "$W&typeNames=geoportal:sac_tapa_buraco&count=3&sortBy=dt_solicitacao+D" | head -c 1200; echo
+          echo "== SP156 newest files"; curl -s -m 25 "https://dados.prefeitura.sp.gov.br/api/3/action/package_show?id=dados-do-sp156" | python3 -c "
+          import json,sys; rs=json.load(sys.stdin)['result']['resources']
+          rs.sort(key=lambda r: r.get('last_modified') or r.get('created') or '', reverse=True)
+          [print(' -', r.get('name'), '|', r.get('last_modified') or r.get('created'), '|', r.get('url')) for r in rs[:4]]"
+          echo "== Diario Oficial page"; curl -sL -m 25 -A "Mozilla/5.0" "https://diariooficial.prefeitura.sp.gov.br/" | grep -oiE '(https?:)?//[^"'"'"' ]*(api|busca|edicao|pesquisa|md_epubli)[^"'"'"' ]*' | sort -u | head -15
+          echo "== Prefeitura news RSS?"; for u in "https://prefeitura.sp.gov.br/web/secretaria_executiva_de_transporte_e_mobilidade_urbana/home" "https://prefeitura.sp.gov.br/web/obras" "https://prefeitura.sp.gov.br/web/subprefeituras"; do echo "$u $(curl -sL -m 25 -A Mozilla/5.0 -o /tmp/p -w '%{http_code}' "$u") $(grep -oE '/w/[a-z0-9%-]+' /tmp/p | sort -u | head -4 | tr '\n' ' ')"; done
+          echo "== CGE alagamentos text"; curl -s -m 25 "https://www.cgesp.org/v3/alagamentos.jsp" | sed 's/<[^>]*>/ /g' | tr -s ' \n' ' ' | grep -oE "(Alagamentos|ponto|Nenhum|ativo)[^.]{0,200}" | head -5
