@@ -1,0 +1,123 @@
+{
+  "date": "2026-11-28",
+  "date_label": "Sábado, 28 de novembro de 2026",
+  "status": "rascunho",
+  "note": "Protótipo. Conteúdo real da Câmara Municipal de 26 a 28/11/2026, rascunhado por IA e ainda não revisado por um editor. Diário Oficial entra na próxima fase.",
+  "lead": {
+    "kicker": "Orçamento 2027",
+    "title": "Prefeitura quer gastar R$ 146,5 bilhões em 2027, e o Tribunal de Contas aponta lacunas na proposta",
+    "body": [
+      "A proposta de orçamento da cidade para o ano que vem (PL 752/2026) prevê R$ 146,5 bilhões, alta de 6,6% sobre o orçamento de 2026. Na quinta (26), a Comissão de Finanças e Orçamento fez a última audiência geral sobre o texto, com a Secretaria de Planejamento, a Fazenda e o Tribunal de Contas do Município.",
+      "O auditor do TCM Luciano Teixeira listou recomendações que o tribunal enviou à comissão: falta o demonstrativo exigido pela Lei de Responsabilidade Fiscal que separa despesas obrigatórias das que podem ser cortadas; ações como a merenda escolar aparecem como \"não regionalizáveis\" quando poderiam ser divididas por região; e não há documento ligando o chamado orçamento climático às metas do PlanClima SP.",
+      "Moradores usaram a audiência para pedir mais dinheiro para saúde mental, políticas para idosos, manutenção urbana e valorização de professores. A maratona continua hoje: a 5ª audiência regional, da Zona Leste, é às 10h no CEU Vila Curuça."
+    ],
+    "source": "Câmara Municipal de São Paulo",
+    "source_url": "https://www.saopaulo.sp.leg.br/blog/ultima-audiencia-geral-do-orcamento-2027-debate-transparencia-regionalizacao-e-demandas-da-populacao/"
+  },
+  "figures": [
+    {
+      "value": "R$ 146,5 bi",
+      "label": "orçamento proposto para 2027"
+    },
+    {
+      "value": "+6,6%",
+      "label": "sobre o orçamento de 2026"
+    },
+    {
+      "value": "R$ 481 mi",
+      "label": "dívida da Vivo, segundo a CPI"
+    }
+  ],
+  "stories": [
+    {
+      "kicker": "CPI dos Devedores",
+      "title": "Vivo diz à CPI que não reconhece dívida de R$ 481 milhões com a cidade",
+      "body": "Segundo o presidente da CPI, vereador Sansão Pereira (Republicanos), a operadora deve R$ 481 milhões ao município, dos quais R$ 392 milhões em aberto e R$ 89 milhões parcelados. O diretor financeiro da Vivo, Rodrigo Rossi Monari, afirmou que a empresa não reconhece o débito e que venceu processos de IPTU e de taxa de fiscalização. Sansão também citou a Terra Networks, do mesmo grupo, que deve R$ 407,1 milhões de ISS e está na lista pública de devedores do município.",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/cpi-dos-devedores-vivo-nao-reconhece-divida-tributaria-de-r-481-milhoes/"
+    },
+    {
+      "kicker": "Barulho",
+      "title": "Projeto que muda o PSIU perde o trecho sobre obras e grandes eventos",
+      "body": "Na terceira audiência sobre o PL 403/2026, a Prefeitura apresentou um texto substitutivo que tira do projeto o ruído de obras e de grandes eventos, que devem ganhar leis próprias. O secretário das Subprefeituras, Fabricio Cobra Arbex, disse que a proposta flexibiliza o PSIU, cria blitzes e facilita fechar comércios irregulares, sobretudo nas periferias. Nova audiência na quarta (2), às 13h.",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/poluicao-sonora-e-psiu-camara-retoma-debate-sobre-mudancas-nas-regras-de-fiscalizacao/"
+    },
+    {
+      "kicker": "Bicicleta",
+      "title": "Comissão cobra ciclovias conectadas, e vereadora diz que licitação para chegar a 1.000 km está lenta",
+      "body": "A Comissão de Trânsito discutiu a malha cicloviária com o Instituto Cordial, que apresentou dados indicando risco maior de ultrapassagens perigosas onde não há ciclovia. A vereadora Renata Falzoni (PSB) lembrou a promessa da gestão de passar de 730 km para 1.000 km e pediu bicicletários em trens e terminais da periferia. O presidente da comissão, Nabil Bonduki (PT), disse que as condições estão abaixo do padrão mínimo.",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/mobilidade-urbana-comissao-quer-integracao-de-trajetos-na-infraestrutura-cicloviaria-da-capital/"
+    },
+    {
+      "kicker": "Enchentes",
+      "title": "Vereadores pedem à Prefeitura prazos de piscinões no Campo Limpo e em Itaquera",
+      "body": "A Comissão Extraordinária de Meio Ambiente aprovou pedidos de informação sobre alagamentos. Amanda Paschoal (PSOL) quer novos prazos para o Piscinão do Capão Redondo e para a canalização de córregos na Bacia do Pirajuçara. Alessandro Guedes (PT) pediu dados sobre a drenagem dos lagos do Parque do Carmo e o andamento das obras do Piscinão de Itaquera.",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/campo-limpo-parque-do-carmo-e-itaquera-comissao-aprova-pedidos-de-informacoes/"
+    },
+    {
+      "kicker": "Memória",
+      "title": "Livro reúne 118 entrevistas com ex-vereadores, da ditadura à Máfia dos Fiscais",
+      "body": "\"Vossa Excelência, a Memória\" nasceu do programa de mesmo nome da Rede Câmara SP e traz depoimentos de nomes como Luiza Erundina, Gilberto Kassab e Eduardo Suplicy. Lançamento na quinta (3), às 19h, no Plenário 1º de Maio.",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/de-prisoes-na-ditadura-a-mafia-dos-fiscais-livro-revela-bastidores-da-politica-paulistana/"
+    }
+  ],
+  "agenda": [
+    {
+      "day": "Sáb 28",
+      "time": "10h",
+      "body": "Comissão de Finanças e Orçamento",
+      "what": "Orçamento 2027: audiência regional da Zona Leste",
+      "where": "CEU Vila Curuça, Av. Marechal Tito, 3.452",
+      "today": true
+    },
+    {
+      "day": "Seg 30",
+      "time": "",
+      "body": "Celeg",
+      "what": "Simpósio do Dia do Procurador Legislativo",
+      "where": "Câmara Municipal"
+    },
+    {
+      "day": "Qua 2",
+      "time": "10h",
+      "body": "Comissão de Política Urbana",
+      "what": "PL 775/2026: regras para divulgar poda e corte de árvores",
+      "where": "Salão Nobre e online"
+    },
+    {
+      "day": "Qua 2",
+      "time": "12h",
+      "body": "Comissão de Educação e Cultura",
+      "what": "PL 817/2026: cria o Sistema Municipal de Cultura",
+      "where": "Salão Nobre e online · inscrições até 17h de 1/12"
+    },
+    {
+      "day": "Qua 2",
+      "time": "13h",
+      "body": "Comissão de Política Urbana",
+      "what": "PL 403/2026: zoneamento, MEI e barulho (PSIU)",
+      "where": "Salão Nobre e online"
+    },
+    {
+      "day": "Qua 2",
+      "time": "19h",
+      "body": "Comissão de Trânsito",
+      "what": "Congonhas: flexibilização do horário de voos e impactos no entorno",
+      "where": "Câmara Municipal e online"
+    },
+    {
+      "day": "Qui 3",
+      "time": "19h",
+      "body": "Presidência",
+      "what": "Lançamento do livro \"Vossa Excelência, a Memória\"",
+      "where": "Plenário 1º de Maio"
+    },
+    {
+      "day": "Sex 4",
+      "time": "15h",
+      "body": "Comissão da Criança e do Adolescente",
+      "what": "PL 7/2025, de Lucas Pavanato (PL): proíbe tratamentos hormonais e cirurgias de mudança de gênero em menores de 18 anos",
+      "where": "Salão Nobre"
+    }
+  ],
+  "agenda_source_url": "https://www.saopaulo.sp.leg.br/audienciaspublicas/"
+}

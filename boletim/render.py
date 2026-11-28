@@ -1,0 +1,165 @@
+"""Render a day's edition (data/YYYY-MM-DD.json) into a static site page.
+
+Usage: python -m boletim.render data/2026-11-28.json site/
+Writes site/index.html and site/edicoes/YYYY-MM-DD.html.
+"""
+import json
+import sys
+from html import escape
+from pathlib import Path
+
+SITE_NAME = "Boletim Paulistano"
+TAGLINE = "O que a Câmara e a Prefeitura de São Paulo decidiram, sem você precisar assistir a quatro horas de sessão."
+
+CSS = """
+/* VOICE everyday civic news: calm, dense, trustworthy
+   IDEA a São Paulo metrô line map: the week's agenda is a line, each meeting a station
+   PICTURE the agenda drawn as a red metrô line with stations and hanging times
+   COLOUR white / near-black ink; Linha 3 red leads, metrô line colours as a masthead stripe
+   TYPE Archivo (display, UI) + Source Serif 4 (story text)
+   LAYOUT laptop: lead + figures left, agenda line right; phone: masthead, lead, line, stories */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#ececec);--soft:light-dark(#5b5b5b,#a4a4a4);--rule:light-dark(#e2e2e2,#2b2c30);--red:light-dark(#d6261c,#ff5a4e);--panel:light-dark(#f5f5f4,#1a1b1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.proto{background:var(--panel);font-size:13px;color:var(--soft);padding:8px 0;border-bottom:1px solid var(--rule)}
+.stripe{display:flex;height:8px}.stripe i{flex:1}
+header.mast{padding:22px 0 18px;border-bottom:1px solid var(--rule)}
+.mrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
+.name{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.02;letter-spacing:-.025em;margin:0}
+.name b{color:var(--red);font-weight:800}
+.tag{margin:6px 0 0;color:var(--soft);max-width:56ch}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:600;font-size:15px}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--red)}
+.top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:28px 0 40px}
+.date{font-weight:600;color:var(--red);margin:0 0 6px}
+.kick{font-size:14px;font-weight:700;color:var(--red);margin:0 0 6px}
+h1{font-size:clamp(30px,3.6vw,44px);line-height:1.06;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0;border-block:1px solid var(--rule);margin:0 0 20px}
+.figs div{padding:12px 16px 12px 0}
+.figs strong{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.figs span{font-size:14px;color:var(--soft)}
+.serif{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.6}
+.serif p{margin:0 0 14px;max-width:68ch}
+.src{font-size:14px;color:var(--soft)}
+aside h2,.sec h2{font-size:22px;letter-spacing:-.01em;margin:0 0 4px}
+aside .sub{font-size:14px;color:var(--soft);margin:0 0 16px}
+.line{list-style:none;margin:0;padding:0;position:relative}
+.line::before{content:"";position:absolute;left:68px;top:10px;bottom:10px;width:6px;border-radius:3px;background:var(--red)}
+.line li{display:grid;grid-template-columns:52px 32px minmax(0,1fr);gap:0 8px;padding:0 0 16px;position:relative}
+.line .d{font-weight:800;font-size:14px;line-height:1.2;text-align:right;padding-top:3px}
+.line .d small{display:block;font-weight:500;color:var(--soft);font-size:13px;white-space:nowrap}
+.line .st{width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--red);margin:2px 0 0 9px;position:relative;z-index:1}
+.line li.now .st{background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}
+.line .w{display:block;font-weight:600;line-height:1.3}
+.line .m{display:block;font-size:13px;color:var(--soft);line-height:1.4;margin-top:2px}
+.line li.now .w::after{content:"hoje";margin-left:8px;font-size:12px;font-weight:700;color:#fff;background:var(--red);padding:2px 7px;border-radius:9px;vertical-align:2px}
+.sec{border-top:1px solid var(--ink);padding:24px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+article.s{padding:18px 0;border-bottom:1px solid var(--rule)}
+article.s h3{font-size:21px;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+article.s p{margin:0 0 8px}
+.how{background:var(--panel);padding:28px 0 36px}
+.how .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.how h3{font-size:16px;margin:0 0 4px}.how p{margin:0;font-size:15px;color:var(--soft)}
+footer{padding:20px 0 32px;font-size:14px;color:var(--soft)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.figs strong{font-size:19px}.figs span{font-size:13px;display:block;line-height:1.35}.figs div{padding-right:8px}nav{gap:0 16px}nav a{padding:8px 0}}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.grid,.how .cols{grid-template-columns:minmax(0,1fr)}}
+"""
+
+LINE_COLOURS = ["#0455A1", "#007E5E", "#EE372F", "#FFD400", "#9B3894", "#9E9E9D", "#F04E23", "#00A88E"]
+
+
+def e(s):
+    return escape(str(s).replace("R$ ", "R$\u00a0"), quote=True)
+
+
+def render(ed):
+    lead = ed["lead"]
+    figs = "".join(f'<div><strong>{e(f["value"])}</strong><span>{e(f["label"])}</span></div>' for f in ed.get("figures", []))
+    lead_body = "".join(f"<p>{e(p)}</p>" for p in lead["body"])
+
+    stops = []
+    for a in ed.get("agenda", []):
+        cls = ' class="now"' if a.get("today") else ""
+        t = f'<small>{e(a["time"])}</small>' if a.get("time") else ""
+        stops.append(
+            f'<li{cls}><span class="d">{e(a["day"])}{t}</span><span class="st" aria-hidden="true"></span>'
+            f'<span><span class="w">{e(a["what"])}</span><span class="m">{e(a["body"])} · {e(a["where"])}</span></span></li>'
+        )
+
+    stories = "".join(
+        f'<article class="s"><p class="kick">{e(s["kicker"])}</p><h3>{e(s["title"])}</h3>'
+        f'<div class="serif"><p>{e(s["body"])}</p></div>'
+        f'<a class="src" href="{e(s["source_url"])}">Fonte: Câmara Municipal</a></article>'
+        for s in ed.get("stories", [])
+    )
+    stripe = "".join(f'<i style="background:{c}"></i>' for c in LINE_COLOURS)
+    draft_note = ""
+    if ed.get("status") == "rascunho":
+        note = ed.get("note") or "Rascunho gerado por IA, ainda não revisado por um editor."
+        checks = ed.get("checks") or []
+        if checks:
+            note += " Verificações automáticas: " + "; ".join(checks)
+        draft_note = f'<div class="proto"><div class="wrap">{e(note)}</div></div>'
+
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{SITE_NAME}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body>
+{draft_note}
+<div class="stripe" aria-hidden="true">{stripe}</div>
+<header class="mast"><div class="wrap mrow">
+<div><p class="name">Boletim <b>Paulistano</b></p><p class="tag">{e(TAGLINE)}</p></div>
+<nav aria-label="Seções"><a href="#hoje">Hoje</a><a href="#semana">A semana na Câmara</a><a href="#camara">Câmara</a><a href="#como">Como é feito</a></nav>
+</div></header>
+<main class="wrap">
+<section class="top" id="hoje">
+<div>
+<p class="date">{e(ed["date_label"])}</p>
+<p class="kick">{e(lead["kicker"])}</p>
+<h1>{e(lead["title"])}</h1>
+<div class="figs">{figs}</div>
+<div class="serif">{lead_body}</div>
+<a class="src" href="{e(lead["source_url"])}">Fonte: {e(lead["source"])}</a>
+</div>
+<aside id="semana" aria-labelledby="sem-h">
+<h2 id="sem-h">A semana na Câmara</h2>
+<p class="sub">Audiências e eventos até sexta. Todas são transmitidas ao vivo.</p>
+<ol class="line">{''.join(stops)}</ol>
+<a class="src" href="{e(ed["agenda_source_url"])}">Agenda completa e inscrições</a>
+</aside>
+</section>
+<section class="sec" id="camara">
+<h2>Também na Câmara</h2>
+<div class="grid">{stories}</div>
+</section>
+</main>
+<section class="how" id="como"><div class="wrap">
+<h2 style="font-size:22px;margin:0 0 16px">Como é feito</h2>
+<div class="cols">
+<div><h3>Fontes públicas</h3><p>Notícias e agenda da Câmara Municipal, sessões transmitidas ao vivo e, em breve, os atos do Diário Oficial da Cidade.</p></div>
+<div><h3>Rascunho por IA</h3><p>Um modelo de IA lê as fontes, escolhe o que importa e escreve um primeiro rascunho em linguagem direta.</p></div>
+<div><h3>Revisão humana</h3><p>Um editor confere nomes, números e contexto antes de publicar. Cada texto leva o link da fonte original.</p></div>
+</div></div></section>
+<footer><div class="wrap">{SITE_NAME} · São Paulo · Projeto independente, sem vínculo com a Câmara ou a Prefeitura.</div></footer>
+</body></html>"""
+
+
+def main(data_path, out_dir):
+    ed = json.loads(Path(data_path).read_text(encoding="utf-8"))
+    out = Path(out_dir)
+    (out / "edicoes").mkdir(parents=True, exist_ok=True)
+    html = render(ed)
+    (out / "index.html").write_text(html, encoding="utf-8")
+    (out / "edicoes" / f'{ed["date"]}.html').write_text(html, encoding="utf-8")
+    print(f"wrote {out/'index.html'} ({len(html):,} bytes)")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "site")

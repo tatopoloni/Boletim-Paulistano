@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boletim Paulistano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday civic news: calm, dense, trustworthy
+   IDEA a São Paulo metrô line map: the week's agenda is a line, each meeting a station
+   PICTURE the agenda drawn as a red metrô line with stations and hanging times
+   COLOUR white / near-black ink; Linha 3 red leads, metrô line colours as a masthead stripe
+   TYPE Archivo (display, UI) + Source Serif 4 (story text)
+   LAYOUT laptop: lead + figures left, agenda line right; phone: masthead, lead, line, stories */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#ececec);--soft:light-dark(#5b5b5b,#a4a4a4);--rule:light-dark(#e2e2e2,#2b2c30);--red:light-dark(#d6261c,#ff5a4e);--panel:light-dark(#f5f5f4,#1a1b1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.proto{background:var(--panel);font-size:13px;color:var(--soft);padding:8px 0;border-bottom:1px solid var(--rule)}
+.stripe{display:flex;height:8px}.stripe i{flex:1}
+header.mast{padding:22px 0 18px;border-bottom:1px solid var(--rule)}
+.mrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
+.name{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.02;letter-spacing:-.025em;margin:0}
+.name b{color:var(--red);font-weight:800}
+.tag{margin:6px 0 0;color:var(--soft);max-width:56ch}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:600;font-size:15px}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--red)}
+.top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:28px 0 40px}
+.date{font-weight:600;color:var(--red);margin:0 0 6px}
+.kick{font-size:14px;font-weight:700;color:var(--red);margin:0 0 6px}
+h1{font-size:clamp(30px,3.6vw,44px);line-height:1.06;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0;border-block:1px solid var(--rule);margin:0 0 20px}
+.figs div{padding:12px 16px 12px 0}
+.figs strong{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.figs span{font-size:14px;color:var(--soft)}
+.serif{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.6}
+.serif p{margin:0 0 14px;max-width:68ch}
+.src{font-size:14px;color:var(--soft)}
+aside h2,.sec h2{font-size:22px;letter-spacing:-.01em;margin:0 0 4px}
+aside .sub{font-size:14px;color:var(--soft);margin:0 0 16px}
+.line{list-style:none;margin:0;padding:0;position:relative}
+.line::before{content:"";position:absolute;left:68px;top:10px;bottom:10px;width:6px;border-radius:3px;background:var(--red)}
+.line li{display:grid;grid-template-columns:52px 32px minmax(0,1fr);gap:0 8px;padding:0 0 16px;position:relative}
+.line .d{font-weight:800;font-size:14px;line-height:1.2;text-align:right;padding-top:3px}
+.line .d small{display:block;font-weight:500;color:var(--soft);font-size:13px;white-space:nowrap}
+.line .st{width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--red);margin:2px 0 0 9px;position:relative;z-index:1}
+.line li.now .st{background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}
+.line .w{display:block;font-weight:600;line-height:1.3}
+.line .m{display:block;font-size:13px;color:var(--soft);line-height:1.4;margin-top:2px}
+.line li.now .w::after{content:"hoje";margin-left:8px;font-size:12px;font-weight:700;color:#fff;background:var(--red);padding:2px 7px;border-radius:9px;vertical-align:2px}
+.sec{border-top:1px solid var(--ink);padding:24px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+article.s{padding:18px 0;border-bottom:1px solid var(--rule)}
+article.s h3{font-size:21px;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+article.s p{margin:0 0 8px}
+.how{background:var(--panel);padding:28px 0 36px}
+.how .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.how h3{font-size:16px;margin:0 0 4px}.how p{margin:0;font-size:15px;color:var(--soft)}
+footer{padding:20px 0 32px;font-size:14px;color:var(--soft)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.figs strong{font-size:19px}.figs span{font-size:13px;display:block;line-height:1.35}.figs div{padding-right:8px}nav{gap:0 16px}nav a{padding:8px 0}}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.grid,.how .cols{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="proto"><div class="wrap">Protótipo. Conteúdo real da Câmara Municipal de 26 a 28/11/2026, rascunhado por IA e ainda não revisado por um editor. Diário Oficial entra na próxima fase.</div></div>
+<div class="stripe" aria-hidden="true"><i style="background:#0455A1"></i><i style="background:#007E5E"></i><i style="background:#EE372F"></i><i style="background:#FFD400"></i><i style="background:#9B3894"></i><i style="background:#9E9E9D"></i><i style="background:#F04E23"></i><i style="background:#00A88E"></i></div>
+<header class="mast"><div class="wrap mrow">
+<div><p class="name">Boletim <b>Paulistano</b></p><p class="tag">O que a Câmara e a Prefeitura de São Paulo decidiram, sem você precisar assistir a quatro horas de sessão.</p></div>
+<nav aria-label="Seções"><a href="#hoje">Hoje</a><a href="#semana">A semana na Câmara</a><a href="#camara">Câmara</a><a href="#como">Como é feito</a></nav>
+</div></header>
+<main class="wrap">
+<section class="top" id="hoje">
+<div>
+<p class="date">Sábado, 28 de novembro de 2026</p>
+<p class="kick">Orçamento 2027</p>
+<h1>Prefeitura quer gastar R$ 146,5 bilhões em 2027, e o Tribunal de Contas aponta lacunas na proposta</h1>
+<div class="figs"><div><strong>R$ 146,5 bi</strong><span>orçamento proposto para 2027</span></div><div><strong>+6,6%</strong><span>sobre o orçamento de 2026</span></div><div><strong>R$ 481 mi</strong><span>dívida da Vivo, segundo a CPI</span></div></div>
+<div class="serif"><p>A proposta de orçamento da cidade para o ano que vem (PL 752/2026) prevê R$ 146,5 bilhões, alta de 6,6% sobre o orçamento de 2026. Na quinta (26), a Comissão de Finanças e Orçamento fez a última audiência geral sobre o texto, com a Secretaria de Planejamento, a Fazenda e o Tribunal de Contas do Município.</p><p>O auditor do TCM Luciano Teixeira listou recomendações que o tribunal enviou à comissão: falta o demonstrativo exigido pela Lei de Responsabilidade Fiscal que separa despesas obrigatórias das que podem ser cortadas; ações como a merenda escolar aparecem como &quot;não regionalizáveis&quot; quando poderiam ser divididas por região; e não há documento ligando o chamado orçamento climático às metas do PlanClima SP.</p><p>Moradores usaram a audiência para pedir mais dinheiro para saúde mental, políticas para idosos, manutenção urbana e valorização de professores. A maratona continua hoje: a 5ª audiência regional, da Zona Leste, é às 10h no CEU Vila Curuça.</p></div>
+<a class="src" href="https://www.saopaulo.sp.leg.br/blog/ultima-audiencia-geral-do-orcamento-2027-debate-transparencia-regionalizacao-e-demandas-da-populacao/">Fonte: Câmara Municipal de São Paulo</a>
+</div>
+<aside id="semana" aria-labelledby="sem-h">
+<h2 id="sem-h">A semana na Câmara</h2>
+<p class="sub">Audiências e eventos até sexta. Todas são transmitidas ao vivo.</p>
+<ol class="line"><li class="now"><span class="d">Sáb 28<small>10h</small></span><span class="st" aria-hidden="true"></span><span><span class="w">Orçamento 2027: audiência regional da Zona Leste</span><span class="m">Comissão de Finanças e Orçamento · CEU Vila Curuça, Av. Marechal Tito, 3.452</span></span></li><li><span class="d">Seg 30</span><span class="st" aria-hidden="true"></span><span><span class="w">Simpósio do Dia do Procurador Legislativo</span><span class="m">Celeg · Câmara Municipal</span></span></li><li><span class="d">Qua 2<small>10h</small></span><span class="st" aria-hidden="true"></span><span><span class="w">PL 775/2026: regras para divulgar poda e corte de árvores</span><span class="m">Comissão de Política Urbana · Salão Nobre e online</span></span></li><li><span class="d">Qua 2<small>12h</small></span><span class="st" aria-hidden="true"></span><span><span class="w">PL 817/2026: cria o Sistema Municipal de Cultura</span><span class="m">Comissão de Educação e Cultura · Salão Nobre e online · inscrições até 17h de 1/12</span></span></li><li><span class="d">Qua 2<small>13h</small></span><span class="st" aria-hidden="true"></span><span><span class="w">PL 403/2026: zoneamento, MEI e barulho (PSIU)</span><span class="m">Comissão de Política Urbana · Salão Nobre e online</span></span></li><li><span class="d">Qua 2<small>19h</small></span><span class="st" aria-hidden="true"></span><span><span class="w">Congonhas: flexibilização do horário de voos e impactos no entorno</span><span class="m">Comissão de Trânsito · Câmara Municipal e online</span></span></li><li><span class="d">Qui 3<small>19h</small></span><span class="st" aria-hidden="true"></span><span><span class="w">Lançamento do livro &quot;Vossa Excelência, a Memória&quot;</span><span class="m">Presidência · Plenário 1º de Maio</span></span></li><li><span class="d">Sex 4<small>15h</small></span><span class="st" aria-hidden="true"></span><span><span class="w">PL 7/2025, de Lucas Pavanato (PL): proíbe tratamentos hormonais e cirurgias de mudança de gênero em menores de 18 anos</span><span class="m">Comissão da Criança e do Adolescente · Salão Nobre</span></span></li></ol>
+<a class="src" href="https://www.saopaulo.sp.leg.br/audienciaspublicas/">Agenda completa e inscrições</a>
+</aside>
+</section>
+<section class="sec" id="camara">
+<h2>Também na Câmara</h2>
+<div class="grid"><article class="s"><p class="kick">CPI dos Devedores</p><h3>Vivo diz à CPI que não reconhece dívida de R$ 481 milhões com a cidade</h3><div class="serif"><p>Segundo o presidente da CPI, vereador Sansão Pereira (Republicanos), a operadora deve R$ 481 milhões ao município, dos quais R$ 392 milhões em aberto e R$ 89 milhões parcelados. O diretor financeiro da Vivo, Rodrigo Rossi Monari, afirmou que a empresa não reconhece o débito e que venceu processos de IPTU e de taxa de fiscalização. Sansão também citou a Terra Networks, do mesmo grupo, que deve R$ 407,1 milhões de ISS e está na lista pública de devedores do município.</p></div><a class="src" href="https://www.saopaulo.sp.leg.br/blog/cpi-dos-devedores-vivo-nao-reconhece-divida-tributaria-de-r-481-milhoes/">Fonte: Câmara Municipal</a></article><article class="s"><p class="kick">Barulho</p><h3>Projeto que muda o PSIU perde o trecho sobre obras e grandes eventos</h3><div class="serif"><p>Na terceira audiência sobre o PL 403/2026, a Prefeitura apresentou um texto substitutivo que tira do projeto o ruído de obras e de grandes eventos, que devem ganhar leis próprias. O secretário das Subprefeituras, Fabricio Cobra Arbex, disse que a proposta flexibiliza o PSIU, cria blitzes e facilita fechar comércios irregulares, sobretudo nas periferias. Nova audiência na quarta (2), às 13h.</p></div><a class="src" href="https://www.saopaulo.sp.leg.br/blog/poluicao-sonora-e-psiu-camara-retoma-debate-sobre-mudancas-nas-regras-de-fiscalizacao/">Fonte: Câmara Municipal</a></article><article class="s"><p class="kick">Bicicleta</p><h3>Comissão cobra ciclovias conectadas, e vereadora diz que licitação para chegar a 1.000 km está lenta</h3><div class="serif"><p>A Comissão de Trânsito discutiu a malha cicloviária com o Instituto Cordial, que apresentou dados indicando risco maior de ultrapassagens perigosas onde não há ciclovia. A vereadora Renata Falzoni (PSB) lembrou a promessa da gestão de passar de 730 km para 1.000 km e pediu bicicletários em trens e terminais da periferia. O presidente da comissão, Nabil Bonduki (PT), disse que as condições estão abaixo do padrão mínimo.</p></div><a class="src" href="https://www.saopaulo.sp.leg.br/blog/mobilidade-urbana-comissao-quer-integracao-de-trajetos-na-infraestrutura-cicloviaria-da-capital/">Fonte: Câmara Municipal</a></article><article class="s"><p class="kick">Enchentes</p><h3>Vereadores pedem à Prefeitura prazos de piscinões no Campo Limpo e em Itaquera</h3><div class="serif"><p>A Comissão Extraordinária de Meio Ambiente aprovou pedidos de informação sobre alagamentos. Amanda Paschoal (PSOL) quer novos prazos para o Piscinão do Capão Redondo e para a canalização de córregos na Bacia do Pirajuçara. Alessandro Guedes (PT) pediu dados sobre a drenagem dos lagos do Parque do Carmo e o andamento das obras do Piscinão de Itaquera.</p></div><a class="src" href="https://www.saopaulo.sp.leg.br/blog/campo-limpo-parque-do-carmo-e-itaquera-comissao-aprova-pedidos-de-informacoes/">Fonte: Câmara Municipal</a></article><article class="s"><p class="kick">Memória</p><h3>Livro reúne 118 entrevistas com ex-vereadores, da ditadura à Máfia dos Fiscais</h3><div class="serif"><p>&quot;Vossa Excelência, a Memória&quot; nasceu do programa de mesmo nome da Rede Câmara SP e traz depoimentos de nomes como Luiza Erundina, Gilberto Kassab e Eduardo Suplicy. Lançamento na quinta (3), às 19h, no Plenário 1º de Maio.</p></div><a class="src" href="https://www.saopaulo.sp.leg.br/blog/de-prisoes-na-ditadura-a-mafia-dos-fiscais-livro-revela-bastidores-da-politica-paulistana/">Fonte: Câmara Municipal</a></article></div>
+</section>
+</main>
+<section class="how" id="como"><div class="wrap">
+<h2 style="font-size:22px;margin:0 0 16px">Como é feito</h2>
+<div class="cols">
+<div><h3>Fontes públicas</h3><p>Notícias e agenda da Câmara Municipal, sessões transmitidas ao vivo e, em breve, os atos do Diário Oficial da Cidade.</p></div>
+<div><h3>Rascunho por IA</h3><p>Um modelo de IA lê as fontes, escolhe o que importa e escreve um primeiro rascunho em linguagem direta.</p></div>
+<div><h3>Revisão humana</h3><p>Um editor confere nomes, números e contexto antes de publicar. Cada texto leva o link da fonte original.</p></div>
+</div></div></section>
+<footer><div class="wrap">Boletim Paulistano · São Paulo · Projeto independente, sem vínculo com a Câmara ou a Prefeitura.</div></footer>
+</body></html>

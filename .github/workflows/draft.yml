@@ -1,0 +1,36 @@
+# Every morning at 06:00 in São Paulo (09:00 UTC): draft the day's edition
+# and open a pull request for the editor to review. Nothing goes live from here.
+name: Draft daily edition
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  draft:
+    # Phase 2 (Diário Oficial) must run from Brazil: the gazette blocks foreign IPs.
+    # Then swap this for a self-hosted runner on a VPS in São Paulo: runs-on: [self-hosted, brasil]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python run_daily.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Open review pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D=$(date -u +%Y-%m-%d)
+          git config user.name "boletim-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git checkout -b "rascunho/$D"
+          git add data/
+          git commit -m "Rascunho da edição de $D" || exit 0
+          git push -u origin "rascunho/$D"
+          gh pr create --title "Edição de $D (revisar)" \
+            --body "Revise nomes, números e links em data/$D.json. Quando estiver certo, troque \"status\" para \"publicado\" e faça o merge."
