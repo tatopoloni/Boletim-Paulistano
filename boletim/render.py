@@ -15,17 +15,17 @@ CSS = """
 /* VOICE everyday civic news: calm, dense, trustworthy
    IDEA a São Paulo metrô line map: the week's agenda is a line, each meeting a station
    PICTURE the agenda drawn as a red metrô line with stations and hanging times
-   COLOUR white / near-black ink; Linha 3 red leads, metrô line colours as a masthead stripe
+   COLOUR white / near-black ink; red leads; masthead stripe in the city flag's colours (white, red, green, gold, black)
    TYPE Archivo (display, UI) + Source Serif 4 (story text)
    LAYOUT laptop: lead + figures left, agenda line right; phone: masthead, lead, line, stories */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#ececec);--soft:light-dark(#5b5b5b,#a4a4a4);--rule:light-dark(#e2e2e2,#2b2c30);--red:light-dark(#d6261c,#ff5a4e);--panel:light-dark(#f5f5f4,#1a1b1e)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#ececec);--soft:light-dark(#5b5b5b,#a4a4a4);--rule:light-dark(#e2e2e2,#2b2c30);--red:light-dark(#D52B1E,#ff5a4e);--panel:light-dark(#f5f5f4,#1a1b1e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 .proto{background:var(--panel);font-size:13px;color:var(--soft);padding:8px 0;border-bottom:1px solid var(--rule)}
-.stripe{display:flex;height:8px}.stripe i{flex:1}
+.stripe{display:flex;height:10px;border-bottom:1px solid var(--rule)}.stripe i{display:block}
 header.mast{padding:22px 0 18px;border-bottom:1px solid var(--rule)}
 .mrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
 .name{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.02;letter-spacing:-.025em;margin:0}
@@ -110,7 +110,10 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(max-width:600px){.alert .wrap{grid-template-columns:minmax(0,1fr)}}
 """
 
-LINE_COLOURS = ["#0455A1", "#007E5E", "#EE372F", "#FFD400", "#9B3894", "#9E9E9D", "#F04E23", "#00A88E"]
+# City of São Paulo flag: white field, red Cross of the Order of Christ, coat of arms in green, gold and black.
+# Red and white dominate as on the flag; the narrow centre bands stand in for the coat of arms.
+FLAG_STRIPE = [("#D52B1E", 6), ("#FFFFFF", 2), ("#009B3A", 1), ("#F2C200", 1), ("#111111", 1),
+               ("#F2C200", 1), ("#009B3A", 1), ("#FFFFFF", 2), ("#D52B1E", 6)]
 
 
 def e(s):
@@ -239,7 +242,7 @@ def render(ed, alerta: dict | None = None):
     links += [("vigilancia", "Fiscalização")] if health else []
     links += [("camara", "Câmara"), ("como", "Como é feito")]
     nav = "".join(f'<a href="#{a}">{t}</a>' for a, t in links)
-    stripe = "".join(f'<i style="background:{c}"></i>' for c in LINE_COLOURS)
+    stripe = "".join(f'<i style="background:{c};flex:{w}"></i>' for c, w in FLAG_STRIPE)
     draft_note = ""
     if ed.get("status") == "rascunho":
         note = ed.get("note") or "Rascunho gerado por IA, ainda não revisado por um editor."
