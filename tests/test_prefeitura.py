@@ -41,6 +41,8 @@ def test_matcher_finds_real_acts_and_ignores_unrelated():
     assert diario.related_acts(milk, PUBS)[0]["org"] == "Secretaria Municipal da Educação"
     assert diario.related_acts(square, PUBS)[0]["type"] == "Lei"
     assert diario.related_acts(pets, PUBS) == []
+    overlap = [{"type": "Ata", "org": "X", "url": "u", "text": "evento na Praça da Sé ontem"}]
+    assert diario.related_acts({"title": "Natal na Praça da Sé", "summary": "", "text": ""}, overlap) == []
 
 
 def test_announcement_reaches_draft_and_doc_link_is_checked():

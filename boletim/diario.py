@@ -345,6 +345,7 @@ def related_acts(announcement: dict, pubs: list[dict], k: int = 3, max_df: int =
     scored = []
     for p, low in zip(pubs, lows):
         hits = {t for t in rare if t.lower() in low}
+        hits = {t for t in hits if not any(t != o and t.lower() in o.lower() for o in hits)}   # "praça da sé" ⊂ "na praça da sé"
         if len(hits) >= 2 and hits & strong:
             scored.append((len(hits & strong) * 3 + len(hits), sorted(hits), p))
     scored.sort(key=lambda x: x[0], reverse=True)
