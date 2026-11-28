@@ -56,3 +56,23 @@ def test_render_escapes_and_bans_draft(tmp_path):
     assert "Protótipo" in html
     ed["status"] = "publicado"
     assert 'class="proto"' not in render.render(ed)
+
+
+def test_draft_reads_tool_call():
+    posts = fetch_camara.fetch_posts(session=FakeSession())
+    edition_in = {"lead": {"kicker": "k", "title": "via ferramenta", "body": ["p"], "source": "s", "source_url": posts[0]["url"]},
+                  "figures": [], "stories": [], "agenda": []}
+    block = SimpleNamespace(type="tool_use", name="publicar_edicao", input=edition_in)
+    client = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: SimpleNamespace(content=[SimpleNamespace(type="thinking"), block])))
+    edition, problems = draft.draft_edition("Sábado", posts, {"url": "u", "text": ""}, client=client)
+    assert edition["lead"]["title"] == "via ferramenta" and problems == []
+
+
+def test_draft_retries_bad_json():
+    posts = fetch_camara.fetch_posts(session=FakeSession())
+    good = json.dumps({"lead": {"kicker": "k", "title": "ok", "body": ["p"], "source": "s", "source_url": posts[0]["url"]},
+                       "figures": [], "stories": [], "agenda": []})
+    replies = iter(['{"lead": {"title": "quebrado" "x"}}', good])
+    client = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: SimpleNamespace(content=[SimpleNamespace(type="text", text=next(replies))])))
+    edition, _ = draft.draft_edition("Sábado", posts, {"url": "u", "text": ""}, client=client)
+    assert edition["lead"]["title"] == "ok"

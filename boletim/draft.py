@@ -22,13 +22,33 @@ Regras editoriais:
 - Temas polêmicos: descreva o que o projeto propõe, sem tomar partido.
 - Cada texto deve trazer o link exato da fonte usada, copiado do material.
 
-Responda SOMENTE com um objeto JSON neste formato:
-{
-  "lead": {"kicker": str, "title": str, "body": [3 parágrafos], "source": "Câmara Municipal de São Paulo", "source_url": str},
-  "figures": [{"value": str, "label": str}],   // 2 a 3 números do dia, todos presentes no material
-  "stories": [{"kicker": str, "title": str, "body": str (60-90 palavras), "source_url": str}],  // 3 a 6
-  "agenda": [{"day": "Qua 2", "time": "10h", "body": str, "what": str, "where": str, "today": bool}]
-}"""
+Entregue a edição chamando a ferramenta publicar_edicao, uma única vez, com todos os campos.
+"""
+
+
+STR = {"type": "string"}
+TOOL = {
+    "name": "publicar_edicao",
+    "description": "Entrega a edição do dia do Boletim Paulistano.",
+    "input_schema": {
+        "type": "object",
+        "required": ["lead", "figures", "stories", "agenda"],
+        "properties": {
+            "lead": {"type": "object", "required": ["kicker", "title", "body", "source", "source_url"], "properties": {
+                "kicker": STR, "title": STR, "source": STR, "source_url": STR,
+                "body": {"type": "array", "items": STR, "description": "3 parágrafos"}}},
+            "figures": {"type": "array", "description": "2 a 3 números presentes no material", "items": {
+                "type": "object", "required": ["value", "label"], "properties": {"value": STR, "label": STR}}},
+            "stories": {"type": "array", "description": "3 a 6 notícias de 60 a 90 palavras", "items": {
+                "type": "object", "required": ["kicker", "title", "body", "source_url"],
+                "properties": {"kicker": STR, "title": STR, "body": STR, "source_url": STR}}},
+            "agenda": {"type": "array", "items": {
+                "type": "object", "required": ["day", "time", "body", "what", "where", "today"],
+                "properties": {"day": {"type": "string", "description": "ex.: Qua 2"}, "time": {"type": "string", "description": "ex.: 10h"},
+                               "body": STR, "what": STR, "where": STR, "today": {"type": "boolean"}}}},
+        },
+    },
+}
 
 
 def build_prompt(date_label: str, posts: list[dict], agenda: dict) -> str:
@@ -59,17 +79,28 @@ def check(edition: dict, allowed_urls: set[str]) -> list[str]:
     return problems
 
 
+def extract(msg) -> dict:
+    for b in msg.content:
+        if getattr(b, "type", "") == "tool_use" and b.name == TOOL["name"]:
+            return dict(b.input)
+    text = "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "text") == "text")
+    return parse_json(text)
+
+
 def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None) -> tuple[dict, list[str]]:
     if client is None:
         import anthropic
         client = anthropic.Anthropic()
-    msg = client.messages.create(
-        model=MODEL,
-        max_tokens=4000,
-        system=SYSTEM,
-        messages=[{"role": "user", "content": build_prompt(date_label, posts, agenda)}],
-    )
-    text = "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "text") == "text")
-    edition = parse_json(text)
+    messages = [{"role": "user", "content": build_prompt(date_label, posts, agenda)}]
+    last_error = None
+    for _ in range(2):  # one retry
+        msg = client.messages.create(model=MODEL, max_tokens=16000, system=SYSTEM, tools=[TOOL], messages=messages)
+        try:
+            edition = extract(msg)
+            break
+        except (ValueError, json.JSONDecodeError) as err:
+            last_error = err
+    else:
+        raise RuntimeError(f"no usable edition after retry: {last_error}")
     allowed = {p["url"] for p in posts}
     return edition, check(edition, allowed)
