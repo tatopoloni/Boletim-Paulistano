@@ -1,0 +1,31 @@
+# Temporary: save the sidewalk-table permits and authorised-events files to the "amostras" branch.
+name: Save source samples
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir s && cd s
+          for id in relacao-de-termo-de-permissao-de-uso-para-mesas-e-cadeiras-ativos eventos-autorizados; do
+            curl -s -m 60 "https://dados.prefeitura.sp.gov.br/api/3/action/package_show?id=$id" > $id.json
+            python3 - "$id" <<'EOF'
+          import json, sys, subprocess
+          pid = sys.argv[1]
+          rs = json.load(open(pid + ".json"))["result"]["resources"]
+          for r in rs:
+              print(pid, "|", r.get("name"), "|", r.get("format"), "|", r.get("created", "")[:10], "|", (r.get("last_modified") or "")[:10], "|", r.get("url"))
+          data = [r for r in rs if (r.get("format") or "").upper() in ("CSV", "XLSX", "XLS", "ODS") and "dicion" not in (r.get("name") or "").lower()]
+          data.sort(key=lambda r: r.get("created") or "", reverse=True)
+          for i, r in enumerate(data[:2]):
+              ext = (r.get("format") or "bin").lower()
+              subprocess.run(["curl", "-sL", "-m", "120", "-o", f"{pid}_{i}.{ext}", r["url"]])
+          EOF
+          done
+          ls -la
+      - name: Push samples branch
+        run: |
+          cd s && git init -q && git checkout -q -b amostras && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm samples
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" amostras
