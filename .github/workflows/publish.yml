@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Render newest edition
-        run: python -m boletim.render "$(ls data/*.json | sort | tail -1)" site
+        run: python -m boletim.render "$(ls data/2*.json | sort | tail -1)" site
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
   deploy:

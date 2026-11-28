@@ -1,0 +1,30 @@
+# Every 15 minutes: check the CGE for active flooding points or a fresh alert
+# bulletin. When the picture changes, save data/live/alerta.json; that push
+# triggers "Publish site", which shows or removes the red banner.
+# The banner uses official CGE numbers only, no AI text, so it skips editor review.
+name: Check flooding (CGE)
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: floods, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - run: python check_floods.py
+      - name: Save if changed
+        run: |
+          git add data/live/alerta.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git config user.name "boletim-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git commit -m "Alerta de alagamento (CGE) atualizado"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done

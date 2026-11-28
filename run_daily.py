@@ -11,7 +11,9 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from boletim import draft, fetch_camara, render
+from datetime import timedelta
+
+from boletim import cidade, draft, fetch_camara, render
 
 DIAS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"]
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
@@ -22,16 +24,33 @@ def label(d: datetime) -> str:
     return f"{DIAS[d.weekday()]}, {d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
+def gather_city(today: datetime) -> dict:
+    """City sources; any one failing must not stop the edition."""
+    city = {"notices": [], "floods": None, "weather": []}
+    yesterday = today - timedelta(days=1)
+    for key, fn in (("notices", lambda: cidade.fetch_notices(hours=48)),
+                    ("floods", lambda: {"url": cidade.flood_url(yesterday), "points": cidade.fetch_floods(yesterday)}),
+                    ("weather", lambda: cidade.fetch_cge_news()[:2])):
+        try:
+            city[key] = fn()
+        except Exception as err:
+            print(f"city source '{key}' failed: {err}")
+    print(f"city: {len(city['notices'])} notices, "
+          f"{len((city['floods'] or {}).get('points', []))} flood points yesterday, {len(city['weather'])} CGE bulletins")
+    return city
+
+
 def main():
     today = datetime.now(fetch_camara.BRT)
     posts = fetch_camara.fetch_posts(hours=48)
     agenda = fetch_camara.fetch_agenda()
     meetings = draft.load_meetings()
+    city = gather_city(today)
     print(f"{len(posts)} Council posts, {len(meetings)} recorded meeting reports")
-    if not posts and not meetings:
+    if not posts and not meetings and not city["notices"]:
         print("Nothing new; nothing to draft.")
         return 0
-    edition, problems = draft.draft_edition(label(today), posts, agenda, meetings=meetings)
+    edition, problems = draft.draft_edition(label(today), posts, agenda, meetings=meetings, city=city)
     edition.update({
         "date": today.strftime("%Y-%m-%d"),
         "date_label": label(today),

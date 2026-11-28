@@ -47,6 +47,13 @@ The audio is kept as a GitHub artifact for 7 days (Actions → the run → Artif
 
 Test it: Actions → "Record Council streams" → Run workflow, with "minutes" = 5 while a room is live.
 
+## City: traffic, works and flooding
+
+- **Daily, in the "Na cidade" section:** `boletim/cidade.py` reads the last 48h of notices from CET/Mobilidade, Obras (SIURB) and Subprefeituras on prefeitura.sp.gov.br. It also reads yesterday's flooding points and the latest bulletins from the CGE (cgesp.org). Claude turns them into 3 to 8 practical items, and they go through your review like the rest of the edition.
+- **Live flood alert, every 15 minutes:** `check_floods.py` (workflow "Check flooding (CGE)") looks for active flooding points or a CGE bulletin from the last 3 hours that declares "estado de atenção/alerta". When the situation changes it updates `data/live/alerta.json`, and the site shows or removes a red banner. The banner uses only the CGE's own numbers and street names, with no AI text, which is why it goes live without review. If the checks stop, the banner hides itself in the browser after 3 hours.
+
+Note: GitHub pauses scheduled workflows in a repository with no activity for 60 days. The bot commits count as activity.
+
 ## Known limits and next phases
 
 - **The Diário Oficial blocks foreign visitors.** `diariooficial.prefeitura.sp.gov.br` returns "blocked from your country" outside Brazil. GitHub's runners are abroad, so phase 2 (reading the ~800 daily gazette acts: appointments, contracts, procurement) needs a small server in Brazil, e.g. a VPS in the São Paulo region registered as a self-hosted runner. See the comment in `draft.yml`.

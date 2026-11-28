@@ -25,6 +25,10 @@ Regras editoriais:
 - Reuniões gravadas: são a nossa reportagem própria, priorize-as quando houver decisão ou debate relevante.
   Use como citação direta apenas as falas listadas em "Falas verificadas". Nomes marcados "(grafia a
   confirmar)" devem continuar marcados assim. Nesses textos, use "source": "Transcrição da reunião".
+- "Na cidade" (campo cidade): 3 a 8 avisos práticos de interdições, obras, zeladoria, alagamentos e tempo.
+  Priorize o que afeta quem circula pela cidade nos próximos dias; ignore interdições que já terminaram.
+  Copie ruas, horários e datas exatamente como estão no aviso oficial. Se houve pontos de alagamento ontem,
+  faça um item "alagamento" com o total, quantos ficaram intransitáveis e as vias principais.
 
 Entregue a edição chamando a ferramenta publicar_edicao, uma única vez, com todos os campos.
 """
@@ -47,6 +51,14 @@ TOOL = {
                 "type": "object", "required": ["kicker", "title", "body", "source_url"],
                 "properties": {"kicker": STR, "title": STR, "body": STR, "source_url": STR,
                                "source": {"type": "string", "description": "Câmara Municipal ou Transcrição da reunião"}}}},
+            "cidade": {"type": "array", "description": "Avisos da seção Na cidade", "items": {
+                "type": "object", "required": ["kind", "title", "body", "source_url"],
+                "properties": {"kind": {"type": "string", "enum": ["interdição", "obra", "zeladoria", "alagamento", "tempo", "outro"]},
+                               "title": STR, "body": {"type": "string", "description": "1 a 2 frases"},
+                               "when": {"type": "string", "description": "ex.: Até 4/12, das 23h às 5h"},
+                               "where": {"type": "string", "description": "Bairro ou região"},
+                               "source": {"type": "string", "description": "CET, Obras, Subprefeituras ou CGE"},
+                               "source_url": STR}}},
             "agenda": {"type": "array", "items": {
                 "type": "object", "required": ["day", "time", "body", "what", "where", "today"],
                 "properties": {"day": {"type": "string", "description": "ex.: Qua 2"}, "time": {"type": "string", "description": "ex.: 10h"},
@@ -56,8 +68,22 @@ TOOL = {
 }
 
 
-def build_prompt(date_label: str, posts: list[dict], agenda: dict, meetings: list[dict] | None = None) -> str:
+def build_prompt(date_label: str, posts: list[dict], agenda: dict, meetings: list[dict] | None = None,
+                 city: dict | None = None) -> str:
     parts = [f"Data da edição: {date_label}\n"]
+    if city:
+        parts.append("== NA CIDADE: AVISOS OFICIAIS (últimas 48h) ==")
+        for n in city.get("notices", []):
+            parts.append(f"\n--- [{n['source']}] {n['title']}\nURL: {n['url']}\nPublicado: {n['published']}\n{n['summary']}\n{n['text'][:1500]}")
+        fl = city.get("floods") or {}
+        pts = fl.get("points", [])
+        parts.append(f"\n== ALAGAMENTOS ONTEM (CGE) ==\nURL: {fl.get('url', '')}\nTotal: {len(pts)} pontos, "
+                     f"{sum(1 for p in pts if not p['passable'])} intransitáveis")
+        for p in pts[:20]:
+            parts.append(f"- {p.get('zone')} / {p.get('neighbourhood')}: {p.get('street')} ({p.get('time')}), "
+                         f"{'transitável' if p['passable'] else 'intransitável'}")
+        for n in city.get("weather", [])[:2]:
+            parts.append(f"\n== BOLETIM DO CGE ==\n{n['title']}\nURL: {n['url']}\nPublicado: {n['published']}\n{n['text'][:1200]}")
     if meetings:
         parts.append("== REUNIÕES GRAVADAS E TRANSCRITAS PELO BOLETIM ==")
         for m in meetings:
@@ -101,7 +127,8 @@ def check(edition: dict, allowed_urls: set[str]) -> list[str]:
     for key in ("lead", "stories", "agenda"):
         if key not in edition:
             problems.append(f"missing '{key}'")
-    used = [edition.get("lead", {}).get("source_url")] + [s.get("source_url") for s in edition.get("stories", [])]
+    used = ([edition.get("lead", {}).get("source_url")] + [s.get("source_url") for s in edition.get("stories", [])]
+            + [c.get("source_url") for c in edition.get("cidade", [])])
     for u in used:
         if u not in allowed_urls:
             problems.append(f"source URL not in today's material: {u}")
@@ -116,11 +143,12 @@ def extract(msg) -> dict:
     return parse_json(text)
 
 
-def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None, meetings: list[dict] | None = None) -> tuple[dict, list[str]]:
+def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None, meetings: list[dict] | None = None,
+                  city: dict | None = None) -> tuple[dict, list[str]]:
     if client is None:
         import anthropic
         client = anthropic.Anthropic()
-    messages = [{"role": "user", "content": build_prompt(date_label, posts, agenda, meetings)}]
+    messages = [{"role": "user", "content": build_prompt(date_label, posts, agenda, meetings, city)}]
     last_error = None
     for _ in range(2):  # one retry
         msg = client.messages.create(model=MODEL, max_tokens=16000, system=SYSTEM, tools=[TOOL], messages=messages)
@@ -132,4 +160,8 @@ def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None,
     else:
         raise RuntimeError(f"no usable edition after retry: {last_error}")
     allowed = {p["url"] for p in posts} | {m["transcript_url"] for m in (meetings or [])}
+    if city:
+        allowed |= {n["url"] for n in city.get("notices", []) + city.get("weather", [])}
+        if city.get("floods"):
+            allowed.add(city["floods"]["url"])
     return edition, check(edition, allowed)

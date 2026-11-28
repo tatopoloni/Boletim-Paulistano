@@ -66,8 +66,23 @@ article.s p{margin:0 0 8px}
 .how h3{font-size:16px;margin:0 0 4px}.how p{margin:0;font-size:15px;color:var(--soft)}
 footer{padding:20px 0 32px;font-size:14px;color:var(--soft)}
 a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.alert{background:#b3261e;color:#fff;padding:14px 0}
+.alert .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start}
+.alert strong{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.alert p{margin:0;font-size:15px;line-height:1.45}
+.alert a{color:#fff;text-decoration-color:#fff}
+.alert .lbl{font-weight:800;font-size:14px;background:#fff;color:#b3261e;padding:3px 9px;border-radius:12px;white-space:nowrap}
+.city{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.city li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.city .k{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:10px;margin-bottom:8px;background:var(--panel)}
+.city .k.alagamento,.city .k.tempo{background:color-mix(in srgb,#0455A1 16%,var(--bg));color:light-dark(#0455A1,#8cb8ff)}
+.city .k.interdição,.city .k.obra{background:color-mix(in srgb,#FFD400 30%,var(--bg))}
+.city h3{font-size:19px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+.city p{margin:0 0 6px}
+.city .ww{font-size:14px;color:var(--soft)}
 @media(max-width:600px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.figs strong{font-size:19px}.figs span{font-size:13px;display:block;line-height:1.35}.figs div{padding-right:8px}nav{gap:0 16px}nav a{padding:8px 0}}
-@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.grid,.how .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.grid,.how .cols,.city{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.alert .wrap{grid-template-columns:minmax(0,1fr)}}
 """
 
 LINE_COLOURS = ["#0455A1", "#007E5E", "#EE372F", "#FFD400", "#9B3894", "#9E9E9D", "#F04E23", "#00A88E"]
@@ -77,7 +92,36 @@ def e(s):
     return escape(str(s).replace("R$ ", "R$\u00a0"), quote=True)
 
 
-def render(ed):
+def alert_html(al: dict | None) -> str:
+    """Live CGE flood alert, from official data only. Hides itself in the browser once 3h stale."""
+    if not al or not al.get("active"):
+        return ""
+    pts = al.get("points", 0)
+    line = (f"{pts} ponto{'s' if pts != 1 else ''} de alagamento ativo{'s' if pts != 1 else ''}"
+            + (f", {al['impassable']} intransitáve{'is' if al['impassable'] != 1 else 'l'}" if al.get("impassable") else "")
+            if pts else "Sem pontos de alagamento ativos no momento")
+    streets = ("<p>" + e("; ".join(al.get("streets", []))) + "</p>") if al.get("streets") else ""
+    bulletin = (f'<p>Boletim do CGE: <a href="{e(al["bulletin"]["url"])}">{e(al["bulletin"]["title"])}</a></p>'
+                if al.get("bulletin") else "")
+    hhmm = al["checked"][11:16]
+    return (f'<div class="alert" role="status" id="alerta" data-checked="{e(al["checked"])}"><div class="wrap">'
+            f'<span class="lbl">Alagamentos</span><div><strong>{e(line)}</strong>{streets}{bulletin}'
+            f'<p>Dados do CGE da Prefeitura, atualizados às {e(hhmm)}. <a href="{e(al["flood_url"])}">Ver todos os pontos</a></p></div></div></div>'
+            '<script>{const a=document.getElementById("alerta");if(a&&Date.now()-Date.parse(a.dataset.checked)>3*3600e3)a.remove()}</script>')
+
+
+def city_html(items: list[dict]) -> str:
+    if not items:
+        return ""
+    lis = "".join(
+        f'<li><span class="k {e(i.get("kind", "outro"))}">{e(i.get("kind", "outro").capitalize())}</span><h3>{e(i["title"])}</h3>'
+        f'<p>{e(i["body"])}</p><p class="ww">{e(" · ".join(x for x in (i.get("when"), i.get("where")) if x))}</p>'
+        f'<a class="src" href="{e(i["source_url"])}">Fonte: {e(i.get("source") or "Prefeitura de São Paulo")}</a></li>'
+        for i in items)
+    return f'<section class="sec" id="cidade"><h2>Na cidade</h2><p class="sub" style="color:var(--soft);margin:0 0 4px">Interdições, obras e chuva: o que afeta quem circula por São Paulo.</p><ul class="city">{lis}</ul></section>'
+
+
+def render(ed, alerta: dict | None = None):
     lead = ed["lead"]
     figs = "".join(f'<div><strong>{e(f["value"])}</strong><span>{e(f["label"])}</span></div>' for f in ed.get("figures", []))
     lead_body = "".join(f"<p>{e(p)}</p>" for p in lead["body"])
@@ -113,10 +157,11 @@ def render(ed):
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 {draft_note}
+{alert_html(alerta)}
 <div class="stripe" aria-hidden="true">{stripe}</div>
 <header class="mast"><div class="wrap mrow">
 <div><p class="name">Boletim <b>Paulistano</b></p><p class="tag">{e(TAGLINE)}</p></div>
-<nav aria-label="Seções"><a href="#hoje">Hoje</a><a href="#semana">A semana na Câmara</a><a href="#camara">Câmara</a><a href="#como">Como é feito</a></nav>
+<nav aria-label="Seções"><a href="#hoje">Hoje</a><a href="#semana">A semana na Câmara</a><a href="#cidade">Na cidade</a><a href="#camara">Câmara</a><a href="#como">Como é feito</a></nav>
 </div></header>
 <main class="wrap">
 <section class="top" id="hoje">
@@ -135,6 +180,7 @@ def render(ed):
 <a class="src" href="{e(ed["agenda_source_url"])}">Agenda completa e inscrições</a>
 </aside>
 </section>
+{city_html(ed.get("cidade", []))}
 <section class="sec" id="camara">
 <h2>Também na Câmara</h2>
 <div class="grid">{stories}</div>
@@ -143,7 +189,7 @@ def render(ed):
 <section class="how" id="como"><div class="wrap">
 <h2 style="font-size:22px;margin:0 0 16px">Como é feito</h2>
 <div class="cols">
-<div><h3>Fontes públicas</h3><p>Notícias e agenda da Câmara Municipal, sessões transmitidas ao vivo e, em breve, os atos do Diário Oficial da Cidade.</p></div>
+<div><h3>Fontes públicas</h3><p>Câmara Municipal (notícias, agenda e sessões gravadas por nós), avisos da CET, de obras e das subprefeituras, e dados de chuva do CGE.</p></div>
 <div><h3>Rascunho por IA</h3><p>Um modelo de IA lê as fontes, escolhe o que importa e escreve um primeiro rascunho em linguagem direta.</p></div>
 <div><h3>Revisão humana</h3><p>Um editor confere nomes, números e contexto antes de publicar. Cada texto leva o link da fonte original.</p></div>
 </div></div></section>
@@ -152,13 +198,15 @@ def render(ed):
 
 
 def main(data_path, out_dir):
-    ed = json.loads(Path(data_path).read_text(encoding="utf-8"))
+    data_path = Path(data_path)
+    ed = json.loads(data_path.read_text(encoding="utf-8"))
+    live = data_path.parent / "live" / "alerta.json"
+    alerta = json.loads(live.read_text(encoding="utf-8")) if live.exists() else None
     out = Path(out_dir)
     (out / "edicoes").mkdir(parents=True, exist_ok=True)
-    html = render(ed)
-    (out / "index.html").write_text(html, encoding="utf-8")
-    (out / "edicoes" / f'{ed["date"]}.html').write_text(html, encoding="utf-8")
-    print(f"wrote {out/'index.html'} ({len(html):,} bytes)")
+    (out / "index.html").write_text(render(ed, alerta), encoding="utf-8")
+    (out / "edicoes" / f'{ed["date"]}.html').write_text(render(ed), encoding="utf-8")   # archive: no live banner
+    print(f"wrote {out/'index.html'}")
 
 
 if __name__ == "__main__":
