@@ -13,7 +13,7 @@ from pathlib import Path
 
 from datetime import timedelta
 
-from boletim import cidade, draft, fetch_camara, render
+from boletim import cidade, diario, draft, fetch_camara, render
 
 DIAS = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"]
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
@@ -24,17 +24,33 @@ def label(d: datetime) -> str:
     return f"{DIAS[d.weekday()]}, {d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
+def gather_diario(today: datetime) -> dict | None:
+    day, pubs = diario.fetch_latest_edition(today)
+    if not day:
+        return None
+    acts = diario.pick(pubs)
+    licencas = acts.pop("licenca", [])
+    return {"date": day.strftime("%d/%m/%Y"), "edition_url": diario.edition_url(day), "acts": acts,
+            "summary": diario.licence_summary(licencas),
+            "businesses": diario.enrich(diario.licence_companies(licencas))}
+
+
 def gather_city(today: datetime) -> dict:
     """City sources; any one failing must not stop the edition."""
-    city = {"notices": [], "floods": None, "weather": []}
+    city = {"notices": [], "floods": None, "weather": [], "diario": None}
     yesterday = today - timedelta(days=1)
     for key, fn in (("notices", lambda: cidade.fetch_notices(hours=48)),
                     ("floods", lambda: {"url": cidade.flood_url(yesterday), "points": cidade.fetch_floods(yesterday)}),
-                    ("weather", lambda: cidade.fetch_cge_news()[:2])):
+                    ("weather", lambda: cidade.fetch_cge_news()[:2]),
+                    ("diario", lambda: gather_diario(today))):
         try:
             city[key] = fn()
         except Exception as err:
             print(f"city source '{key}' failed: {err}")
+    if city["diario"]:
+        d = city["diario"]
+        print(f"gazette {d['date']}: " + ", ".join(f"{k} {len(v)}" for k, v in d["acts"].items())
+              + f", {len(d['businesses'])} street-level businesses")
     print(f"city: {len(city['notices'])} notices, "
           f"{len((city['floods'] or {}).get('points', []))} flood points yesterday, {len(city['weather'])} CGE bulletins")
     return city
@@ -51,6 +67,9 @@ def main():
         print("Nothing new; nothing to draft.")
         return 0
     edition, problems = draft.draft_edition(label(today), posts, agenda, meetings=meetings, city=city)
+    if city.get("diario"):
+        edition["licencas_resumo"] = {**city["diario"]["summary"], "date": city["diario"]["date"],
+                                      "url": city["diario"]["edition_url"]}
     edition.update({
         "date": today.strftime("%Y-%m-%d"),
         "date_label": label(today),

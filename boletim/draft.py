@@ -29,6 +29,11 @@ Regras editoriais:
   Priorize o que afeta quem circula pela cidade nos próximos dias; ignore interdições que já terminaram.
   Copie ruas, horários e datas exatamente como estão no aviso oficial. Se houve pontos de alagamento ontem,
   faça um item "alagamento" com o total, quantos ficaram intransitáveis e as vias principais.
+- "Pela cidade" (campo pela_cidade): 4 a 8 itens do Diário Oficial sobre a vida dos bairros: novos bares,
+  restaurantes, lojas e espaços culturais licenciados (use o nome fantasia e o endereço do cadastro), mesas
+  na calçada e parklets autorizados, leis que mudam a cidade (nomes de praças, regras), licenças cassadas e
+  imóveis interditados. Prefira o curioso e o concreto. Nunca cite nomes ou números de documento de pessoas
+  físicas: só empresas e órgãos públicos. Cada item leva o link do ato no Diário Oficial.
 
 Entregue a edição chamando a ferramenta publicar_edicao, uma única vez, com todos os campos.
 """
@@ -59,6 +64,12 @@ TOOL = {
                                "where": {"type": "string", "description": "Bairro ou região"},
                                "source": {"type": "string", "description": "CET, Obras, Subprefeituras ou CGE"},
                                "source_url": STR}}},
+            "pela_cidade": {"type": "array", "description": "Itens da seção Pela cidade (Diário Oficial)", "items": {
+                "type": "object", "required": ["kind", "title", "body", "source_url"],
+                "properties": {"kind": {"type": "string", "enum": ["novo negócio", "mesas na calçada", "lei", "fechamento", "outro"]},
+                               "title": STR, "body": {"type": "string", "description": "1 a 2 frases"},
+                               "where": {"type": "string", "description": "Rua e bairro, ou subprefeitura"},
+                               "source_url": STR}}},
             "agenda": {"type": "array", "items": {
                 "type": "object", "required": ["day", "time", "body", "what", "where", "today"],
                 "properties": {"day": {"type": "string", "description": "ex.: Qua 2"}, "time": {"type": "string", "description": "ex.: 10h"},
@@ -82,6 +93,18 @@ def build_prompt(date_label: str, posts: list[dict], agenda: dict, meetings: lis
         for p in pts[:20]:
             parts.append(f"- {p.get('zone')} / {p.get('neighbourhood')}: {p.get('street')} ({p.get('time')}), "
                          f"{'transitável' if p['passable'] else 'intransitável'}")
+        do = city.get("diario")
+        if do:
+            parts.append(f"\n== DIÁRIO OFICIAL DE {do['date']} (PELA CIDADE) ==\nEdição: {do['edition_url']}")
+            for k, label in (("lei", "LEIS E DECRETOS"), ("mesas", "MESAS NA CALÇADA / PARKLETS"),
+                             ("cassacao", "CASSAÇÕES"), ("interdicao", "INTERDIÇÕES")):
+                for p in do["acts"].get(k, [])[:8]:
+                    parts.append(f"- [{label}] {p['org']} | URL: {p['url']}\n  {p['text'][:700]}")
+            for b in do.get("businesses", [])[:40]:
+                parts.append(f"- [NOVO NEGÓCIO LICENCIADO] {b['trade_name'] or b['legal_name']} ({b['activity']}), "
+                             f"{b['street']}, {b['neighbourhood']} · {b['sub']} · aberto em {b['opened']} | URL: {b['url']}")
+            sm = do.get("summary") or {}
+            parts.append(f"Total de licenças de funcionamento deferidas na edição: {sm.get('total', 0)}")
         for n in city.get("weather", [])[:2]:
             parts.append(f"\n== BOLETIM DO CGE ==\n{n['title']}\nURL: {n['url']}\nPublicado: {n['published']}\n{n['text'][:1200]}")
     if meetings:
@@ -128,7 +151,7 @@ def check(edition: dict, allowed_urls: set[str]) -> list[str]:
         if key not in edition:
             problems.append(f"missing '{key}'")
     used = ([edition.get("lead", {}).get("source_url")] + [s.get("source_url") for s in edition.get("stories", [])]
-            + [c.get("source_url") for c in edition.get("cidade", [])])
+            + [c.get("source_url") for c in edition.get("cidade", []) + edition.get("pela_cidade", [])])
     for u in used:
         if u not in allowed_urls:
             problems.append(f"source URL not in today's material: {u}")
@@ -164,4 +187,8 @@ def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None,
         allowed |= {n["url"] for n in city.get("notices", []) + city.get("weather", [])}
         if city.get("floods"):
             allowed.add(city["floods"]["url"])
+        if city.get("diario"):
+            do = city["diario"]
+            allowed |= {do["edition_url"]} | {p["url"] for v in do["acts"].values() for p in v if p.get("url")}
+            allowed |= {b["url"] for b in do.get("businesses", [])}
     return edition, check(edition, allowed)

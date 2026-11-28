@@ -54,9 +54,22 @@ Test it: Actions → "Record Council streams" → Run workflow, with "minutes" =
 
 Note: GitHub pauses scheduled workflows in a repository with no activity for 60 days. The bot commits count as activity.
 
+## Around town: "Pela cidade" (Diário Oficial)
+
+`boletim/diario.py` reads the latest edition of the city gazette, which publishes the whole day's edition on one page (`edicao_consultar&dta=dd/mm/aaaa`, about 2,800 acts on a weekday). It keeps:
+- laws and decrees signed by the mayor
+- sidewalk table and parklet permits ("Espaço Legal")
+- revoked permits
+- building closures
+- operating licences granted to companies
+
+For the licences, each company's CNPJ is looked up in the public registry (BrasilAPI, with minhareceita.org as a fallback). Only bars, restaurants, shops, culture, leisure and personal services are kept, with trade name, activity and address. A chart of licences per subprefeitura is computed by code, not by Claude.
+
+Privacy: personal tax numbers (CPF) are removed before any text reaches Claude, and the prompt forbids naming private individuals; only businesses and public bodies appear.
+
 ## Known limits and next phases
 
-- **The Diário Oficial blocks foreign visitors.** `diariooficial.prefeitura.sp.gov.br` returns "blocked from your country" outside Brazil. GitHub's runners are abroad, so phase 2 (reading the ~800 daily gazette acts: appointments, contracts, procurement) needs a small server in Brazil, e.g. a VPS in the São Paulo region registered as a self-hosted runner. See the comment in `draft.yml`.
+- **The Diário Oficial** blocked a visit from Ireland but answers GitHub's servers (US). If that changes, the gazette reader will need a runner in Brazil (see the comment in `draft.yml`).
 - **Querido Diário doesn't cover the capital day to day.** Its São Paulo city archive stops in March 2025.
 - **The Council's news is its own press office.** It's accurate on facts but institutional. The meeting recordings are the independent reporting.
 - **Official transcripts.** The Council publishes stenographic notes of hearings and plenary sessions 1 to 8 days later. They aren't used yet; they could later correct names in our automatic transcripts.

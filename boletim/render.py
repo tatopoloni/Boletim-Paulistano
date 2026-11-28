@@ -80,8 +80,20 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .city h3{font-size:19px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
 .city p{margin:0 0 6px}
 .city .ww{font-size:14px;color:var(--soft)}
+.city .k.novo,.city .k.mesas{background:color-mix(in srgb,#007E5E 18%,var(--bg));color:light-dark(#00553f,#7fd8b9)}
+.city .k.lei{background:color-mix(in srgb,#9B3894 16%,var(--bg));color:light-dark(#7a2a74,#e3a3dd)}
+.city .k.fechamento{background:color-mix(in srgb,#d6261c 14%,var(--bg));color:var(--red)}
+.town{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.town .city{grid-template-columns:minmax(0,1fr)}
+.lic{background:var(--panel);padding:18px;border-radius:6px}
+.lic h3{font-size:17px;margin:0 0 2px}
+.lic p{margin:0 0 12px;font-size:14px;color:var(--soft)}
+.lic .tot{font-size:36px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px;color:var(--ink)}
+.bar{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:12px;background:#007E5E;border-radius:2px}
+.bar b{font-variant-numeric:tabular-nums;font-weight:600}
 @media(max-width:600px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.figs strong{font-size:19px}.figs span{font-size:13px;display:block;line-height:1.35}.figs div{padding-right:8px}nav{gap:0 16px}nav a{padding:8px 0}}
-@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.grid,.how .cols,.city{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.top,.town{grid-template-columns:minmax(0,1fr)}.grid,.how .cols,.city{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.alert .wrap{grid-template-columns:minmax(0,1fr)}}
 """
 
@@ -110,15 +122,36 @@ def alert_html(al: dict | None) -> str:
             '<script>{const a=document.getElementById("alerta");if(a&&Date.now()-Date.parse(a.dataset.checked)>3*3600e3)a.remove()}</script>')
 
 
+def city_items(items: list[dict], default_source: str = "Prefeitura de São Paulo") -> str:
+    return "".join(
+        f'<li><span class="k {e(i.get("kind", "outro").split()[0])}">{e(i.get("kind", "outro").capitalize())}</span><h3>{e(i["title"])}</h3>'
+        f'<p>{e(i["body"])}</p><p class="ww">{e(" · ".join(x for x in (i.get("when"), i.get("where")) if x))}</p>'
+        f'<a class="src" href="{e(i["source_url"])}">Fonte: {e(i.get("source") or default_source)}</a></li>'
+        for i in items)
+
+
 def city_html(items: list[dict]) -> str:
     if not items:
         return ""
-    lis = "".join(
-        f'<li><span class="k {e(i.get("kind", "outro"))}">{e(i.get("kind", "outro").capitalize())}</span><h3>{e(i["title"])}</h3>'
-        f'<p>{e(i["body"])}</p><p class="ww">{e(" · ".join(x for x in (i.get("when"), i.get("where")) if x))}</p>'
-        f'<a class="src" href="{e(i["source_url"])}">Fonte: {e(i.get("source") or "Prefeitura de São Paulo")}</a></li>'
-        for i in items)
-    return f'<section class="sec" id="cidade"><h2>Na cidade</h2><p class="sub" style="color:var(--soft);margin:0 0 4px">Interdições, obras e chuva: o que afeta quem circula por São Paulo.</p><ul class="city">{lis}</ul></section>'
+    lis = city_items(items)
+    return f'<section class="sec" id="cidade"><h2>Trânsito, obras e chuva</h2><p class="sub" style="color:var(--soft);margin:0 0 4px">O que afeta quem circula por São Paulo.</p><ul class="city">{lis}</ul></section>'
+
+
+def town_html(items: list[dict], lic: dict | None) -> str:
+    if not items and not lic:
+        return ""
+    box = ""
+    if lic and lic.get("total"):
+        top = lic["by_sub"][0][1] if lic.get("by_sub") else 1
+        bars = "".join(f'<div class="bar"><span>{e(n)}</span><i style="width:{100 * c / top:.0f}%"></i><b>{c}</b></div>'
+                       for n, c in lic.get("by_sub", []))
+        box = (f'<aside class="lic"><h3>Licenças de funcionamento</h3><p class="tot">{lic["total"]}</p>'
+               f'<p>deferidas no Diário Oficial de {e(lic.get("date", ""))}, por subprefeitura</p>{bars}'
+               f'<p style="margin-top:12px"><a class="src" href="{e(lic.get("url", ""))}">Edição completa</a></p></aside>')
+    lis = city_items(items, "Diário Oficial da Cidade")
+    return ('<section class="sec" id="pela"><h2>Pela cidade</h2><p class="sub" style="color:var(--soft);margin:0 0 4px">'
+            'Novos negócios, mesas na calçada, leis e fechamentos, direto do Diário Oficial.</p>'
+            f'<div class="town"><ul class="city">{lis}</ul>{box}</div></section>')
 
 
 def render(ed, alerta: dict | None = None):
@@ -161,7 +194,7 @@ def render(ed, alerta: dict | None = None):
 <div class="stripe" aria-hidden="true">{stripe}</div>
 <header class="mast"><div class="wrap mrow">
 <div><p class="name">Boletim <b>Paulistano</b></p><p class="tag">{e(TAGLINE)}</p></div>
-<nav aria-label="Seções"><a href="#hoje">Hoje</a><a href="#semana">A semana na Câmara</a><a href="#cidade">Na cidade</a><a href="#camara">Câmara</a><a href="#como">Como é feito</a></nav>
+<nav aria-label="Seções"><a href="#hoje">Hoje</a><a href="#semana">A semana na Câmara</a><a href="#cidade">Trânsito e chuva</a><a href="#pela">Pela cidade</a><a href="#camara">Câmara</a><a href="#como">Como é feito</a></nav>
 </div></header>
 <main class="wrap">
 <section class="top" id="hoje">
@@ -180,6 +213,7 @@ def render(ed, alerta: dict | None = None):
 <a class="src" href="{e(ed["agenda_source_url"])}">Agenda completa e inscrições</a>
 </aside>
 </section>
+{town_html(ed.get("pela_cidade", []), ed.get("licencas_resumo"))}
 {city_html(ed.get("cidade", []))}
 <section class="sec" id="camara">
 <h2>Também na Câmara</h2>
@@ -189,7 +223,7 @@ def render(ed, alerta: dict | None = None):
 <section class="how" id="como"><div class="wrap">
 <h2 style="font-size:22px;margin:0 0 16px">Como é feito</h2>
 <div class="cols">
-<div><h3>Fontes públicas</h3><p>Câmara Municipal (notícias, agenda e sessões gravadas por nós), avisos da CET, de obras e das subprefeituras, e dados de chuva do CGE.</p></div>
+<div><h3>Fontes públicas</h3><p>Câmara Municipal (notícias, agenda e sessões gravadas por nós), avisos da CET, de obras e das subprefeituras, dados de chuva do CGE e atos do Diário Oficial.</p></div>
 <div><h3>Rascunho por IA</h3><p>Um modelo de IA lê as fontes, escolhe o que importa e escreve um primeiro rascunho em linguagem direta.</p></div>
 <div><h3>Revisão humana</h3><p>Um editor confere nomes, números e contexto antes de publicar. Cada texto leva o link da fonte original.</p></div>
 </div></div></section>
