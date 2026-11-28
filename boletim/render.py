@@ -26,7 +26,7 @@ a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 .proto{background:var(--panel);font-size:13px;color:var(--soft);padding:8px 0;border-bottom:1px solid var(--rule)}
 .stripe{display:flex;height:10px;border-bottom:1px solid var(--rule)}.stripe i{display:block}
-header.mast{padding:22px 0 18px;border-bottom:1px solid var(--rule)}
+header.mast{padding:22px 0 18px;border-bottom:1px solid var(--rule);position:relative}
 .mrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
 .name{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.02;letter-spacing:-.025em;margin:0}
 .name b{color:var(--red);font-weight:800}
@@ -66,6 +66,13 @@ article.s p{margin:0 0 8px}
 .how h3{font-size:16px;margin:0 0 4px}.how p{margin:0;font-size:15px;color:var(--soft)}
 footer{padding:20px 0 32px;font-size:14px;color:var(--soft)}
 a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mright{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+.tema{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;padding:0}
+.tema:hover{border-color:var(--ink)}.tema:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tema svg{width:20px;height:20px}.tema .sol{display:none}
+@media(max-width:600px){.tema{position:absolute;top:22px;right:max(4vw,16px)}.mast .name{padding-right:52px}}
+:root[data-theme=dark] .tema .sol{display:block}:root[data-theme=dark] .tema .lua{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tema .sol{display:block}:root:not([data-theme=light]) .tema .lua{display:none}}
 .alert{background:#b3261e;color:#fff;padding:14px 0}
 .alert .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start}
 .alert strong{font-size:18px;font-weight:800;letter-spacing:-.01em}
@@ -170,6 +177,27 @@ def town_html(items: list[dict], lic: dict | None) -> str:
             f'<div class="town"><ul class="city">{lis}</ul>{box}</div></section>')
 
 
+THEME_BUTTON = ('<button class="tema" id="tema" type="button" aria-label="Mudar para o tema escuro" title="Mudar tema">'
+                '<svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+                'stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+                '<svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+                'aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4'
+                'M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>')
+
+# Follows the device by default; a click overrides and is remembered on this device. Choosing the
+# device's own mode clears the saved choice, so the page follows the device again.
+THEME_SCRIPT = """<script>{
+const root=document.documentElement,btn=document.getElementById("tema"),mq=matchMedia("(prefers-color-scheme: dark)");
+const now=()=>root.dataset.theme||(mq.matches?"dark":"light");
+const label=()=>btn.setAttribute("aria-label",now()==="dark"?"Mudar para o tema claro":"Mudar para o tema escuro");
+btn.addEventListener("click",()=>{const next=now()==="dark"?"light":"dark";
+  try{if(next===(mq.matches?"dark":"light")){localStorage.removeItem("bp-tema");delete root.dataset.theme}
+      else{localStorage.setItem("bp-tema",next);root.dataset.theme=next}}catch(e){root.dataset.theme=next}
+  label()});
+mq.addEventListener("change",label);label();
+}</script>"""
+
+
 def brl(v, compact=False) -> str:
     if v is None:
         return "não informado"
@@ -256,13 +284,14 @@ def render(ed, alerta: dict | None = None):
 <title>{SITE_NAME}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script>try{{const t=localStorage.getItem("bp-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <style>{CSS}</style></head><body>
 {draft_note}
 {alert_html(alerta)}
 <div class="stripe" aria-hidden="true">{stripe}</div>
 <header class="mast"><div class="wrap mrow">
 <div><p class="name">Boletim <b>Paulistano</b></p><p class="tag">{e(TAGLINE)}</p></div>
-<nav aria-label="Seções">{nav}</nav>
+<div class="mright"><nav aria-label="Seções">{nav}</nav>{THEME_BUTTON}</div>
 </div></header>
 <main class="wrap">
 <section class="top" id="hoje">
@@ -298,6 +327,7 @@ def render(ed, alerta: dict | None = None):
 <div><h3>Revisão humana</h3><p>Um editor confere nomes, números e contexto antes de publicar. Cada texto leva o link da fonte original.</p></div>
 </div></div></section>
 <footer><div class="wrap">{SITE_NAME} · São Paulo · Projeto independente, sem vínculo com a Câmara ou a Prefeitura.</div></footer>
+{THEME_SCRIPT}
 </body></html>"""
 
 

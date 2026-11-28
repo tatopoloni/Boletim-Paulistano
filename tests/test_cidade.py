@@ -80,3 +80,13 @@ def test_menu_only_links_to_sections_on_the_page():
     ed["cidade"] = [{"kind": "obra", "title": "t", "body": "b", "source_url": "u"}]
     page = render.render(ed)
     assert 'href="#cidade"' in page and 'id="cidade"' in page
+
+
+def test_theme_switch_present_and_applied_before_paint():
+    ed = json.loads((Path(__file__).parents[1] / "data" / "2026-11-28.json").read_text(encoding="utf-8"))
+    page = render.render(ed)
+    head, body = page.split("</head>", 1)
+    assert 'localStorage.getItem("bp-tema")' in head                 # saved choice applied before the page draws
+    assert head.index("bp-tema") < head.index("<style>")
+    assert 'id="tema"' in body and 'aria-label="Mudar para o tema escuro"' in body
+    assert ":root[data-theme=dark]" in page and "prefers-color-scheme:dark" in page
