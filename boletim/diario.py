@@ -331,14 +331,20 @@ def key_terms(text: str) -> set[str]:
     return {t for t in names | words | money if t.lower() not in STOP and "são paulo" not in t.lower()}
 
 
-def related_acts(announcement: dict, pubs: list[dict], k: int = 3) -> list[dict]:
-    """Gazette acts that share at least two distinctive terms with an announcement (one a proper name or figure)."""
+def related_acts(announcement: dict, pubs: list[dict], k: int = 3, max_df: int = 3) -> list[dict]:
+    """Gazette acts that share distinctive terms with an announcement.
+
+    Only terms that are rare in this edition count (found in at most `max_df` acts): common phrases such as a
+    department's name or "Praça da Sé" link everything to everything. A match needs one rare proper name or
+    figure plus at least one more rare term.
+    """
     terms = key_terms(announcement["title"] + ". " + announcement.get("summary", "") + ". " + announcement.get("text", "")[:1500])
-    strong = {t for t in terms if " " in t or t.startswith("R$")}
+    lows = [p["text"].lower() for p in pubs]
+    rare = {t for t in terms if 0 < sum(1 for low in lows if t.lower() in low) <= max_df}
+    strong = {t for t in rare if " " in t or t.startswith("R$")}
     scored = []
-    for p in pubs:
-        low = p["text"].lower()
-        hits = {t for t in terms if t.lower() in low}
+    for p, low in zip(pubs, lows):
+        hits = {t for t in rare if t.lower() in low}
         if len(hits) >= 2 and hits & strong:
             scored.append((len(hits & strong) * 3 + len(hits), sorted(hits), p))
     scored.sort(key=lambda x: x[0], reverse=True)
