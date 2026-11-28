@@ -1,0 +1,24 @@
+# Temporary: run the city readers against the live sites, without drafting an edition.
+name: Test city sources
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - run: |
+          python - <<'EOF'
+          from datetime import datetime
+          from run_daily import gather_city
+          from boletim.fetch_camara import BRT
+          c = gather_city(datetime.now(BRT))
+          for n in c["notices"]:
+              print("NOTICE", n["published"], "|", n["source"], "|", n["title"])
+          for p in (c["floods"] or {}).get("points", [])[:5]:
+              print("FLOOD", p)
+          for w in c["weather"]:
+              print("CGE", w["published"], "|", w["title"])
+          EOF
