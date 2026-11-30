@@ -1,0 +1,513 @@
+{
+  "lead": {
+    "kicker": "Orçamento 2027",
+    "title": "Câmara encerra audiências do orçamento de 2027; proposta de R$ 146,5 bilhões vai ao 1º turno",
+    "body": [
+      "A Câmara Municipal encerrou no sábado (28) o ciclo de audiências públicas sobre o orçamento de 2027. O último debate regional, da Comissão de Finanças e Orçamento, tratou das zonas norte e leste e ocorreu no CEU Vila Curuça, no Itaim Paulista. A proposta segue agora para a primeira votação em Plenário.",
+      "O PL 752/2026, enviado pelo Executivo, prevê R$ 146,5 bilhões para o ano que vem. Para a zona norte, o texto indica R$ 421,9 milhões, e a maior fatia é da Subprefeitura de Santana/Tucuruvi (R$ 72,2 milhões). As subprefeituras da zona leste somam R$ 432,1 milhões. Segundo a Câmara, Itaquera tem o segundo maior valor da região, atrás da Mooca.",
+      "Pela Secretaria Municipal de Planejamento e Eficiência (Seplan), o coordenador substituto do processo orçamentário, Thiago Luiz Rosasco Ermel, disse que a distribuição regionalizada das despesas soma cerca de R$ 80 bilhões, com R$ 29,7 bilhões para a zona leste e R$ 15,4 bilhões para a zona norte. Ele citou capacidade de investimento de R$ 18,4 bilhões e 292 compromissos do Orçamento Cidadão a serem incluídos no ano que vem."
+    ],
+    "source": "Câmara Municipal",
+    "source_url": "https://www.saopaulo.sp.leg.br/blog/orcamento-2027-camara-encerra-serie-de-audiencias-proposta-segue-para-o-1-turno-de-votacao/"
+  },
+  "figures": [
+    {
+      "value": "R$ 146,5 bilhões",
+      "label": "previstos no orçamento de 2027 (PL 752/2026)"
+    },
+    {
+      "value": "R$ 421,9 milhões",
+      "label": "para as subprefeituras da zona norte em 2027"
+    },
+    {
+      "value": "R$ 432,1 milhões",
+      "label": "para as subprefeituras da zona leste em 2027"
+    }
+  ],
+  "stories": [
+    {
+      "kicker": "Orçamento 2027",
+      "title": "Moradores da zona leste e da zona norte cobram esgoto, UPA e asfalto na audiência do orçamento",
+      "body": "Mais de 40 moradores se inscreveram na audiência de sábado (28) no Itaim Paulista. Ilza Donizete Barbosa, do Conselho do Meio Ambiente do Itaim Paulista, pediu providências para o Córrego Tijuco Preto. Segundo ela, esgoto escoa sob casas há cerca de dois anos e muitas moradias foram interditadas. Eliane Chagas, do Fórum da Criança e Adolescente da Vila Curuçá, defendeu uma UPA na região. Cida Honório, da Vila Terezinha, na Brasilândia, relatou asfalto deteriorado e bueiros entupidos.",
+      "source": "Câmara Municipal",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/orcamento-2027-camara-encerra-serie-de-audiencias-proposta-segue-para-o-1-turno-de-votacao/"
+    },
+    {
+      "kicker": "Audiência pública",
+      "title": "Câmara discute projeto do Executivo sobre publicidade da poda e do corte de árvores",
+      "body": "A Comissão de Política Urbana, Metropolitana e Meio Ambiente faz audiência pública na quarta-feira (2), às 10h, sobre o PL 775/2026, do Executivo. O projeto altera a Lei nº 10.919, de 1990, que obriga a Prefeitura a dar publicidade à poda e ao corte de árvores. O encontro será no Salão Nobre, no 8º andar da Câmara, e também online. Quem quiser falar pode se inscrever, e cada orador tem cerca de 3 minutos. Propostas por escrito são aceitas até o fim da audiência.",
+      "source": "Câmara Municipal",
+      "source_url": "https://www.saopaulo.sp.leg.br/audienciaspublicas/"
+    },
+    {
+      "kicker": "Audiência pública",
+      "title": "Horário de funcionamento de Congonhas será tema de audiência na quarta-feira",
+      "body": "A Comissão de Trânsito, Transporte, Mobilidade Urbana e Atividade Econômica realiza audiência pública na quarta-feira (2), às 19h. O tema é o Aeroporto de Congonhas: flexibilização do horário, previsões da lei municipal e redução de impactos. Foram convidados representantes das secretarias municipais de Mobilidade Urbana e Transportes, de Urbanismo e Licenciamento e do Verde e Meio Ambiente, além da concessionária Aena. A agenda da Câmara lista ainda outros convidados. A participação do público pode ser virtual, com inscrição prévia.",
+      "source": "Câmara Municipal",
+      "source_url": "https://www.saopaulo.sp.leg.br/audienciaspublicas/"
+    },
+    {
+      "kicker": "Audiência pública",
+      "title": "Comissão debate na sexta projeto que veda tratamentos de mudança de gênero para menores de 18 anos",
+      "body": "A Comissão Extraordinária de Defesa dos Direitos da Criança, do Adolescente e da Juventude faz audiência pública na sexta-feira (4), às 15h, no Salão Nobre da Câmara. O tema é o PL 7/2025, do vereador Lucas Pavanato (PL). O projeto propõe proibir, no município, a realização ou o custeio de tratamentos hormonais e cirúrgicos para mudança de gênero em menores de 18 anos. Quem quiser participar pode se inscrever pela página da audiência no site da Câmara.",
+      "source": "Câmara Municipal",
+      "source_url": "https://www.saopaulo.sp.leg.br/audienciaspublicas/"
+    }
+  ],
+  "agenda": [
+    {
+      "day": "Qua 2",
+      "time": "10h",
+      "what": "Audiência pública: PL 775/2026, publicidade da poda e do corte de árvores",
+      "where": "Salão Nobre (8º andar) da Câmara e auditório virtual",
+      "body": "Comissão de Política Urbana, Metropolitana e Meio Ambiente discute o projeto do Executivo que altera a Lei nº 10.919/1990.",
+      "today": false
+    },
+    {
+      "day": "Qua 2",
+      "time": "12h",
+      "what": "Audiência pública: PL 817/2026, Sistema Municipal de Cultura",
+      "where": "Salão Nobre (8º andar) da Câmara e auditório virtual",
+      "body": "Comissão de Educação, Cultura e Esportes discute o projeto do Executivo que institui o Sistema Municipal de Cultura de São Paulo.",
+      "today": false
+    },
+    {
+      "day": "Qua 2",
+      "time": "13h",
+      "what": "Audiência pública: PL 403/2026, parcelamento, uso e ocupação do solo",
+      "where": "Câmara Municipal de São Paulo",
+      "body": "Comissão de Política Urbana, Metropolitana e Meio Ambiente discute o projeto do Executivo que altera a Lei nº 16.402/2016.",
+      "today": false
+    },
+    {
+      "day": "Qua 2",
+      "time": "19h",
+      "what": "Audiência pública: Aeroporto de Congonhas e flexibilização do horário",
+      "where": "Câmara Municipal de São Paulo",
+      "body": "Comissão de Trânsito, Transporte, Mobilidade Urbana e Atividade Econômica debate horário, previsões da lei municipal e redução de impactos.",
+      "today": false
+    },
+    {
+      "day": "Sex 4",
+      "time": "15h",
+      "what": "Audiência pública: PL 7/2025, tratamentos de mudança de gênero em menores",
+      "where": "Salão Nobre (8º andar) da Câmara",
+      "body": "Comissão Extraordinária de Defesa dos Direitos da Criança, do Adolescente e da Juventude discute projeto do vereador Lucas Pavanato (PL).",
+      "today": false
+    }
+  ],
+  "cidade": [
+    {
+      "kind": "tempo",
+      "title": "Segunda tem chuva rápida à tarde; terça sobe a 26°C",
+      "body": "Segundo o CGE, a segunda-feira (30) começa com céu encoberto e 19°C, com máxima de 23°C e chuva rápida entre a tarde e o início da noite. Na terça (1º/12), a máxima prevista é 26°C, com pancadas isoladas entre o meio e o fim da tarde.",
+      "when": "Segunda (30/11) e terça (1º/12)",
+      "where": "Cidade de São Paulo",
+      "source": "CGE",
+      "source_url": "https://www.cgesp.org/v3/noticias.jsp?id=56577"
+    }
+  ],
+  "pela_cidade": [
+    {
+      "kind": "lei",
+      "title": "Área no Rio Pequeno passa a se chamar Praça 18 de Maio",
+      "body": "A Lei nº 18.577, de 26 de novembro de 2026, denomina Praça 18 de Maio a área pública inominada na esquina da Avenida José Joaquim Seabra com as ruas Venâncio Flores e Emília Paulista. O projeto é do vereador Professor Toninho Vespoli (PSOL).",
+      "where": "Avenida José Joaquim Seabra, Rio Pequeno",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?ICh0mtoCfl2PhxhQ3czZmwuZiMU2I0v5M0mbuYQXbz1-zRqIYPeQrrV3EANOBHoPa1VXuoySlASDkwVOitq2zjHJjEIE_IbsKEsJdbe4BHewPQ_mzyZWdyoYdBg_TBk2"
+    },
+    {
+      "kind": "mesas na calçada",
+      "title": "Casa de Vo, de livros e flores, ganha autorização do Espaço Legal no Ipiranga",
+      "body": "A Subprefeitura do Ipiranga deferiu o pedido da Casa de Vo - Livros e Flores Ltda. no programa Espaço Legal, para a Rua Oliveira Alves, 229. A decisão cita parecer técnico da CET e manifestações da Coordenadoria de Planejamento e Desenvolvimento Urbano.",
+      "where": "Rua Oliveira Alves, 229, Ipiranga",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?5eZ85U6aBJCOvt6JZ822zp8p0Q8YhN1zsnpmO9dcc1ZPuIp0pxWecAVd_LHR4_wUk-EkTok4vWAh1K_vY4ixvwEnyhbs7bA3shcgDaWP4vLAUdB04O8-lp-l6olOJiZY"
+    },
+    {
+      "kind": "mesas na calçada",
+      "title": "Bar da Praça, na Vila Anastácio, recebe permissão para mesas, cadeiras e toldos",
+      "body": "A Subprefeitura da Lapa deferiu o termo de permissão de uso para mesas, cadeiras e toldos ao Bar da Praça - Vila Anastácio Ltda. O Diário Oficial não traz o endereço no despacho.",
+      "where": "Subprefeitura da Lapa",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?h61_38rVz4fj2htoWY1MxPRCgYijypy4PTrQfSVI8O_oDaGE1Tfvx2xGt8QE8iFWYNacyOgNSTokxBUVXKUF9SgKF-IoIaps0yVH27JFmSzJDeOOOg_eYD_mYYUkHBXg"
+    },
+    {
+      "kind": "novo negócio",
+      "title": "Distrito B, bar com entretenimento, obtém licença na Barra Funda",
+      "body": "O Distrito B, classificado como bar com entretenimento, consta entre as licenças de funcionamento deferidas pela Subprefeitura Sé. O cadastro indica CNPJ aberto em 10 de setembro de 2026. A licença não equivale a inauguração.",
+      "where": "Rua Lavradio, 237, Barra Funda",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?EyoKepgIG-D3-J_spQ8UuBhQ0jlPvt9n565XwL1NFYpYtFtRwhT-i1DBBJSkM1ny2tbp-y0Hc2CgLhfCBe67lz3bIu2DDLxr5pbcWetZ0V8jo3wiebuuVINHX05auPS9"
+    },
+    {
+      "kind": "novo negócio",
+      "title": "Choux Choux, lanchonete, obtém licença de funcionamento na Vila Madalena",
+      "body": "A Choux Choux, enquadrada como lanchonete e casa de chá e sucos, aparece entre as licenças deferidas pela Subprefeitura de Pinheiros. O cadastro indica CNPJ aberto em 3 de março de 2026.",
+      "where": "Rua Wisard, 389, Vila Madalena",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?cVFNq_mjWeAUIf21FnYsk6bL59IolwNTM-IIBGL2rJ9FZhgdhOR2YHLBThndLMGxSoBlszx2VSjkmskq3ORr_hc2VrJeFXUojoNhM_oPxkPosXy8jOASOZpqJP-BmgH0"
+    },
+    {
+      "kind": "fechamento",
+      "title": "Subprefeitura mantém interdição do Quake Sports Bar, na Vila Prudente",
+      "body": "A Subprefeitura da Vila Prudente negou o pedido de desinterdição e reabertura do Quake Sports Bar Ltda. ME. O despacho cita a falta de licença de funcionamento, o indeferimento do pedido de licença e a ausência de documentos que mostrem a regularização.",
+      "where": "Subprefeitura da Vila Prudente",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?k3h6c-bn1fGcojbD252BbNhSK7B-EDvU7xOUmRgRvfB7fdlQxWCghTF8sC1-0u5bfAz_2iypUA3S3344zNG5eSj-tam8re_H2chPh_Xu8qyu9d_QhDZ3MkHkpDVWtjRH"
+    }
+  ],
+  "dinheiro": [
+    {
+      "kind": "contrato",
+      "title": "Educação contrata mais de 4 milhões de quilos de leite em pó para o Programa Leve Leite",
+      "body": "A Secretaria Municipal da Educação fechou contrato de R$ 119.390.881,50 com a W. Amaral Indústria e Comércio Ltda. para 4.019.895 quilos de leite em pó integral (Lote 1). O produto é destinado ao Programa Leve Leite.",
+      "org": "Secretaria Municipal da Educação",
+      "value": "R$ 119.390.881,50",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?QE2QfLVNH-TyI7vt71tjfmpuOeUFkDgA1i8JkE-zBeuKCrg8s7o-eJUTfHKaCN6RB8ezdE0A25IcFO-iC40wbfg7BOCAoq_D21__kD9AEUSnh5yjnkjVXZ-Ag-qibaBE"
+    },
+    {
+      "kind": "ata de registro de preços",
+      "title": "Saúde prorroga ata de preços com a Simmed Produtos Hospitalares",
+      "body": "A Secretaria Municipal de Saúde prorrogou a Ata de Registro de Preços nº 096/26-SMS.G, de 26/01/2027 a 26/01/2028. O valor de R$ 197.609.571,00 é um teto para compras futuras, não um gasto realizado.",
+      "org": "Secretaria Municipal de Saúde",
+      "value": "R$ 197.609.571,00",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?FlVcDA1JVF_wBdftoE9936o6P2NgZCAhWNzk2sWEK2s55ckslEmRm5FNxlnBch11bjTkEpEn-PHqt6wTW8QadL_GZBK5gJLxA4mIk2JoXEJnJZhlRWxNa39Drf-1gl7N"
+    },
+    {
+      "kind": "aditivo",
+      "title": "Prodam prorroga por 12 meses contrato com a Best Projects Consultoria",
+      "body": "A Empresa de Tecnologia da Informação e Comunicação do Município prorrogou o contrato CO-13.11/2024 com a Best Projects Consultoria e Gestão Ltda. por 12 meses, de 26/11/2026 a 25/11/2027. O aditivo traz valor de R$ 42.840.000,00.",
+      "org": "Empresa de Tecnologia da Informação e Comunicação do Município de São Paulo",
+      "value": "R$ 42.840.000,00",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?IVEZLYp68ifF6kqTVobZaVFyCFz3WDJeDkcszdQqMO9eerqxu5eq8cpJm_JezRgM-GWpQeKfK9CeM8vx6xUkPPl7OtBjepzFIZkyRV7UkSpB1_zPY2V20M-CSj1_fykf"
+    },
+    {
+      "kind": "contrato",
+      "title": "Saúde contrata sem licitação serviço de hemodiafiltração por determinação judicial",
+      "body": "A Secretaria Municipal de Saúde firmou contrato emergencial de R$ 151.594,80 com a Davita Serviços de Nefrologia Morumbi Ltda. para hemodiafiltração online. É dispensa de licitação (nº 033/2026) para cumprir decisão judicial.",
+      "org": "Secretaria Municipal de Saúde",
+      "value": "R$ 151.594,80",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?5627DLMewAU1SzGqiGP_QyPaG89iDYkU8OUs_OXRZpnDl2_7fElAPGcNXwNwSe1n8Z78VUU8Iyray81qeOD3ozHeQkdFF71ibzW2GcgWWO0zx94oiylpoFXBR6O3UJte"
+    }
+  ],
+  "licencas_resumo": {
+    "total": 416,
+    "by_sub": [
+      [
+        "Pinheiros",
+        95
+      ],
+      [
+        "Sé",
+        51
+      ],
+      [
+        "Lapa",
+        42
+      ],
+      [
+        "Vila Mariana",
+        36
+      ],
+      [
+        "Mooca",
+        31
+      ],
+      [
+        "Santo Amaro",
+        21
+      ],
+      [
+        "Campo Limpo",
+        17
+      ],
+      [
+        "Itaquera",
+        13
+      ]
+    ],
+    "date": "27/11/2026",
+    "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_controlador.php?acao=edicao_consultar&dta=27%2F11%2F2026"
+  },
+  "vigilancia": {
+    "date": "27/11/2026",
+    "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_controlador.php?acao=edicao_consultar&dta=27%2F11%2F2026",
+    "items": [
+      {
+        "business": "FARMANATURAL FARMACIA E LAB. LTDA ME",
+        "address": "R. CAP. FRANCISCO ISAIAS CARVALHO nº 188",
+        "cnpj": "",
+        "actions": [
+          "Interdição de estabelecimento",
+          "Inutilização de produto",
+          "Interdição de produto",
+          "Imposição de penalidade"
+        ],
+        "unit": "UVIS São Miguel",
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?zx8kan6cEReaQynFnAKm2K9GcvTFYGXITEFJWlokT0wBGa_4rkSy5NFMYlga0EGe7vlUk6AP68JeEwuKcCvSBmNN0QKmgfFHHOFn4XE30hnhzuB5Af-5pcreU9c8Tsed"
+      },
+      {
+        "business": "Melo e Farias Clínica Odontológica Ltda",
+        "address": "Av. Nagib Farah Maluf, 136 - Cj. Habitacional José Bonifácio - São Paulo",
+        "cnpj": "33445615000180",
+        "actions": [
+          "Interdição",
+          "Imposição de penalidade",
+          "Desinterdição"
+        ],
+        "unit": "UVIS Itaquera",
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?FrQM-odleOrgzUbyRczk1yAVqg-GfRZ6oCEDYWBb0YLNfzksDPm8D8wCkgv2nigjb2g6pYF1OscWYPChgrAbNmHEnzriVz97recm6mdlxzwbO53ChGT3z1_BNiWElDL0"
+      },
+      {
+        "business": "Drogaria Poupe Bem Ltda",
+        "address": "Rua Sabbado D'Ângelo, 825 - Itaquera - São Paulo",
+        "cnpj": "59911452000178",
+        "actions": [
+          "Interdição",
+          "Inutilização",
+          "Imposição de penalidade"
+        ],
+        "unit": "UVIS Itaquera",
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?FrQM-odleOrgzUbyRczk1yAVqg-GfRZ6oCEDYWBb0YLNfzksDPm8D8wCkgv2nigjb2g6pYF1OscWYPChgrAbNmHEnzriVz97recm6mdlxzwbO53ChGT3z1_BNiWElDL0"
+      },
+      {
+        "business": "Mercadinho Acopiara ltda",
+        "address": "Rua Canção dos Olhos, 174",
+        "cnpj": "",
+        "actions": [
+          "Inutilização de produto",
+          "Imposição de penalidade"
+        ],
+        "unit": "UVIS Itaim Paulista",
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?ojeXLcLXQs9CENYiw-GQKP7j_dieWvJdXApXN3KrPSrHZhhxfI3sqxZdCgdxozhvQt8V5DB6J6tP4xErcnk4gqAUsFgg3tfDNzZjvu1bQn1VwfaaqsYfA2xyIH1Oqvx5"
+      },
+      {
+        "business": "Farmapop Itajuibe Drogaria e Perfumaria ltda",
+        "address": "Rua Itajuibe, 1237",
+        "cnpj": "",
+        "actions": [
+          "Desinterdição de produto"
+        ],
+        "unit": "UVIS Itaim Paulista",
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?ojeXLcLXQs9CENYiw-GQKP7j_dieWvJdXApXN3KrPSrHZhhxfI3sqxZdCgdxozhvQt8V5DB6J6tP4xErcnk4gqAUsFgg3tfDNzZjvu1bQn1VwfaaqsYfA2xyIH1Oqvx5"
+      },
+      {
+        "business": "ASSOC.COMUN.E BENEF. PE JOSE AUGUSTO MACHADO MOREIRA",
+        "address": "Av. Satélite, 298",
+        "cnpj": "",
+        "actions": [
+          "Desinterdição total de estabelecimento"
+        ],
+        "unit": "UVIS São Mateus",
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?CMYqpcEK-6PifMK-zaULl11jczub169OH5KlfzTzw-Vo5dyX9N1SsJbMdMnCLtVBl-4oXvbF5IAOpaPi9KIM2VjokIUu_wv1bZO4BAoU1T6mIq1UsgrRCNHLAH0wSguL"
+      }
+    ]
+  },
+  "dinheiro_resumo": {
+    "count": 176,
+    "total": 306160383.45,
+    "atas_count": 80,
+    "atas_total": 459132164.95,
+    "by_org": [
+      [
+        "Secretaria Municipal da Educação",
+        139808701.04
+      ],
+      [
+        "Secretaria Municipal de Urbanismo e Licenciamento",
+        52042171.95
+      ],
+      [
+        "Empresa de Tecnologia da Informação e Comunicação do Município de São Paulo",
+        42840000.0
+      ],
+      [
+        "Secretaria Municipal das Subprefeituras",
+        40504857.31
+      ],
+      [
+        "Secretaria Municipal de Saúde",
+        21582892.28
+      ]
+    ],
+    "top": [
+      {
+        "org": "Secretaria Municipal da Educação",
+        "kind": "contrato",
+        "contractor": "W. Amaral Indústria e Comércio Ltda",
+        "object": "Aquisição de 4.019.895 quilos de Leite em Pó Integral - Lote 1 (99%) , destinado ao atendimento dos beneficiários do Programa Leve Leite (PLL) do Município de São Paulo, normatizado pelo Decreto Municipal nº 57.632/2017",
+        "value": 119390881.5,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?QE2QfLVNH-TyI7vt71tjfmpuOeUFkDgA1i8JkE-zBeuKCrg8s7o-eJUTfHKaCN6RB8ezdE0A25IcFO-iC40wbfg7BOCAoq_D21__kD9AEUSnh5yjnkjVXZ-Ag-qibaBE"
+      },
+      {
+        "org": "Secretaria Municipal de Urbanismo e Licenciamento",
+        "kind": "contrato",
+        "contractor": "BB - Banco de Investimentos S.A",
+        "object": "Prestação de serviços de Coordenação,Colocação e Distribuição Pública Primária de Certificados de Potencial Adicional de Construção - CEPAC, sob regime de melhores esforços, para as Operações Urbanas Consorciadas (OUCs) Água Branca (OUCAB), Água Espraiada (OUC",
+        "value": 52042171.95,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?PKHZQWSNS2aiFVroVFjPbk6QuoaBvzsc0280VJU2DrdoUUhoGk9DIExu1W3xPOAdb1Bil6pTIqwqUzkVLBoQg1vR6aIVEgY60scdsqR1bzw2V6pfwifGL5aTgakr93tx"
+      },
+      {
+        "org": "Empresa de Tecnologia da Informação e Comunicação do Município de São Paulo",
+        "kind": "aditivo",
+        "contractor": "BEST PROJECTS CONSULTORIA E GESTÃO LTDA",
+        "object": "PRORROGAÇÃO DO PRAZO DE VIGÊNCIA DO CONTRATO ADMINISTRATIVO CO-13.11/2024, PELO PERÍODO DE 12 (DOZE) MESES, CONTADOS A PARTIR DE 26/11/2026, COM TÉRMINO EM 25/11/2027. VALOR: O VALOR TOTAL ESTIMADO DO PRESENTE INSTRUMENTO PARA O PERÍODO ORA PRORROGADO É DE R$",
+        "value": 42840000.0,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?IVEZLYp68ifF6kqTVobZaVFyCFz3WDJeDkcszdQqMO9eerqxu5eq8cpJm_JezRgM-GWpQeKfK9CeM8vx6xUkPPl7OtBjepzFIZkyRV7UkSpB1_zPY2V20M-CSj1_fykf"
+      },
+      {
+        "org": "Secretaria Municipal das Subprefeituras",
+        "kind": "aditivo",
+        "contractor": "AGRÍCOLA E CONSTRUTORA MONTE AZUL LTDA",
+        "object": "Prestação de serviços de manutenção e conservação de galerias e demais dispositivos de drenagem, à Prefeitura Município de São Paulo, rerratificação 8º Termo de Aditamento ao Contrato nº199/SMSUB/COGEL/2020, em sua Cláusula Primeira - Do acréscimo para fazer c",
+        "value": 40504857.31,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?tikUbGkXvJish-z2U3k5ljOLTF-NqLl_RB2SSGrZ23eIJts8_1POKdl9GhdciloLen72wJ49ixjuOxFJwiLpBDnoxmnkFbBnahuwdS7mTIPf4HQDRmcfmS44mklpLuxw"
+      },
+      {
+        "org": "Secretaria Municipal de Saúde",
+        "kind": "aditivo",
+        "contractor": "CIEE - CENTRO DE INTEGRAÇÃO EMPRESA - ESCOLA",
+        "object": "contratação de empresa especializada na prestação de serviço de agente de integração de estágios. Objeto do aditamento: Prorrogação do",
+        "value": 17539440.0,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?0qCJqHFcCpMKDFq5W0czNfM5mREe3Ly7sM76BCjfDbgvL30SH2Bg4iCpuMKLlbYkfsH03I1pkO9_OkCVHbcRCy-MKEwlWybz_uz9tYhGDLKyJV1Mpesd3W8lUmSAUHMU"
+      },
+      {
+        "org": "Secretaria Municipal da Educação",
+        "kind": "aditivo",
+        "contractor": "INSTITUTO UNÇÃO E ADORAÇÃO EM CRISTO",
+        "object": "Atendimento às crianças por meio de Centro de Educação Infantil, segundo as diretrizes técnicas da Secretaria Municipal de Educação e de acordo com o Plano de Trabalho aprovado pela Diretoria Regional de Educação-DRE, parte integrante deste termo de parceria.",
+        "value": 14149115.87,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?s9kwduT8p2aQ2j1v5-B7zSz8_7up2Bki-8eOuK9yyR-2DUaHKTKtg1Lh6VM4nG9qclF2KIkLOR6acnEB3Bmf6rlaKfu7GlZDvp2eif3FW1AwiiDfoy45z67LRo6Mk7m9"
+      }
+    ],
+    "top_atas": [
+      {
+        "org": "Secretaria Municipal de Saúde",
+        "kind": "ata de registro de preços",
+        "contractor": "SIMMED PRODUTOS HOSPITALARES LTDA",
+        "object": "Prorrogação da Ata de Registro de Preços nº 096/26-SMS.G, pelo período de 26/01/2027 a 26/01/2028, conforme despacho autorizatório publicado no DOC/SP de 18/11/2026 pág. 247, ficando mantidas e inalteradas as demais Cláusulas da Ata no que não colidirem com o",
+        "value": 197609571.0,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?FlVcDA1JVF_wBdftoE9936o6P2NgZCAhWNzk2sWEK2s55ckslEmRm5FNxlnBch11bjTkEpEn-PHqt6wTW8QadL_GZBK5gJLxA4mIk2JoXEJnJZhlRWxNa39Drf-1gl7N"
+      },
+      {
+        "org": "Secretaria Municipal de Saúde",
+        "kind": "ata de registro de preços",
+        "contractor": "ELLO DISTRIBUIÇÃO LTDA",
+        "object": "Prorrogação da Ata de Registro de Preços nº 072/26-SMS.G, pelo período de 16/01/2027 a 16/01/2028, conforme despacho autorizatório publicado no DOC/SP de 18/11/2026 pág. 245, ficando mantidas e inalteradas as demais Cláusulas da Ata no que não colidirem com o",
+        "value": 92503776.0,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?FX8mKpJxS-3wkbvlEozlm61NykVD9cxtGGAEVMJgaVMBOmyEek1BFY_Sz5gYD3__j_wjlVQf7R1QoihYBmYfjlINaOrlQ3P8aTmNuOe1F1Ovd69Paw8kOpZIGKy5GiGx"
+      },
+      {
+        "org": "Secretaria Municipal de Saúde",
+        "kind": "ata de registro de preços",
+        "contractor": "DE PAULI COMÉRCIO REPRESENTAÇÃO IMPORTAÇÃO E EXPORTAÇÃO LTDA",
+        "object": "Prorrogação da Ata de Registro de Preços nº 068/26-SMS.G, pelo período de 14/01/2027 a 14/01/2028, conforme despacho autorizatório publicado no DOC/SP de 18/11/2026 pág. 246, ficando mantidas e inalteradas as demais Cláusulas da Ata no que não colidirem com o",
+        "value": 28217718.0,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?yNPsXRIzoWENcjSLCA57AGdddFuBgv52tc1jL_wJVlnRcNpfxwslTRpm6jrTXtXqRAaxGpDCDQKjA6DQaxYt3PogjSMWuu6rMwFBkB2bvQapk_SssD0JIHBJacD-V_QY"
+      }
+    ],
+    "flagged": [
+      {
+        "org": "Secretaria Municipal da Educação",
+        "kind": "contrato",
+        "contractor": "FUNDAÇÃO INSTITUTO DE PESQUISAS ECONÔMICAS - FIPE",
+        "object": "Contratação, por dispensa de licitação, com fundamento no artigo 75, inciso XV, da Lei Federal nº 14.133/2021, de instituição especializada para prestação de serviços técnicos especializados para realização de pesquisa de preços dos itens que compõe os kits de",
+        "value": 28320.0,
+        "flags": [
+          "sem licitação"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?kq4opqVb-9bhO3M8bYzgwd_Uq4V0kx7QqoVnwsw5PH77dTHLKgw02hNWNAZsYYRawB56_HMiIogNyImZ-0hb9fGl7XDFftLkUPaTrEtnxTx5DOSmJLfmBVy5T9o_69fM"
+      },
+      {
+        "org": "Secretaria Municipal da Educação",
+        "kind": "contrato",
+        "contractor": "CARLOS NAVAS PRODUÇÕES LTDA",
+        "object": "Contratação por inexigibilidade de licitação, com fulcro no artigo 74, inciso II, da Lei Federal nº 14.133/2021, c/c o Decreto Municipal nº 62.100/2022,e pela Portaria SME nº 9.536, de 18 de outubro de 2024, que \"dispõe sobre a contratação de profissionais do",
+        "value": 12000.0,
+        "flags": [
+          "sem licitação"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?mLsWzzU1oHZz_QsEKctH-cumdAH2WKTMwyO9MGXyQz9evOQU8Z4MwMvuo3J5zdxhAIa6Pp1FYFv2vqK1P5QCPwnkvG300qcep537YKjYGiaPpDeketA0wcQj0rWsr6gP"
+      },
+      {
+        "org": "Secretaria Municipal da Educação",
+        "kind": "contrato",
+        "contractor": "ASSOCIACAO CULTURAL KINOFORUM",
+        "object": "Contratação por inexigibilidade de licitação, com fulcro no artigo 74, inciso II, da Lei Federal nº 14.133/2021, c/c o Decreto Municipal nº 62.100/2022,e pela Portaria SME nº 9.536, de 18 de outubro de 2024, que \"dispõe sobre a contratação de profissionais do",
+        "value": 20000.0,
+        "flags": [
+          "sem licitação"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?6k2JXbt_jskNt3bKwzAGC6vf7gbRchbL_LfnTCuu1YUZi2GfvkRXQWG3INJDRj_X-7Y7zwWjMhNBM_86NwZGvyWsU2if0v6waG7gj9qw7Ya0fHXURT1La4MOYE7Dajlw"
+      },
+      {
+        "org": "Secretaria Municipal de Saúde",
+        "kind": "contrato",
+        "contractor": "DAVITA SERVIÇOS DE NEFROLOGIA MORUMBI LTDA.",
+        "object": "Contratação emergencial de empresa especializada na prestação de serviços de Hemodiafiltração online (HDF), atendimento de determinação judicial. Modalidade de Licitação: Dispensa de Licitação nº 033/2026. Fundamento Legal: caput artigo 153 do Decreto Municipa",
+        "value": 151594.8,
+        "flags": [
+          "emergencial",
+          "sem licitação"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?5627DLMewAU1SzGqiGP_QyPaG89iDYkU8OUs_OXRZpnDl2_7fElAPGcNXwNwSe1n8Z78VUU8Iyray81qeOD3ozHeQkdFF71ibzW2GcgWWO0zx94oiylpoFXBR6O3UJte"
+      },
+      {
+        "org": "Secretaria Municipal de Esportes e Lazer",
+        "kind": "parceria",
+        "contractor": "INSTITUTO MM",
+        "object": "PROJETO CRESCER E PROSPERAR",
+        "value": null,
+        "flags": [
+          "emenda parlamentar"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?1IHtvnFKk_syhduxZ1pP4D1G15UVarSbZnSpwRQ9z-l782D4FmExuUltGuQZ6JQ-kBw4TbyxbpCYlOTiYZDSo7Tz0vGTVebdDE8pCPjw_UVzdf_lbdBVDRy634JCDhgH"
+      },
+      {
+        "org": "Secretaria Municipal de Esportes e Lazer",
+        "kind": "parceria",
+        "contractor": "Associação de Defesa dos Direitos da Criança e Adolescente -ADECA JUVENTUDE",
+        "object": "JUVENTUDE FUT 07 ITAIM PAULISTA",
+        "value": null,
+        "flags": [
+          "emenda parlamentar"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?7p3MoYWSkEqp3o8AJbfwiy1KeR79uuglUf7YkIbeNrudawnrB_87NbnYnDd4qXEMeqMhwhya0oQNFUzBc5WyGseJpmppSpdHEe3lO5VMV1fx8-exKx_AgPhNPfn9lfyx"
+      },
+      {
+        "org": "Secretaria Municipal de Esportes e Lazer",
+        "kind": "parceria",
+        "contractor": "ASSOCIAÇÃO BRASILEIRA DE SAÚDE COMPORTAMENTAL,ESPORTE E INTELIGÊNCIA ARTIFICIAL - ABSCEIA",
+        "object": "PASSEIO CICLÍSTICO BIKE FEST SAMPA",
+        "value": null,
+        "flags": [
+          "emenda parlamentar"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?R__OA7y5EpVZDmwbB3ty9bGZQIxQrvgHY5dDjlPyf0G0aiPxJqlkhS8Cvvz1T8Xz8_0XmhEJJRNLssghEAfFupCfEaSgTvT1xKUXq19gc1ZY8TKR9S8Tqk0y5S6Xwpk_"
+      },
+      {
+        "org": "Secretaria Municipal de Esportes e Lazer",
+        "kind": "parceria",
+        "contractor": "ASSOCIAÇÃO PROJETO MÃOS QUE AJUDAM- APMA",
+        "object": "JIU JITSU: BOM COMBATE NO TATAME",
+        "value": null,
+        "flags": [
+          "emenda parlamentar"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?iAxcQ3c22AZYNzSbNoTKJcmMI8dtdHZC_jk4wSGgwhNZFpXAqLhXNjaHYjaLp1l9p-ZGYO1ns_-uE6PVBA7Nh5kDJmLFgAkaYPTZJuTdsaItCuSI_2cJ1jGgcfOMnFzI"
+      }
+    ],
+    "date": "27/11/2026",
+    "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_controlador.php?acao=edicao_consultar&dta=27%2F11%2F2026",
+    "tenders": 35
+  },
+  "date": "2026-11-30",
+  "date_label": "Segunda, 30 de novembro de 2026",
+  "status": "rascunho",
+  "agenda_source_url": "https://www.saopaulo.sp.leg.br/audienciaspublicas/",
+  "checks": []
+}
