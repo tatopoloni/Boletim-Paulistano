@@ -1,0 +1,41 @@
+{
+  "title": "Audiência apresenta propostas do Orçamento Cidadão para zonas Norte e Leste e explica regionalização de R$ 146 bilhões",
+  "body_name": "não identificado (grafia a confirmar; transcrição não informa o órgão; fala de representante que cita a CEPLAN)",
+  "kind": "audiência pública",
+  "newsworthy": true,
+  "summary": [
+    "Trecho de audiência pública sobre o orçamento municipal. Um expositor não identificado listou propostas do Orçamento Cidadão por subprefeitura. Na região norte, citou a ampliação da tubulação de drenagem na Água Fria, Jardim França e Vila Aurora, a cargo da Secretaria de Infraestrutura Urbana e Obras. Segundo ele, é uma das maiores propostas em valor.",
+    "Entre as demais propostas citadas estão a reforma de praças em Vila Guilherme e na Ponte Rasa, um muro de contenção em Guaianases e um programa de acompanhante de idosos na Vila Curuçá. Também foram citados projetos de ensino e renda para jovens no Itaim Paulista, recapeamento da Avenida do Mar Vermelho em Itaquera, reforma de UBS na Penha e revitalização de parques e praças em São Miguel. A transcrição é falha em alguns trechos, e nomes de ruas e locais precisam de confirmação.",
+    "O expositor orientou o público a acessar a página do Orçamento Cidadão pelo celular ou pelo site da CEPLAN. Disse que dúvidas podem ser levadas à CEPLAN, à Subprefeitura e ao Conselho Participativo Municipal.",
+    "Ao tratar da regionalização, disse que, dos R$ 146 bilhões previstos, cerca de R$ 80 bilhões já podem ser localizados no território. A região leste teria 29,07 bilhões, e a região norte, 15,39 bilhões. Ele afirmou que a diferença não significa mais investimento, pois os valores incluem a manutenção de equipamentos, e que regiões com mais população e equipamentos recebem mais verba. Cerca de 60 bilhões não estão regionalizados, por serem despesas administrativas, gerais ou ainda sem destino definido. Deu como exemplo os ônibus elétricos, ainda não comprados. Segundo ele, a regionalização avança durante a execução do orçamento."
+  ],
+  "decisions": [],
+  "quotes": [
+    {
+      "speaker": "não identificado",
+      "text": "a gente tem uma regionalização de mais ou menos uns 80 bilhões, que a gente consegue dizer de antemão onde eles vão ser aplicados,",
+      "t": "00:02:40"
+    },
+    {
+      "speaker": "não identificado",
+      "text": "a gente tem 29,07 bilhões na região leste e 15,39 bilhões na região norte.",
+      "t": "00:02:50"
+    },
+    {
+      "speaker": "não identificado",
+      "text": "Não é necessariamente investindo.",
+      "t": "00:03:13"
+    },
+    {
+      "speaker": "não identificado",
+      "text": "Não é possível de fazer isso antes, mas conforme a execução do orçamento é feita, a gente regionaliza.",
+      "t": "00:04:25"
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Auditório Virtual 1",
+  "started": "2026-11-28T10:45:06-03:00",
+  "ended": "2026-11-28T10:49:41-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-11-28/auditorio-virtual-1045.md",
+  "cut_at_window_end": true
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Palestra no Plenário 1º de Maio alerta para saúde do homem após os 40 anos",
+  "body_name": "não identificado (transcrição não informa comissão ou órgão)",
+  "kind": "outro",
+  "newsworthy": false,
+  "summary": [
+    "A transmissão traz trecho de uma palestra sobre saúde do homem. O palestrante não é identificado na transcrição. Pelas falas, parece ser médico urologista. A transcrição não informa qual comissão ou órgão realizou o evento. Há problemas com os slides durante a fala.",
+    "O palestrante diz que mulheres vivem cerca de 80 anos e homens, cerca de 73, porque os homens procuram menos atendimento médico. Cita 86 milhões de mulheres e 33 milhões de homens que procuram postos de saúde. Segundo ele, os homens devem cuidar da saúde como um todo, e não só do câncer de próstata.",
+    "Entre os problemas após os 40 anos, ele lista o aumento da próstata (hiperplasia prostática benigna, grafia a confirmar), que pode atingir 50% dos homens a partir dos 60 anos. Cita ainda testosterona baixa, em 4 de cada 10 homens a partir dos 45 anos, e disfunção erétil, em 50% dos homens a partir dos 40. Diz que testosterona abaixo de 350 em exame de sangue indica hipogonadismo. Afirma que a disfunção erétil pode surgir cerca de 3 anos antes dos sintomas de doença nas coronárias.",
+    "No fim do trecho, ele afirma que o urologista cuida do homem em todas as idades. Cita desenvolvimento sexual, prevenção de doenças sexualmente transmissíveis, varicocele e fimose entre os jovens. Para quem tem de 25 a 50 anos, cita fertilidade e disfunção erétil. Não há votação, requerimento ou debate no trecho."
+  ],
+  "decisions": [],
+  "quotes": [
+    {
+      "speaker": "não identificado (palestrante, aparentemente urologista)",
+      "text": "Próstata aumentada não quer dizer câncer.",
+      "t": "00:02:41"
+    },
+    {
+      "speaker": "não identificado (palestrante, aparentemente urologista)",
+      "text": "3 anos antes é o tempo médio em que a disfunção erétil aparece antes dos sintomas de doença nas coronárias.",
+      "t": "00:04:09"
+    },
+    {
+      "speaker": "não identificado (palestrante, aparentemente urologista)",
+      "text": "O urologista é o médico do homem.",
+      "t": "00:04:48"
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Plenário 1º de Maio",
+  "started": "2026-11-28T10:44:39-03:00",
+  "ended": "2026-11-28T10:49:35-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-11-28/plenario-1o-de-maio-1044.md",
+  "cut_at_window_end": true
+}
