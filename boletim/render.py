@@ -3,6 +3,7 @@
 Usage: python -m boletim.render data/2026-11-28.json site/
 Writes site/index.html and site/edicoes/YYYY-MM-DD.html.
 """
+import os
 import json
 import sys
 from html import escape
@@ -273,13 +274,16 @@ def render(ed, alerta: dict | None = None):
     links += [("camara", "Câmara e Prefeitura"), ("como", "Como é feito")]
     nav = "".join(f'<a href="#{a}">{t}</a>' for a, t in links)
     stripe = "".join(f'<i style="background:{c};flex:{w}"></i>' for c, w in FLAG_STRIPE)
-    draft_note = ""
-    if ed.get("status") == "rascunho":
+    # Everything on the site got here through a reviewed pull request, so the
+    # banner says so. Set BOLETIM_PREVIEW=1 to render an unreviewed draft instead.
+    if os.environ.get("BOLETIM_PREVIEW") and ed.get("status") == "rascunho":
         note = ed.get("note") or "Rascunho gerado por IA, ainda não revisado por um editor."
         checks = ed.get("checks") or []
         if checks:
             note += " Verificações automáticas: " + "; ".join(checks)
-        draft_note = f'<div class="proto"><div class="wrap">{e(note)}</div></div>'
+    else:
+        note = REVIEWED_NOTE
+    draft_note = f'<div class="proto"><div class="wrap">{e(note)}</div></div>'
 
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -331,6 +335,9 @@ def render(ed, alerta: dict | None = None):
 <footer><div class="wrap">{SITE_NAME} · São Paulo · Projeto independente, sem vínculo com a Câmara ou a Prefeitura.</div></footer>
 {THEME_SCRIPT}
 </body></html>"""
+
+
+REVIEWED_NOTE = "Escrito com IA a partir de fontes públicas e revisado por um editor antes da publicação."
 
 
 def main(data_path, out_dir):

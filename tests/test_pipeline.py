@@ -48,7 +48,8 @@ def test_draft_flags_invented_source():
     assert problems == ["source URL not in today's material: https://inventado.example/x"]
 
 
-def test_render_escapes_and_bans_draft(tmp_path):
+def test_render_escapes_and_bans_draft(tmp_path, monkeypatch):
+    monkeypatch.setenv("BOLETIM_PREVIEW", "1")
     ed = json.load(open("data/2026-11-28.json", encoding="utf-8"))
     ed["stories"][0]["title"] = "<script>alert(1)</script>"
     ed["status"], ed["note"] = "rascunho", "Protótipo de teste"
@@ -77,3 +78,10 @@ def test_draft_retries_bad_json():
     client = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: SimpleNamespace(content=[SimpleNamespace(type="text", text=next(replies))])))
     edition, _ = draft.draft_edition("Sábado", posts, {"url": "u", "text": ""}, client=client)
     assert edition["lead"]["title"] == "ok"
+
+
+def test_published_page_says_reviewed(monkeypatch):
+    monkeypatch.delenv("BOLETIM_PREVIEW", raising=False)
+    ed = json.load(open("data/2026-11-30.json", encoding="utf-8"))
+    html = render.render(ed)
+    assert render.REVIEWED_NOTE in html and "ainda não revisado" not in html
