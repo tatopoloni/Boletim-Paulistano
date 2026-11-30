@@ -1,7 +1,11 @@
 """Watch every Council room and record the audio of whatever goes live.
 
-    python record_streams.py --until 14:30          # stop at 14:30 São Paulo time
+    python record_streams.py                        # normal run: up to 5h45, never past 23:59 São Paulo time
     python record_streams.py --minutes 5            # short test run
+
+GitHub may start scheduled runs hours late, so the schedule asks for a run every 30 minutes and lets only
+one record at a time; whichever starts records until its own limit. Each run stops itself well inside
+GitHub's 6-hour job limit so its files are always saved.
 
 Output, one folder per broadcast:
     recordings/<room>/<YYYYMMDD-HHMM>/part-000.mp3, part-001.mp3 ...  (10-minute pieces)
@@ -34,13 +38,19 @@ def ffmpeg_cmd(playlist: str, folder: Path) -> list[str]:
     ]
 
 
-def end_time(args) -> datetime:
-    now = datetime.now(BRT)
+MAX_MINUTES = 345          # GitHub cancels jobs at 360 minutes and a cancelled job loses its files
+DAY_START, DAY_END = 8, (23, 59)
+
+
+def end_time(args, now: datetime | None = None) -> datetime | None:
+    """When this run should stop, or None if it should not record at all (night, Sunday)."""
+    now = now or datetime.now(BRT)
     if args.minutes:
         return now + timedelta(minutes=args.minutes)
-    h, m = map(int, args.until.split(":"))
-    end = now.replace(hour=h, minute=m, second=0, microsecond=0)
-    return end if end > now else end + timedelta(days=1)
+    day_end = now.replace(hour=DAY_END[0], minute=DAY_END[1], second=0, microsecond=0)
+    if now.weekday() == 6 or now.hour < DAY_START or now >= day_end - timedelta(minutes=10):
+        return None
+    return min(now + timedelta(minutes=MAX_MINUTES), day_end)
 
 
 def finish(rec: dict):
@@ -53,10 +63,12 @@ def finish(rec: dict):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--until", default="23:59")
     ap.add_argument("--minutes", type=int)
     args = ap.parse_args()
     stop_at = end_time(args)
+    if stop_at is None:
+        print("Outside recording hours (Mon-Sat 08:00-23:59 São Paulo); nothing to do.")
+        return
     print(f"Watching {len(ROOMS)} rooms until {stop_at:%H:%M} (São Paulo)", flush=True)
 
     playlists, recording = {}, {}

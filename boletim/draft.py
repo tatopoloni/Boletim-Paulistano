@@ -226,7 +226,7 @@ def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None,
             last_error = err
     else:
         raise RuntimeError(f"no usable edition after retry: {last_error}")
-    allowed = {p["url"] for p in posts} | {m["transcript_url"] for m in (meetings or [])}
+    allowed = {p["url"] for p in posts} | {m["transcript_url"] for m in (meetings or [])} | {agenda["url"]}
     if city:
         allowed |= {n["url"] for n in city.get("notices", []) + city.get("weather", []) + city.get("prefeitura", [])}
         allowed |= {r["url"] for a in city.get("prefeitura", []) for r in a.get("related", [])}

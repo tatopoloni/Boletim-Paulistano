@@ -1,12 +1,12 @@
 # Record every live Council broadcast, then transcribe it (Groq) and write a
-# meeting report (Claude). Three windows a day, Monday to Saturday, São Paulo time:
-#   08:40–14:30, 14:20–20:10, 20:00–23:59. Each window waits for the previous one to finish.
+# meeting report (Claude). Monday to Saturday, 08:00-23:59 São Paulo time.
+# GitHub can start scheduled runs hours late, so a run is requested every 30 minutes; only one records at a
+# time (the next waits), and each records for up to 5h45 or until 23:59, whichever comes first.
 name: Record Council streams
 on:
   schedule:
-    - cron: "40 11 * * 1-6"   # 08:40 in São Paulo
-    - cron: "20 17 * * 1-6"   # 14:20
-    - cron: "0 23 * * 1-6"    # 20:00
+    - cron: "7,37 11-23 * * 1-6"    # 08:07-20:37 São Paulo (UTC-3)
+    - cron: "7,37 0-2 * * 0,2-6"    # 21:07-23:37 São Paulo, which is already the next day in UTC
   workflow_dispatch:
     inputs:
       minutes:
@@ -29,9 +29,7 @@ jobs:
           if [ -n "${{ inputs.minutes }}" ]; then
             python record_streams.py --minutes "${{ inputs.minutes }}"
           else
-            H=$(TZ=America/Sao_Paulo date +%H)
-            if [ "$H" -lt 14 ]; then U=14:30; elif [ "$H" -lt 20 ]; then U=20:10; else U=23:59; fi
-            python record_streams.py --until "$U"
+            python record_streams.py
           fi
       - uses: actions/upload-artifact@v4
         with:

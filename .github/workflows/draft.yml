@@ -1,9 +1,9 @@
-# Every morning at 06:00 in São Paulo (09:00 UTC): draft the day's edition
+# Every morning at 05:23 in São Paulo (08:23 UTC; off the hour, when GitHub is less busy): draft the day's edition
 # and open a pull request for the editor to review. Nothing goes live from here.
 name: Draft daily edition
 on:
   schedule:
-    - cron: "0 9 * * *"
+    - cron: "23 8 * * *"
   workflow_dispatch: {}
 permissions:
   contents: write

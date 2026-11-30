@@ -72,3 +72,17 @@ def test_meetings_reach_draft_and_their_links_are_allowed(tmp_path, monkeypatch)
     assert "Falas verificadas" in prompt and url in prompt
     edition = {"lead": {"source_url": url}, "stories": [], "agenda": []}
     assert draft.check(edition, {url}) == []
+
+
+def test_recording_window_survives_late_starts():
+    from datetime import datetime
+    from types import SimpleNamespace
+    import record_streams
+    from boletim.fetch_camara import BRT
+    args = SimpleNamespace(minutes=None)
+    at = lambda d, h, m: datetime(2026, 11, d, h, m, tzinfo=BRT)       # 28 Nov 2026 is a Saturday
+    assert record_streams.end_time(args, at(30, 9, 0)) == at(30, 14, 45)   # Monday morning: full 5h45
+    assert record_streams.end_time(args, at(28, 19, 51)) == at(28, 23, 59)  # late start: runs to end of day
+    assert record_streams.end_time(args, at(29, 0, 38)) is None             # after midnight / Sunday: skip
+    assert record_streams.end_time(args, at(30, 6, 30)) is None             # before 08:00: skip
+    assert record_streams.end_time(args, at(30, 23, 55)) is None            # too close to the end
