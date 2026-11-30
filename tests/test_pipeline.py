@@ -57,7 +57,7 @@ def test_render_escapes_and_bans_draft(tmp_path, monkeypatch):
     assert "<script>alert" not in html and "&lt;script&gt;" in html
     assert "Protótipo" in html
     ed["status"] = "publicado"
-    assert 'class="proto"' not in render.render(ed)
+    assert "Protótipo" not in render.render(ed)
 
 
 def test_draft_reads_tool_call():
