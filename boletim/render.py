@@ -37,9 +37,9 @@ nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--red)}
 .date{font-weight:600;color:var(--red);margin:0 0 6px}
 .kick{font-size:14px;font-weight:700;color:var(--red);margin:0 0 6px}
 h1{font-size:clamp(30px,3.6vw,44px);line-height:1.06;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0;border-block:1px solid var(--rule);margin:0 0 20px}
-.figs div{padding:12px 16px 12px 0}
-.figs strong{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:0 24px;border-block:1px solid var(--rule);margin:0 0 20px}
+.figs div{padding:12px 0;min-width:0}
+.figs strong{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;overflow-wrap:anywhere;margin-bottom:4px}
 .figs span{font-size:14px;color:var(--soft)}
 .serif{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.6}
 .serif p{margin:0 0 14px;max-width:68ch}
@@ -100,7 +100,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .bar i{display:block;height:12px;background:#007E5E;border-radius:2px}
 .bar b{font-variant-numeric:tabular-nums;font-weight:600}
 .money{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;border-block:1px solid var(--rule);margin:8px 0 18px}
-.money div{padding:12px 16px 12px 0}.money strong{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.money div{padding:12px 16px 12px 0}.money strong{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;overflow-wrap:anywhere;margin-bottom:4px}
 .money span{font-size:14px;color:var(--soft)}
 .tbl{overflow-x:auto;margin:0 0 18px}
 .tbl table{width:100%;border-collapse:collapse;font-size:15px}
@@ -112,7 +112,7 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .tbl .act.ok{background:color-mix(in srgb,#007E5E 16%,var(--bg));color:light-dark(#00553f,#7fd8b9)}
 .note{font-size:14px;color:var(--soft);margin:0 0 6px;max-width:80ch}
 @media(max-width:600px){.tbl table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0;text-align:left}.stack td.v{text-align:left}}
-@media(max-width:600px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.figs strong{font-size:19px}.figs span{font-size:13px;display:block;line-height:1.35}.figs div{padding-right:8px}nav{gap:0 16px}nav a{padding:8px 0}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.figs strong{font-size:19px}.figs span{font-size:13px;display:block;line-height:1.35}.figs{gap:0 12px}nav{gap:0 16px}nav a{padding:8px 0}}
 @media(max-width:860px){.top,.town{grid-template-columns:minmax(0,1fr)}.grid,.how .cols,.city{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.alert .wrap{grid-template-columns:minmax(0,1fr)}}
 """
