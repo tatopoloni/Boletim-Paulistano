@@ -1,0 +1,45 @@
+{
+  "title": "Moradores de Cidade Tiradentes denunciam despejos e leilões na Câmara e cobram anistia de dívidas habitacionais",
+  "body_name": "não identificado (audiência com o Movimento Reaja, Plenário 1º de Maio; nome do órgão a confirmar)",
+  "kind": "audiência pública",
+  "newsworthy": true,
+  "summary": [
+    "Integrantes do Movimento Reaja e moradores de Cidade Tiradentes usaram a tribuna para denunciar ameaças de despejo, leilões de imóveis e cobranças de dívidas habitacionais ligadas à Cohab (grafada \"Coab\" na transcrição), à CDHU e à SPDA (sigla como aparece na transcrição, a confirmar). Os relatos falam de famílias com mais de 40 anos de moradia, majoritariamente de mulheres negras, idosos e pessoas com deficiência. Os oradores criticaram a gestão do prefeito Ricardo Nunes e o governo estadual, e pediram o impeachment do prefeito.",
+    "Neuracia, assistente social e articuladora do Movimento Reaja, disse que imobiliárias arrematam imóveis em leilões e abordam idosos se apresentando como assistentes sociais. Sônia, da Coab Raposo Tavares, contou que a dívida dobrou depois que ela deixou de receber boletos durante a pandemia, quando esteve internada na UTI. Segundo ela, o caso está na Defensoria Pública. Wellington, da Força Ativa, citou promessas de moradia do prefeito, a remoção de famílias na região da obra do monotrilho e o auxílio-aluguel de R$ 400. Disse ainda que o orçamento do distrito é o segundo pior da cidade.",
+    "Uma vereadora, cujo nome não aparece na transcrição, conduziu a sessão e apresentou os encaminhamentos. Ela citou os projetos de lei 356 de 2026, do vereador Alessandro Guedes, e 709 de 2026, da vereadora Luana Alves. Mencionou também que as famílias terão 90 dias mais tranquilos, sem detalhar a origem desse prazo. A transcrição não registra votação."
+  ],
+  "decisions": [
+    "Encaminhamento: reforçar o pedido de reunião do Movimento Reaja com o secretário municipal de Habitação e com o prefeito ou seus representantes.",
+    "Encaminhamento: elaborar, em conjunto com o movimento, um projeto de lei de anistia das dívidas habitacionais, com reinserção das famílias removidas.",
+    "Encaminhamento: formar uma frente popular em defesa da moradia popular, contra despejos e leilões, com mobilização permanente.",
+    "Encaminhamento: pedir aos vereadores e às comissões a aprovação do PL de Alessandro Guedes (com debate sobre mais garantias no texto) e do PL da vereadora Luana Alves."
+  ],
+  "quotes": [
+    {
+      "speaker": "Neuracia, articuladora do Movimento Reaja",
+      "t": "00:08:36",
+      "text": "Se colocando como imobiliária, corretora e serviço social. Isso é um crime."
+    },
+    {
+      "speaker": "Sônia, Coab Raposo Tavares, Movimento Reaja",
+      "t": "00:14:20",
+      "text": "E quando foi a pandemia, eu fiquei internada na UTI e eles pararam de mandar o pedido de pagamento, o boleto, e eu tentei pagar por várias vezes e eles não aceitaram."
+    },
+    {
+      "speaker": "Wellington, Força Ativa",
+      "t": "00:19:38",
+      "text": "O nosso orçamento é o segundo pior da cidade."
+    },
+    {
+      "speaker": "Vereadora não identificada (conduziu a reunião)",
+      "t": "00:21:01",
+      "text": "Fazer um PL para a anistia das dívidas habitacionais da cidade que obrigue a reinserção também das famílias que foram removidas."
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Plenário 1º de Maio",
+  "started": "2026-11-30T21:01:31-03:00",
+  "ended": "2026-11-30T21:26:20-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-11-30/plenario-1o-de-maio-2101.md",
+  "cut_at_window_end": false
+}
