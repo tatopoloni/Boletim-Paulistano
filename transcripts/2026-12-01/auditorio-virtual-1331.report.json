@@ -1,0 +1,46 @@
+{
+  "title": "Jornal da Câmara: frente parlamentar sobre IA, votação virtual de 79 projetos e Prêmio José do Patrocínio",
+  "body_name": "Jornal da Câmara (Rede Câmara São Paulo)",
+  "kind": "outro",
+  "newsworthy": true,
+  "summary": [
+    "Edição do Jornal da Câmara, telejornal da Rede Câmara São Paulo, com balanço dos eventos da Casa nesta segunda-feira. Não é uma reunião deliberativa. A transmissão informa que foi instalada uma frente parlamentar sobre inteligência artificial, por iniciativa da vereadora Janaína Pascoal (grafia a confirmar), com participação do vereador João Jorge. O grupo vai debater o uso da IA em saúde, educação, segurança pública e economia, além de direitos fundamentais e desafios jurídicos e éticos.",
+    "O jornal também informa que a sessão extraordinária virtual começa às 15h. Vereadores terão até quarta-feira, 9 de dezembro, para votar 79 propostas no Sistema do Plenário Virtual. São projetos de denominações, datas comemorativas e títulos e honrarias. Cidadãos podem se cadastrar para se manifestar sobre os projetos.",
+    "Outras reportagens: debate sobre a Cohab e a SPDA, com moradores que temem leilões por alienação fiduciária. O vereador Alessandro Guedes (PT) tem projeto, o PL 356-2026, que avançou na Comissão de Constituição e Justiça. Houve ainda o Dia do Procurador Legislativo, o 3º Fórum de Educação Inclusiva, a abertura da CIPAT 2026 e o anúncio de evento da Procuradoria Especial da Mulher em 4 de dezembro, às 13h30. Também foram homenageadas 13 pessoas na primeira edição do Prêmio José do Patrocínio, criado por resolução da vereadora pastora Sandra Alves (União Brasil).",
+    "Agenda citada: palestra sobre saúde do trabalho às 15h30 na Sala Tiradentes, solenidade em homenagem aos Influencers 2026 às 18h no Salão Nobre e, no dia seguinte, audiência pública da Comissão de Política Urbana, Metropolitana e Meio Ambiente."
+  ],
+  "decisions": [
+    "Sessão extraordinária virtual aberta às 15h, com prazo até 9 de dezembro para votação de 79 propostas no Sistema do Plenário Virtual (denominações, datas comemorativas, títulos e honrarias).",
+    "Instalação da frente parlamentar sobre inteligência artificial, iniciativa da vereadora Janaína Pascoal (grafia a confirmar).",
+    "Projeto de lei do vereador Alessandro Guedes (PT) sobre contratos da Cohab, que suspende leilões, avançou na Comissão de Constituição e Justiça. A reportagem cita o PL 356-2026.",
+    "Entrega de certificados a 13 homenageados na primeira edição do Prêmio José do Patrocínio."
+  ],
+  "quotes": [
+    {
+      "speaker": "Paulo Augusto Bacarim, Procurador-Geral da Câmara",
+      "t": "00:05:40",
+      "text": "Você não consegue assegurar a independência do poder legislativo em relação aos demais poderes, inclusive o judiciário, sem um corpo jurídico de excelência, sem um corpo jurídico forte."
+    },
+    {
+      "speaker": "Janaína Pascoal, vereadora e presidente da frente parlamentar (grafia a confirmar)",
+      "t": "00:03:18",
+      "text": "E tem também um potencial ruim, que é a possibilidade dessa ferramenta ser utilizada para a prática de crimes, com muita dificuldade de diferenciar o que é real, o que não é real."
+    },
+    {
+      "speaker": "Pastora Sandra Alves, vereadora (União Brasil)",
+      "t": "00:23:52",
+      "text": "Nós não estamos falando de complexos de inferioridade, nós estamos enaltecendo aquilo que já foi feito para nós."
+    },
+    {
+      "speaker": "Doutora Sandra Tadeu, vereadora e procuradora especial da mulher",
+      "t": "00:18:59",
+      "text": "A gente vai colocar as mulheres sempre atentas, porque esse 21 dias de ativismo é para colocar a proteção da vida das mulheres antes de acontecer a violência."
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Auditório Virtual 1",
+  "started": "2026-12-01T13:31:41-03:00",
+  "ended": "2026-12-01T14:01:42-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-01/auditorio-virtual-1331.md",
+  "cut_at_window_end": false
+}

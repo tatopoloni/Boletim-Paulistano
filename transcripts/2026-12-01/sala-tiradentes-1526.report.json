@@ -1,0 +1,41 @@
+{
+  "title": "Em palestra na Câmara, professoras ligam adoecimento mental à organização do trabalho e defendem papel da CIPA",
+  "body_name": "CIPA da Câmara Municipal de São Paulo – CIPAT 2026 (segundo dia)",
+  "kind": "outro",
+  "newsworthy": false,
+  "summary": [
+    "O segundo dia da Semana Interna de Prevenção de Acidentes de Trabalho (CIPAT 2026), na Sala Tiradentes, reuniu a professora Regiane Macedo, da Faculdade de Direito da USP, e a professora Isabel Lopes dos Santos Kepler, de Psicologia do Mackenzie. A mediação foi de Luiz, primeiro secretário da CIPA e consultor técnico legislativo. Não houve votação nem deliberação: foi uma atividade interna de formação. A transcrição termina durante as respostas às perguntas, e a sessão parece ter sido cortada.",
+    "Regiane Macedo traçou o histórico da saúde do trabalhador, da Revolução Industrial à criação da OIT, em 1919. Disse que a passagem de contratos rígidos para flexíveis deslocou o foco das doenças ergonômicas para as de ordem mental. Citou dados do regime geral de previdência: afastamentos por doença mental de cerca de 200 mil por ano para mais de 472 mil entre 2022 e 2024, e mais de meio milhão em 2025. Explicou que a NR-1 inclui os riscos psicossociais no gerenciamento de riscos, mas não os define. Disse que um guia do Ministério do Trabalho e Emprego lista 13 fatores exemplificativos. Sobre o serviço público, tratou do assédio institucional e da Súmula 736, de 2026, que daria ao Ministério Público do Trabalho competência para defender o ambiente de trabalho de servidores estatutários.",
+    "Isabel Kepler perguntou se as pessoas adoecem mais ou se se fala mais do assunto. Citou dados do Sinam e do Conselho Federal de Farmácia, segundo os quais as vendas de antidepressivos e estabilizadores de humor cresceram mais de 40% entre 2019 e 2023. Apontou como fatores de sofrimento a sobrecarga, a falta de autonomia, a tecnologia que eleva expectativas, a dificuldade de se desligar do trabalho e a fragilização dos espaços coletivos. Alertou contra a individualização do sofrimento e defendeu diagnósticos participativos, com a CIPA como espaço de escuta.",
+    "Na rodada de perguntas, o diretor do sindicato dos servidores da Câmara e do Tribunal de Contas, Eduardo Carrion, perguntou sobre o suicídio entre jovens guardas civis metropolitanos e a individualização das relações sociais. Outros participantes perguntaram sobre recompensa financeira, conflito geracional, nexo causal do adoecimento psíquico, acolhimento de colegas em sofrimento e subnotificação de licenças. As professoras responderam que o nexo de doença mental segue as regras de qualquer doença do trabalho, mas a prova é mais difícil. Disseram também que o acolhimento inicial não exige psicólogo e que a pessoa em sofrimento não precisa relatar o ocorrido de imediato."
+  ],
+  "decisions": [],
+  "quotes": [
+    {
+      "speaker": "Regiane Macedo, professora da Faculdade de Direito da USP",
+      "text": "Essa palavra tem que ser abolida do nosso vocabulário.",
+      "t": "00:38:37"
+    },
+    {
+      "speaker": "Regiane Macedo, professora da Faculdade de Direito da USP",
+      "text": "Esse é um posicionamento que foi firmado em 2026, através da Súmula 736, e que foi muito produtivo no sentido de combater o assédio institucional que a gente viu proliferar a partir de 2022.",
+      "t": "01:04:04"
+    },
+    {
+      "speaker": "Isabel Kepler, professora de Psicologia do Mackenzie",
+      "text": "Qual é o termômetro para isso? Já vou dar um spoiler, mas de fato, concordando com a Regiane, a primeira coisa é escutar os trabalhadores.",
+      "t": "01:22:37"
+    },
+    {
+      "speaker": "Isabel Kepler, professora de Psicologia do Mackenzie",
+      "text": "Então, não precisa ser psicólogo para fazer um acolhimento simples.",
+      "t": "02:07:16"
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Sala Tiradentes",
+  "started": "2026-12-01T15:26:36-03:00",
+  "ended": "2026-12-01T17:44:10-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-01/sala-tiradentes-1526.md",
+  "cut_at_window_end": true
+}
