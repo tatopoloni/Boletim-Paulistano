@@ -1,0 +1,16 @@
+name: Debug gazette
+on:
+  workflow_dispatch:
+    inputs:
+      days: {description: "Dates, space-separated (YYYY-MM-DD)", required: true}
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt
+      - run: for d in ${{ inputs.days }}; do python -m tools.debug_diario $d; done
+      - uses: actions/upload-artifact@v4
+        with: {name: edicoes, path: "edicao-*.html", retention-days: 3}
