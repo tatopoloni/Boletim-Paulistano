@@ -28,9 +28,10 @@ jobs:
           D=$(date -u +%Y-%m-%d)
           git config user.name "boletim-bot"
           git config user.email "bot@users.noreply.github.com"
-          git checkout -b "rascunho/$D"
+          git checkout -B "rascunho/$D"   # a second draft on the same day replaces the first
           git add data/
           git commit -m "Rascunho da edição de $D" || exit 0
-          git push -u origin "rascunho/$D"
+          git push --force -u origin "rascunho/$D"
+          gh pr view "rascunho/$D" --json state -q .state 2>/dev/null | grep -q OPEN && exit 0
           gh pr create --title "Edição de $D (revisar)" \
-            --body "Revise nomes, números e links em data/$D.json. Quando estiver certo, troque \"status\" para \"publicado\" e faça o merge."
+            --body "Revise nomes, números e links em data/$D.json. Quando estiver certo, faça o merge: o site atualiza em cerca de um minuto."
