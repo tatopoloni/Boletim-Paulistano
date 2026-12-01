@@ -5,6 +5,7 @@ Writes site/index.html and site/edicoes/YYYY-MM-DD.html.
 """
 import os
 import json
+from datetime import datetime
 import sys
 from html import escape
 from pathlib import Path
@@ -41,6 +42,7 @@ h1{font-size:clamp(30px,3.6vw,44px);line-height:1.06;letter-spacing:-.02em;margi
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:0 24px;border-block:1px solid var(--rule);margin:0 0 20px}
 .figs div{padding:12px 0;min-width:0}
 .figs strong{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;overflow-wrap:anywhere;margin-bottom:4px}
+.arq{background:var(--tint,rgba(127,127,127,.12));border-left:3px solid var(--red);padding:8px 12px;margin:0 0 12px;font-size:14px}
 .figs span{font-size:14px;color:var(--soft)}
 .serif{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.6}
 .serif p{margin:0 0 14px;max-width:68ch}
@@ -162,7 +164,7 @@ def city_html(items: list[dict]) -> str:
 
 
 def town_html(items: list[dict], lic: dict | None) -> str:
-    if not items and not lic:
+    if not items and not (lic or {}).get("total"):
         return ""
     box = ""
     if lic and lic.get("total"):
@@ -208,7 +210,7 @@ def brl(v, compact=False) -> str:
 
 
 def money_html(items: list[dict], m: dict | None) -> str:
-    if not m and not items:
+    if not items and not has_content("dinheiro", {"dinheiro_resumo": m}):
         return ""
     head = table = ""
     if m:
@@ -242,6 +244,53 @@ def health_html(v: dict | None) -> str:
             f'<tbody>{rows}</tbody></table></div></section>')
 
 
+# Sections that come from the gazette keep showing the latest edition that had them, labelled,
+# instead of disappearing on a thin day. Traffic and weather go stale, so they just hide.
+ARCHIVE_GROUPS = {"pela": ("pela_cidade", "licencas_resumo"),
+                  "dinheiro": ("dinheiro", "dinheiro_resumo"),
+                  "vigilancia": ("vigilancia",)}
+WEEKDAYS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
+
+
+def day_label(iso: str) -> str:
+    d = datetime.strptime(iso, "%Y-%m-%d")
+    return f"{WEEKDAYS[d.weekday()]}, {d:%d/%m}"
+
+
+def has_content(group: str, ed: dict) -> bool:
+    if group == "pela":
+        return bool(ed.get("pela_cidade") or (ed.get("licencas_resumo") or {}).get("total"))
+    if group == "dinheiro":
+        m = ed.get("dinheiro_resumo") or {}
+        return bool(ed.get("dinheiro") or m.get("count") or m.get("atas_count") or m.get("tenders"))
+    return bool((ed.get("vigilancia") or {}).get("items"))
+
+
+def fill_from_archive(ed: dict, older: list[dict]) -> dict:
+    """Copy of `ed` where each empty gazette section takes the newest older edition that had it."""
+    ed = dict(ed)
+    arq = {}
+    for group, keys in ARCHIVE_GROUPS.items():
+        if has_content(group, ed):
+            continue
+        for old in sorted(older, key=lambda o: o["date"], reverse=True):
+            if old["date"] < ed["date"] and has_content(group, old):
+                for k in keys:
+                    ed[k] = old.get(k)
+                arq[group] = old["date"]
+                break
+    ed["_arquivo"] = arq
+    return ed
+
+
+def archive_note(html: str, date: str | None) -> str:
+    if not html or not date:
+        return html
+    note = (f'<p class="arq">Nada novo nesta seção hoje. Abaixo, o que saiu na edição de '
+            f'<a href="edicoes/{e(date)}.html">{e(day_label(date))}</a>.</p>')
+    return html.replace("</h2>", "</h2>" + note, 1)
+
+
 def render(ed, alerta: dict | None = None):
     lead = ed["lead"]
     figs = "".join(f'<div><strong>{e(f["value"])}</strong><span>{e(f["label"])}</span></div>' for f in ed.get("figures", []))
@@ -264,11 +313,14 @@ def render(ed, alerta: dict | None = None):
         + '</article>'
         for s in ed.get("stories", [])
     )
+    arq = ed.get("_arquivo", {})
     town, city = town_html(ed.get("pela_cidade", []), ed.get("licencas_resumo")), city_html(ed.get("cidade", []))
+    town = archive_note(town, arq.get("pela"))
     links = [("hoje", "Hoje"), ("semana", "A semana na Câmara")]
     links += [("pela", "Pela cidade")] if town else []
     links += [("cidade", "Trânsito e chuva")] if city else []
     money, health = money_html(ed.get("dinheiro", []), ed.get("dinheiro_resumo")), health_html(ed.get("vigilancia"))
+    money, health = archive_note(money, arq.get("dinheiro")), archive_note(health, arq.get("vigilancia"))
     links += [("dinheiro", "Dinheiro público")] if money else []
     links += [("vigilancia", "Fiscalização")] if health else []
     links += [("camara", "Câmara e Prefeitura"), ("como", "Como é feito")]
@@ -343,12 +395,16 @@ REVIEWED_NOTE = "Escrito com IA a partir de fontes públicas e revisado por um e
 def main(data_path, out_dir):
     data_path = Path(data_path)
     ed = json.loads(data_path.read_text(encoding="utf-8"))
+    older = [json.loads(p.read_text(encoding="utf-8")) for p in data_path.parent.glob("2*.json") if p != data_path]
+    raw, ed = ed, fill_from_archive(ed, older)
     live = data_path.parent / "live" / "alerta.json"
     alerta = json.loads(live.read_text(encoding="utf-8")) if live.exists() else None
     out = Path(out_dir)
     (out / "edicoes").mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(render(ed, alerta), encoding="utf-8")
-    (out / "edicoes" / f'{ed["date"]}.html').write_text(render(ed), encoding="utf-8")   # archive: no live banner
+    (out / "edicoes" / f'{ed["date"]}.html').write_text(render(raw), encoding="utf-8")   # archive: no live banner
+    for o in older:   # every past edition keeps its own page
+        (out / "edicoes" / f'{o["date"]}.html').write_text(render(o), encoding="utf-8")
     print(f"wrote {out/'index.html'}")
 
 

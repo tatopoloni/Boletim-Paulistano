@@ -56,13 +56,19 @@ def parse_edition(page: str) -> list[dict]:
     return pubs
 
 
+MIN_PUBS = 50
+
+
 def fetch_latest_edition(today: datetime, max_back: int = 4, session=requests) -> tuple[datetime | None, list[dict]]:
-    """Most recent edition before `today` (editions come out on working days)."""
-    for back in range(1, max_back + 1):
+    """Most recent full edition, today's included (it is online by early morning).
+
+    Some dates carry only a special edition (one balance sheet, say), so an edition
+    with fewer than MIN_PUBS acts is skipped in favour of an earlier one."""
+    for back in range(0, max_back + 1):
         day = today - timedelta(days=back)
         page = session.get(edition_url(day), headers=HEADERS, timeout=120).text
         pubs = parse_edition(page)
-        if pubs:
+        if len(pubs) >= MIN_PUBS:
             return day, pubs
     return None, []
 

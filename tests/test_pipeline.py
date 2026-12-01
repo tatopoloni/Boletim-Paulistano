@@ -85,3 +85,31 @@ def test_published_page_says_reviewed(monkeypatch):
     ed = json.load(open("data/2026-11-30.json", encoding="utf-8"))
     html = render.render(ed)
     assert render.REVIEWED_NOTE in html and "ainda não revisado" not in html
+
+
+def test_empty_gazette_sections_show_latest_archive(monkeypatch):
+    monkeypatch.delenv("BOLETIM_PREVIEW", raising=False)
+    full = json.load(open("data/2026-11-30.json", encoding="utf-8"))
+    thin = dict(full, date="2026-12-01", pela_cidade=[], licencas_resumo=None,
+                dinheiro=[], dinheiro_resumo=None, vigilancia=None, cidade=[])
+    ed = render.fill_from_archive(thin, [full])
+    assert ed["_arquivo"] == {"pela": "2026-11-30", "dinheiro": "2026-11-30", "vigilancia": "2026-11-30"}
+    html = render.render(ed)
+    assert html.count('class="arq"') == 3 and "segunda, 30/11" in html
+    assert 'id="cidade"' not in html            # traffic and weather go stale: hidden, not archived
+    assert render.fill_from_archive(full, [thin])["_arquivo"] == {}
+
+
+def test_latest_edition_skips_special_editions():
+    from datetime import datetime
+    from boletim import diario
+    art = '<h2 class="orgao">Org</h2><article class="publicacao"><h4 class="tipoDocumento">Despacho</h4><p>x</p></article>'
+    pages = {"01%2F12": art * 60, "30%2F11": art}
+    class S:
+        def get(self, url, **kw):
+            return type("R", (), {"text": next((v for k, v in pages.items() if k in url), "")})()
+    day, pubs = diario.fetch_latest_edition(datetime(2026, 12, 1), session=S())
+    assert day.day == 1 and len(pubs) >= diario.MIN_PUBS
+    pages.pop("01%2F12"); pages["27%2F11"] = art * 60
+    day, _ = diario.fetch_latest_edition(datetime(2026, 12, 1), session=S())
+    assert day.day == 27
