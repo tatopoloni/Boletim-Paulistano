@@ -1,0 +1,30 @@
+{
+  "title": "Mesa da CIPAT na Câmara debate saúde mental, informalidade e assédio moral institucional",
+  "body_name": "CIPAT (Comissão Interna de Prevenção de Acidentes e de Assédio) da Câmara Municipal – programação de saúde mental e assédio (grafia do nome do órgão a confirmar)",
+  "kind": "outro",
+  "newsworthy": false,
+  "summary": [
+    "A transcrição mostra o trecho final de uma mesa da programação da CIPAT, na Sala Tiradentes. Uma palestrante, não identificada, disse que a Previdência Social e o enfrentamento das doenças ligadas ao trabalho foram pensados a partir do trabalho formal. Segundo ela, só cerca de 40% da força de trabalho é formalizada. Quem está fora desse grupo, ao adoecer, recorre à assistência social e não tem a doença reconhecida como ligada ao trabalho.",
+    "A palestrante tratou também do assédio moral institucional, que ela diferenciou do assédio organizacional pela especificidade da administração pública. Disse que, a partir de 2022, houve intervenção intensa nas funções administrativas. Citou o caso da Fundacentro: gestores afastaram laudos e pareceres de pesquisadores e nomearam profissionais da iniciativa privada para funções deles. Segundo ela, uma ação civil pública, com apoio do Ministério Público do Trabalho, terminou em acordo judicial com mecanismos de controle. Mencionou ainda casos no Incra e no Ibama.",
+    "Ao encerrar a mesa, o mediador, não identificado, agradeceu às professoras e apresentou a programação da CIPAT. Hoje haverá publicação virtual com fotos de edições anteriores. Amanhã haverá um dia dedicado a saúde mental e assédio, com campanhas visuais, mesa sobre a legislação sobre assédio mediada por Bruno Prata, com presença do Ministério Público do Trabalho, e palestra do psicanalista Mário Gaiar (grafia a confirmar) sobre a psique pós-pandêmica. O dia termina com o lançamento de uma playlist compartilhada."
+  ],
+  "decisions": [],
+  "quotes": [
+    {
+      "speaker": "Palestrante não identificada",
+      "t": "00:03:23",
+      "text": "Todo esse contexto gerou um clima de terror na Fundacentro e a gente se apoiou no Ministério Público do Trabalho para construir uma ação civil pública para discutir esse tema."
+    },
+    {
+      "speaker": "Palestrante não identificada",
+      "t": "00:04:37",
+      "text": "Então, esse tipo de conduta passou a ser tipificado como assédio institucional e tem sido debatido no âmbito jurídico e judicial."
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Sala Tiradentes",
+  "started": "2026-12-01T17:44:49-03:00",
+  "ended": "2026-12-01T17:54:52-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-01/sala-tiradentes-1744.md",
+  "cut_at_window_end": false
+}

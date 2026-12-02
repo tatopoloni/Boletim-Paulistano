@@ -1,0 +1,41 @@
+{
+  "title": "Conselho aprova relatos da Comissão Eleitoral e reforça orientações para a votação de 4 de dezembro",
+  "body_name": "Plenária do conselho (nome não informado na transcrição), Sala Sérgio Vieira de Mello",
+  "kind": "outro",
+  "newsworthy": true,
+  "summary": [
+    "Na plenária de 1º de dezembro de 2026, o colegiado aprovou o item 2.6 da pauta: os relatos da Comissão Eleitoral das reuniões de 12, 18 e 25 de novembro. A presidência perguntou por votos contrários e abstenções. Ninguém se manifestou. A transcrição não mostra quem presidiu. O nome Hefferson (grafia a confirmar) aparece em uma fala de agradecimento.",
+    "A Secretaria Executiva, representada por Max, informou que a capacitação gravada para os CRAS será enviada por e-mail a outras unidades interessadas. A Prodam (grafia a confirmar; a transcrição também traz \"Prodan\") prepara um passo a passo para os eleitores votarem em 4 de dezembro. O material ficará no site e no YouTube do Conselho. Max e a conselheira Adriana sugeriram tornar obrigatório o campo \"organização\" na plataforma, que hoje pode ficar em branco.",
+    "O conselheiro Fernando Fernandes Clemente, da Comissão Eleitoral, disse que 10 CRAS participaram da capacitação de 30 de novembro. Segundo ele, um erro de inscrição fez um trabalhador aparecer como entidade, e o caso está sendo ajustado com a Prodam. A comissão pretende produzir um relatório final com as dificuldades do processo, para que não se repitam. A presidência lembrou que o resultado final da lista de deferidos está previsto para 16 de dezembro e a posse, para 18 de dezembro. Há ainda prazo para recursos.",
+    "Nos informes, o conselheiro Marcos Muniz citou a previsão de votação do orçamento municipal em primeira discussão em 3 de dezembro e em segunda em 10 de dezembro. Disse ter obtido a data com a representação do vereador Marcelo Messias, relator do orçamento. Ele também falou de projeto da reforma tributária que não afeta o município agora e segue para a mesa do Senado em regime de urgência. Segundo ele, o texto visa corrigir o impacto sobre insumos e serviços comprados por organizações que têm contrato com a Prefeitura. A próxima plenária ordinária, a última deliberativa do ano, será em 15 de dezembro, em formato híbrido."
+  ],
+  "decisions": [
+    "Aprovado o item 2.6: relatos da Comissão Eleitoral das reuniões extraordinária de 12/11, ordinária de 18/11 e extraordinária de 25/11 de 2026, sem votos contrários nem abstenções declarados.",
+    "A presidência sugeriu que a Secretaria Executiva reforce à Prodam (grafia a confirmar) o pedido de disponibilizar o passo a passo do processo eleitoral a todos os eleitores e ao Conselho.",
+    "Fica registrada a recomendação de tornar obrigatório o campo \"organização\" nas próximas eleições.",
+    "Próxima plenária ordinária marcada para 15 de dezembro de 2026, em formato híbrido. A posse do novo quadro está prevista para 18 de dezembro."
+  ],
+  "quotes": [
+    {
+      "speaker": "Max, Secretaria Executiva",
+      "text": "Então acho que para os próximos mandatos colocar como campo obrigatório preencher a organização.",
+      "t": "00:02:17"
+    },
+    {
+      "speaker": "Conselheiro Marcos Muniz (identificação pelo contexto)",
+      "text": "A contratação de médico PJ no segmento de saúde, isso tem impacto que pode chegar a 27% com a questão da saída do ICMS e a entrada do CBS.",
+      "t": "00:05:17"
+    },
+    {
+      "speaker": "Presidência da reunião (não identificado)",
+      "text": "E, claro, entre esse entretempo ainda há a possibilidade de eventuais recursos, de interposições desses recursos contra o resultado dessa eleição.",
+      "t": "00:11:39"
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Sala Sérgio Vieira de Mello",
+  "started": "2026-12-01T17:44:51-03:00",
+  "ended": "2026-12-01T18:01:31-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-01/sala-sergio-vieira-de-mello-sala-1744.md",
+  "cut_at_window_end": false
+}
