@@ -1,0 +1,488 @@
+{
+  "lead": {
+    "kicker": "CPI do Jockey Club",
+    "title": "CPI do Jockey aprova pedidos de multa e de providências contra testemunha que faltou",
+    "body": [
+      "A CPI do Jockey Club de São Paulo aprovou na terça-feira (1º) dois requerimentos contra uma testemunha que deixou de comparecer várias vezes. O primeiro pede que a Procuradoria da Câmara adote providências por possível crime de desobediência e avalie enviar notícia-crime ao Ministério Público ou à autoridade policial. O segundo pede multa de 10 salários mínimos pelos não comparecimentos reiterados. As duas votações foram simbólicas, sem oradores inscritos.",
+      "A pauta previa a oitiva do ex-presidente do Jockey Club, Benjamin Strainbuck (grafia a confirmar). O presidente da comissão informou que ele enviou e-mail justificando que não poderia comparecer. A oitiva foi reagendada para 8 de dezembro.",
+      "O relator, vereador Silvinho Leite, disse que a equipe já prepara o relatório final, por causa do prazo de entrega. Ele citou o acordo recente de R$ 228 milhões, mais TDC e um parque público. Também mencionou que o prefeito anunciou a ideia de criar no local o Centro Têxtil da Zona Oeste (grafia a confirmar)."
+    ],
+    "source": "Transcrição da reunião",
+    "source_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-01/plenario-1o-de-maio-1259.md"
+  },
+  "figures": [
+    {
+      "value": "R$ 208.793.652,72",
+      "label": "em contratos, aditivos e parcerias publicados no Diário Oficial de hoje (283 extratos)"
+    },
+    {
+      "value": "R$ 281.735.727,99",
+      "label": "é o teto somado de 30 atas de registro de preços, valor que não foi gasto"
+    },
+    {
+      "value": "444",
+      "label": "licenças de funcionamento deferidas na edição do Diário Oficial"
+    }
+  ],
+  "stories": [
+    {
+      "kicker": "Obras",
+      "title": "Prefeitura anuncia obra de R$ 88 milhões na Ponte Estaiada",
+      "body": "A Prefeitura anunciou obras de recuperação e reforço estrutural na Ponte Estaiada Octávio Frias de Oliveira, entre o Brooklin e o Real Parque. Segundo o comunicado, o serviço é preventivo e inclui os 144 cabos de aço, o mastro central de 138 metros, juntas de dilatação, drenagem, pintura e sinalização. O prazo é de 20 meses a partir da ordem de serviço, e o investimento passa de R$ 88 milhões. A empresa responsável será conhecida em dezembro, segundo a Prefeitura. O comunicado não informa a data de início.",
+      "source": "Prefeitura (comunicado oficial)",
+      "source_url": "https://prefeitura.sp.gov.br/w/cart%C3%A3o-postal-da-cidade-ponte-estaiada-ter%C3%A1-obras-para-preservar-estrutura-e-prolongar-sua-vida-%C3%BAtil"
+    },
+    {
+      "kicker": "Educação",
+      "title": "Fórum de Educação lista falhas nas conferências regionais e fixa prazos para o novo PME",
+      "body": "O Fórum Municipal de Educação avaliou as 13 conferências regionais de 27 e 28 de novembro. Representantes citaram falta de dispensa de ponto, esvaziamento, falhas na interpretação de Libras e alimentação abaixo do contratado. Bruna, da Associação de Surdos de São Paulo, disse ter recebido o texto de referência \"um dia antes do evento\". Uma representante da Secretaria de Educação disse que a empresa será notificada. Foi proposto que as câmaras técnicas revisem os relatórios até 15 de janeiro de 2027 e que o novo documento de referência fique pronto até 10 de fevereiro.",
+      "source": "Transcrição da reunião",
+      "source_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-01/auditorio-prestes-maia-1839.md"
+    },
+    {
+      "kicker": "Assistência social",
+      "title": "Comas aprova serviço domiciliar para gestantes e crianças de até 6 anos",
+      "body": "O Conselho Municipal de Assistência Social aprovou o Serviço de Proteção Social Básica no Domicílio para Gestantes e Crianças de 0 a 6 anos. Ele substitui o programa Criança Feliz, tem meta de 1.080 beneficiários e começa na Capela do Socorro, com cofinanciamento do MDS. O conselho também aprovou cuidador social de 20 horas para cada grupo de até 5 usuários por turno nos CCA e CCI que atendem pessoas com deficiência. Conselheiros questionaram a troca de fraldas por cuidadores sem formação em saúde. A eleição do Comas será em 4 de dezembro.",
+      "source": "Transcrição da reunião",
+      "source_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-01/sala-sergio-vieira-de-mello-sala-1230.md"
+    },
+    {
+      "kicker": "Moradia",
+      "title": "Moradores da Cohab temem leilão de imóveis por alienação fiduciária",
+      "body": "Moradores de conjuntos da Cohab se reuniram na Câmara na segunda-feira (30/11) para cobrar negociação das dívidas. Segundo os relatos, eles temem perder as casas. O debate girou em torno da SPDA, empresa ligada à Prefeitura que gerencia esses créditos. Desde 2016, muitos contratos renegociados trazem cláusula de alienação fiduciária: o imóvel vira garantia e, em caso de atraso, pode ir a leilão extrajudicial, sem processo judicial longo. O encontro foi organizado pela vereadora Amanda Paschoal (PSOL), com representantes do Ministério Público e da Defensoria.",
+      "source": "Câmara Municipal",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/sem-despejo-nem-leilao-moradores-da-cohab-cobram-negociacao-justa/"
+    },
+    {
+      "kicker": "Câmara",
+      "title": "Audiência de hoje discute novo texto do projeto sobre perturbação do sossego",
+      "body": "A Comissão de Política Urbana realiza hoje, às 13h, nova audiência sobre o PL 403/2026, enviado pela Prefeitura. O projeto propõe aperfeiçoar a fiscalização dos limites de ruído e da perturbação do sossego, com mudanças na Lei de Zoneamento (Lei 16.402/2016) e na lei que dispensa licença de funcionamento para MEI (Lei 15.031/2009). Segundo o Executivo, a ideia é dar mais clareza às normas e proporcionalidade às sanções. Na audiência de 26 de novembro, o governo apresentou um novo texto. A inscrição virtual terminou às 19h de ontem.",
+      "source": "Câmara Municipal",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/perturbacao-do-sossego-comissao-de-politica-urbana-debate-mudancas-na-fiscalizacao-em-nova-audiencia/"
+    }
+  ],
+  "agenda": [
+    {
+      "day": "Qua 2",
+      "time": "10h",
+      "body": "Audiência da Comissão de Política Urbana sobre o PL 775/2026, do Executivo, que altera a lei sobre a publicidade da poda e do corte de árvores.",
+      "what": "Audiência pública: publicidade de poda e corte de árvores (PL 775/2026)",
+      "where": "Câmara Municipal, Salão Nobre (8º andar) e auditório virtual",
+      "today": true
+    },
+    {
+      "day": "Qua 2",
+      "time": "12h",
+      "body": "Audiência da Comissão de Educação, Cultura e Esportes sobre o PL 817/2026, do Executivo, que institui o Sistema Municipal de Cultura.",
+      "what": "Audiência pública: Sistema Municipal de Cultura (PL 817/2026)",
+      "where": "Câmara Municipal, Salão Nobre (8º andar) e auditório virtual",
+      "today": true
+    },
+    {
+      "day": "Qua 2",
+      "time": "13h",
+      "body": "Nova audiência da Comissão de Política Urbana sobre o PL 403/2026, que muda a fiscalização da perturbação do sossego.",
+      "what": "Audiência pública: perturbação do sossego (PL 403/2026)",
+      "where": "Câmara Municipal, com transmissão ao vivo pelo Plenário 1º de Maio",
+      "today": true
+    },
+    {
+      "day": "Qua 2",
+      "time": "19h",
+      "body": "Audiência da Comissão de Trânsito sobre a flexibilização do horário do Aeroporto de Congonhas, a lei municipal e a redução de impactos. Foram convidadas secretarias municipais, a concessionária Aena e a Anac.",
+      "what": "Audiência pública: Aeroporto de Congonhas",
+      "where": "Câmara Municipal",
+      "today": true
+    },
+    {
+      "day": "Sex 4",
+      "time": "15h",
+      "body": "Audiência da Comissão de Defesa dos Direitos da Criança, do Adolescente e da Juventude sobre o PL 7/2025, do vereador Lucas Pavanato (PL), que proíbe tratamentos hormonais e cirúrgicos para mudança de gênero em menores de 18 anos no município.",
+      "what": "Audiência pública: PL 7/2025",
+      "where": "Câmara Municipal, Salão Nobre (8º andar)",
+      "today": false
+    },
+    {
+      "day": "Qua 9",
+      "time": "19h",
+      "body": "Audiência da Comissão de Trânsito sobre a possibilidade de um programa federal de Tarifa Zero e a viabilidade de adotá-lo e melhorá-lo em São Paulo.",
+      "what": "Audiência pública: Tarifa Zero",
+      "where": "Câmara Municipal",
+      "today": false
+    },
+    {
+      "day": "Qui 10",
+      "time": "10h",
+      "body": "Audiência da Comissão de Trânsito sobre asfaltamento, pavimentação e conservação das estradas rurais de Parelheiros e Marsilac. A participação é apenas presencial.",
+      "what": "Audiência pública: estradas rurais de Parelheiros e Marsilac",
+      "where": "Sítio Mayumi, Estrada do Caibro, 50, Colônia",
+      "today": false
+    },
+    {
+      "day": "Seg 14",
+      "time": "19h",
+      "body": "Audiência da Comissão de Direitos Humanos sobre a área contaminada no Jardim Arpoador, no Raposo Tavares. Estão convidadas a Akzo Nobel, as secretarias do Verde e da Saúde e a Subprefeitura do Butantã.",
+      "what": "Audiência pública: área contaminada no Jardim Arpoador",
+      "where": "Câmara Municipal",
+      "today": false
+    }
+  ],
+  "cidade": [
+    {
+      "kind": "tempo",
+      "title": "Frente fria traz chuva entre a tarde de quarta e quinta",
+      "body": "Segundo o CGE, quarta-feira (2) começa com 20°C e chega a 30°C à tarde. A aproximação de uma frente fria muda o tempo entre a tarde de quarta e quinta (3), com chuvas que devem vir inicialmente acompanhadas de raios.",
+      "source": "CGE",
+      "source_url": "https://www.cgesp.org/v3/noticias.jsp?id=56590",
+      "when": "Tarde de quarta (2) e quinta (3)",
+      "where": "Capital paulista"
+    }
+  ],
+  "dinheiro": [
+    {
+      "kind": "contrato",
+      "title": "Educação contrata assinaturas de gibis da Turma da Mônica sem licitação",
+      "org": "Secretaria Municipal da Educação",
+      "value": "R$ 18.009.719,04",
+      "body": "O contrato com a Editora Panini Brasil, por inexigibilidade de licitação (art. 74, I, da Lei 14.133/2021), é para 25.268 assinaturas de histórias em quadrinhos da Turma da Mônica. No mesmo dia, saiu outro contrato com a Panini, também sem licitação, de R$ 7.433.858,54 por 39.378 assinaturas da coleção Graphic MSP.",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?k3f_6Smu0zKOh7wEGKkuyX1fsuUuWXzYAuROyQXuv4mPUqxDIw4sDOD7ELSMVyfucp8sZexLksD9FsuzEKEK2RVjD_LXIMldWXNBUpH8V7xrXeWtsMwOKN4-GwdyC1ze"
+    },
+    {
+      "kind": "aditivo",
+      "title": "Saúde aprova novo plano de trabalho com a SPDM para unidades de Vila Mariana, Jabaquara e Ipiranga",
+      "org": "Secretaria Municipal de Saúde",
+      "value": "R$ 62.811.767,75",
+      "body": "O aditivo é com a SPDM - Associação Paulista para o Desenvolvimento da Medicina, que gerencia ações e serviços de saúde das supervisões técnicas de Vila Mariana/Jabaquara e Ipiranga. Ele aprova novo Plano de Trabalho e Plano Orçamentário. É o maior compromisso do dia.",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?XifqyfZDOiNd975YKodE-x99BDlm0t4Ce0MDz9VGwJnaLwDskq3CEmttHuON5WAxro4WfbxvpfctvZRSszOFnoUKBJoa8y6yk2bSyqDKuUxrYXFI0GszIQu9NojZtvIS"
+    },
+    {
+      "kind": "aditivo",
+      "title": "Subprefeituras prorrogam por 12 meses contrato com a Pentágono Engenharia",
+      "org": "Secretaria Municipal das Subprefeituras",
+      "value": "R$ 11.821.438,68",
+      "body": "O contrato nº 107/SMSUB/COGEL/2022 com a Pentagono Serviços de Engenharia Civil e Consultoria Ltda. foi prorrogado por 12 meses, a partir de 2/12/2026, com encerramento previsto para 1/12/2027. O valor total do termo é de R$ 11.821.438,68.",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?Y96UC87sRgK54LVHz4pE9JACdP8CIyWwy__mivMLLTdkbQeGMoeXxRe3s3ALiKShgZ5wiq5paGzkCFHjloCagZfmiV-5HHaOGrZd7JvwTpq2CyyAqMFQx_xBfHsIAX-Z"
+    },
+    {
+      "kind": "ata de registro de preços",
+      "title": "Prodam prorroga ata de registro de preços com a Telesul",
+      "org": "Empresa de Tecnologia da Informação e Comunicação do Município de São Paulo",
+      "value": "R$ 193.616.055,41",
+      "body": "A ata ARP-07.12/2025, detida pela Telesul Telecomunicações Ltda., foi prorrogada por 12 meses, de 16/1/2027 a 15/1/2028. O valor é o teto estimado para compras futuras, não dinheiro já gasto. É a maior ata do dia.",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?GHDSA03bIQopOjrVRi-MR0ekWr0FNm1rYzxu-Vl4LwvY7YaNwJ9Rbs2ociTUOUx4I5PJVmHQe--6HFg5oyw0FzqjqQ5N5GNrpPehnXpcCTCmj7rrO068Q3w20ScJvYSS"
+    }
+  ],
+  "pela_cidade": [
+    {
+      "kind": "lei",
+      "title": "Lei cria quadro de profissionais do meio ambiente e reajusta carreiras",
+      "body": "A Lei 18.583, de 1º de dezembro de 2026, cria o Quadro dos Profissionais do Meio Ambiente (QPMA), cria cargos e revaloriza a remuneração no Quadro de Gestão Administrativa Superior (QGAS). O projeto era do Executivo e foi aprovado na forma de substitutivo.",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?LNf2wntEMbhxyz3xwpoTO_E5OAsG1KHkdNtW09IhJe166t2xio1HE0xQcY_AdqtF9XNaJVZMRtXyd2DK5QGQdktuy44HAWuBvEfRBWyDpMlepijoMV-YyG5nig13AIdW"
+    },
+    {
+      "kind": "lei",
+      "title": "Isenção de rodízio para profissionais de saúde da Grande SP vale até o fim de 2027",
+      "body": "O Decreto 65.763 prorroga até 31 de dezembro de 2027 a isenção de rodízio para veículos de médicos, enfermeiros, técnicos e auxiliares de enfermagem que moram em cidades da Região Metropolitana de São Paulo.",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?ytA3N9_-z1R2Pwf_V6mcP5fJhk6heTEUpoaTddLqni1sjXUiTHdvflOhyhhN4SpRC1u0duc7bLpebSrFzh2Aanr2w9BmtbvNvUbZH6rpJaoXhSI9XU1tCGt1WQ9iT3SR"
+    },
+    {
+      "kind": "fechamento",
+      "title": "Licenças de bar na Liberdade são cassadas por jogos de azar",
+      "where": "Rua Oscar Cintra Gordinho, 60, Liberdade",
+      "body": "A Subprefeitura da Sé cassou os autos de licença de funcionamento do Lounge Bar Altas Horas Ltda. Segundo o despacho, foi constatada exploração de jogos de azar, com máquinas caça-níqueis no local.",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?0mf1JaCat7K-3yKwShKFL3u_fUZlKTEZAXZUcbKTtzMr7U3vfxMKn9Cp66bUdUp-natrx6j3p-qut3nnf4LW2b4BCh5nP-z8-JQ3JjgVQ7y9xU-noKyPEws-9xTL_bhD"
+    },
+    {
+      "kind": "fechamento",
+      "title": "Esquina Bar NSA perde quatro licenças em Santa Efigênia",
+      "where": "Rua Aurora, 1030, Santa Efigênia",
+      "body": "A Subprefeitura da Sé cassou quatro autos de licença do Esquina Bar NSA Ltda. por exploração de jogos de azar, apontada em fiscalização de 22/6/2026. Segundo o despacho, a empresa não apresentou defesa.",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?3g_alLlcPOOrxi-wGOh1P9pIGnHYlO4DmOSBZ8GlH8Xp3SiuLTA4JjYIdgu0ImcEsfd1O7XCU_fdwhToAHQkmg2JQSvLUq8VWWcmTF2iq0fwyAI2qTGmnsxFqQ8r1_Fg"
+    },
+    {
+      "kind": "mesas na calçada",
+      "title": "Adega em Sapopemba é autorizada a pôr mesas e cadeiras na calçada",
+      "where": "Subprefeitura de Sapopemba",
+      "body": "A Subprefeitura deferiu o termo de permissão de uso para mesas, cadeiras e toldos à empresa Adega segue o baile - LTDA, nos termos da Lei 12.002/1996 e dos decretos 58.832/2019 e 58.831/2019.",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?G1ldr1qYmfbhlTWP5z3bgbwTkKnhPMHzASHz0gOzp2xZTA3uVv2onNNUauAE2k2bRgUZNOigUAa4xCwnIGHso8kcJ3ObQKYDRfJ_PH9LoepQVHSPc8BjX46YzLivdNUp"
+    },
+    {
+      "kind": "novo negócio",
+      "title": "Temakeria na Liberdade obtém licença de funcionamento",
+      "where": "Rua Tamandaré, 114, Liberdade",
+      "body": "A Temaki Liberdade ALF Ltda. teve a licença deferida para fornecer alimentos preparados, em especial para consumo domiciliar. O cadastro da empresa foi aberto em 6/11/2026.",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?oIP3NSlY1R70M9c3VISTf4Ktg6kjckkigQbz8t43vwGWaTy0cthshEeIJcFbbVRdJ9rkS0UHmtzZlyCtQgOlFVzfENgjD6t9f-jIJm6sRBtabvCvYznKjXEXSUIykEdG"
+    },
+    {
+      "kind": "novo negócio",
+      "title": "Espaço de recreação infantil é licenciado na Campininha",
+      "where": "Rua Prof. Guilherme Belfort Sabino, 608, Campininha (Santo Amaro)",
+      "body": "A Casa de Brincar Arcos do Saber Ltda. obteve licença para atividades de recreação e lazer. O cadastro da empresa foi aberto em 4/11/2026.",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?NnGYHjD-JBN1j4y_5JgRDmVpAdiC3i9eCeHH49MG6hTSH04SRSrioB5Nhvo2rqlqQ9m8_AXWpY6Llg_o5f0Q34AK7prvqzX5PT4kVDG_tqv6-Iqc_4iW9Q8izG7aylAJ"
+    },
+    {
+      "kind": "outro",
+      "title": "Clube de tiro na Casa Verde obtém licença de funcionamento",
+      "where": "Rua Antonio Nascimento Moura, 243, Casa Verde",
+      "body": "O Ideal Guns Clube de Tiro obteve licença de funcionamento como clube esportivo. O cadastro da empresa é de dezembro de 2021, ou seja, o ato regulariza a atividade, não indica abertura recente.",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?FpELpHASr8DIdUcltBW8_rV0vNALyrozdVtl-mKvwbnciEae4V33P0xdzGTVQHZhHeew8d2OHWTy4cCbC1txDpoeLS0-q9V7Apoj-LINeVISgq4M-MJSYuEFNqN780Hd"
+    }
+  ],
+  "licencas_resumo": {
+    "total": 444,
+    "by_sub": [
+      [
+        "Sé",
+        81
+      ],
+      [
+        "Vila Mariana",
+        69
+      ],
+      [
+        "Pinheiros",
+        68
+      ],
+      [
+        "Mooca",
+        31
+      ],
+      [
+        "Santo Amaro",
+        21
+      ],
+      [
+        "Vila Prudente",
+        20
+      ],
+      [
+        "Lapa",
+        19
+      ],
+      [
+        "Itaim Paulista",
+        17
+      ]
+    ],
+    "date": "02/12/2026",
+    "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_controlador.php?acao=edicao_consultar&dta=02%2F12%2F2026"
+  },
+  "vigilancia": {
+    "date": "02/12/2026",
+    "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_controlador.php?acao=edicao_consultar&dta=02%2F12%2F2026",
+    "items": []
+  },
+  "dinheiro_resumo": {
+    "count": 283,
+    "total": 208793652.72,
+    "atas_count": 30,
+    "atas_total": 281735727.99,
+    "by_org": [
+      [
+        "Secretaria Municipal de Saúde",
+        78385871.26
+      ],
+      [
+        "Secretaria Municipal de Cultura e Economia Criativa",
+        36555673.87
+      ],
+      [
+        "Secretaria Municipal das Subprefeituras",
+        26332341.25
+      ],
+      [
+        "Secretaria Municipal da Educação",
+        25792777.58
+      ],
+      [
+        "Subprefeitura de Pinheiros",
+        10305732.96
+      ]
+    ],
+    "top": [
+      {
+        "org": "Secretaria Municipal de Saúde",
+        "kind": "aditivo",
+        "contractor": "SPDM - ASSOCIAÇÃO PAULISTA PARA O DESENVOLVIMENTO DA MEDICINA",
+        "object": "GERENCIAMENTO E EXECUÇÃO DE AÇÕES E SERVIÇOS DE SAÚDE DA REDE ASSISTENCIAL DA SUPERVISÃO TÉCNICA DE SAÚDE (STS) VILA MARIANA / JABAQUARA E STS IPIRANGA. Objeto do Aditamento: A aprovação de novo Plano de Trabalho e Plano Orçamentário, no",
+        "value": 62811767.75,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?XifqyfZDOiNd975YKodE-x99BDlm0t4Ce0MDz9VGwJnaLwDskq3CEmttHuON5WAxro4WfbxvpfctvZRSszOFnoUKBJoa8y6yk2bSyqDKuUxrYXFI0GszIQu9NojZtvIS"
+      },
+      {
+        "org": "Secretaria Municipal de Cultura e Economia Criativa",
+        "kind": "aditivo",
+        "contractor": "EMPRESA DE CINEMA E AUDIOVISUAL DE SÃO PAULO S.A",
+        "object": "TERMO DE ADITAMENTO Nº 18 AO CONTRATO Nº 007/SMC-G/2017 - PROCESSO Nº: 6025.2017/0001495-4Partes: PMSP/SECRETARIA MUNICIPAL DE CULTURA E ECONOMIA CRIATIVA e EMPRESA DE CINEMA E AUDIOVISUAL DE SÃO PAULO S.A., aqui denominada simplesmente Spcine, inscrita no CNP",
+        "value": 35888973.87,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?BLjR4v301q87qxj2OTdc1ulxl8fmOtShFiYITPfEFIvB8w8v_QUFb4YBu7Mc0qa3v5fsk6jx3nJRfyvEkZ5b3anKrid2hCd6tnaYf2X5w5f-JW45zYlHvbbjSkUQu6Q-"
+      },
+      {
+        "org": "Secretaria Municipal da Educação",
+        "kind": "contrato",
+        "contractor": "EDITORA PANINI BRASIL LTDA",
+        "object": "Contratação de empresa, por inexigibilidade de licitação, com fundamento no art. 74, I, da Lei Federal nº 14.133/2021, para Aquisição de 25.268 assinaturas de histórias em quadrinhos - HQs da Turma da Mônica, compreendendo as publicações Plano Infalível + Alma",
+        "value": 18009719.04,
+        "flags": [
+          "sem licitação"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?k3f_6Smu0zKOh7wEGKkuyX1fsuUuWXzYAuROyQXuv4mPUqxDIw4sDOD7ELSMVyfucp8sZexLksD9FsuzEKEK2RVjD_LXIMldWXNBUpH8V7xrXeWtsMwOKN4-GwdyC1ze"
+      },
+      {
+        "org": "Secretaria Municipal das Subprefeituras",
+        "kind": "aditivo",
+        "contractor": "GRAMACON COMÉRCIO DE GRAMA E MATERIAIS DE CONSTRUÇÃO LTDA",
+        "object": "Contratação da empresa GRAMACON COMÉRCIO DE GRAMA E MATERIAIS DE CONSTRUÇÃO LTDA, inscrita no CNPJ sob o nº 65.723.520/0001-78, referente ao fornecimento contínuo de insumos para serviços de jardinagem com serviço de entrega à Prefeitura do Município de São Pa",
+        "value": 14226920.0,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?0Ab-YuOEI6rfzeCUEq8A1wo9Fz8KRQ2UkFcYmNWRJ7QBDRVVCmXSG2P61J4ex4IP0FhOb5u8kBv67ECbTE9_zX9okDa_lf486fhzWHi4WgGIPWefPCCqCd7-j83o1XPp"
+      },
+      {
+        "org": "Secretaria Municipal de Saúde",
+        "kind": "aditivo",
+        "contractor": "SPDM - ASSOCIAÇÃO PAULISTA PARA O DESENVOLVIMENTO DA MEDICINA",
+        "object": "GERENCIAMENTO E EXECUÇÃO DE AÇÕES E SERVIÇOS DE SAÚDE DA REDE ASSISTENCIAL DOS DISTRITOS ADMINISTRATIVOS VILA PRUDENTE E SÃO LUCAS DA SUPERVISÃO TÉCNICA DE SAÚDE (STS) VILA PRUDENTE / SAPOPEMBA Objeto do Aditamento: A aprovação de novo Plano de Trabalho e Plan",
+        "value": 13892504.81,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?Q9y7r3R2SOZs2wJaYKtdq0QUw8WzA_nVRWoAke4ToyqA6ttz0wFAQeclidtE4I72rP-PGtCegGaFyaRzONeuac_JuDFCximslt6PygmsDAc7Jy17FDtxmFwynmD6sWg6"
+      },
+      {
+        "org": "Secretaria Municipal das Subprefeituras",
+        "kind": "aditivo",
+        "contractor": "PENTAGONO SERVIÇOS DE ENGENHARIA CIVIL E CONSULTORIA LTDA",
+        "object": "Fica prorrogado o prazo do Contrato Nº 107/SMSUB/COGEL/2022 por 12 (doze) meses, contados a partir do dia 02/12/2026, com previsão de encerramento em 01/12/2027. O valor total do Termo de Contrato é de R$ 11.821.438,68 (onze milhões, oitocentos e vinte e um m",
+        "value": 11821438.68,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?Y96UC87sRgK54LVHz4pE9JACdP8CIyWwy__mivMLLTdkbQeGMoeXxRe3s3ALiKShgZ5wiq5paGzkCFHjloCagZfmiV-5HHaOGrZd7JvwTpq2CyyAqMFQx_xBfHsIAX-Z"
+      }
+    ],
+    "top_atas": [
+      {
+        "org": "Empresa de Tecnologia da Informação e Comunicação do Município de São Paulo",
+        "kind": "ata de registro de preços",
+        "contractor": "DETENTORA: TELESUL TELECOMUNICAÇÕES LTDA",
+        "object": "PRORROGAÇÃO DO PRAZO DE VIGÊNCIA DA ATA DE REGISTRO DE PREÇOS ARP-07.12/2025, PELO PERÍODO DE 12 (DOZE) MESES, CONTADOS A PARTIR DE 16/01/2027 A 15/01/2028. VALOR: O VALOR ESTIMADO DO PRESENTE TERMO ADITIVO, CORRESPONDENTE À RENOVAÇÃO DO QUANTITATIVO REGISTRAD",
+        "value": 193616055.41,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?GHDSA03bIQopOjrVRi-MR0ekWr0FNm1rYzxu-Vl4LwvY7YaNwJ9Rbs2ociTUOUx4I5PJVmHQe--6HFg5oyw0FzqjqQ5N5GNrpPehnXpcCTCmj7rrO068Q3w20ScJvYSS"
+      },
+      {
+        "org": "Secretaria Municipal de Saúde",
+        "kind": "ata de registro de preços",
+        "contractor": "VERIS PRODUTOS PARA SAÚDE LTDA",
+        "object": "REGISTRO DE PREÇOS PARA O FORNECIMENTO DECURATIVO HIDROATIVO, POLIPROPILENO, POLIACRILATO, CELULOSE -10 CM X 10 CM E 5,5 CM X 5,5 CM",
+        "value": 22356618.0,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?B-anwRau9H6iZg1MUwhhuPGtGEwV1sm3fW1hFEMuFOaq9XYKk20XK9CTuL8hOMnyUaK1JnVt5R3sXxnck8G2lbMb7vZErEjeIdgVzD7GULfAeFSFHYE9g4vr-Ot5YzVf"
+      },
+      {
+        "org": "Secretaria Municipal das Subprefeituras",
+        "kind": "ata de registro de preços",
+        "contractor": "GRAMACON COMÉRCIO DEGRAMA E MATERIAIS DE CONSTRUÇÃO LTDA",
+        "object": "Fica prorrogada a vigência da Ata de Registro de Preços N.º 087/SMSUB/COGEL/2025, pelo período de 01 (um) ano, contado a partir de 02/12/2026, com previsão de encerramento em 01/12/2027. Considerando a recusa da empresa detentora da Ata de Registro de Preços",
+        "value": 21745197.5,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?2QmJmkVc4R-2aB75ulVfNk7gWCRKOO-ckLXpcOlmtsC696qMkel8ZIwDS1-uiA5VaQLmGH8a3Wugsja_greYsbUCYS67X89DpkHpQCik7uRzVi94wipx6du9myPMZ5we"
+      }
+    ],
+    "flagged": [
+      {
+        "org": "Secretaria Municipal da Educação",
+        "kind": "contrato",
+        "contractor": "EDITORA PANINI BRASIL LTDA",
+        "object": "Contratação de empresa, por inexigibilidade de licitação, com fundamento no art. 74, I, da Lei Federal nº 14.133/2021, para Aquisição de 25.268 assinaturas de histórias em quadrinhos - HQs da Turma da Mônica, compreendendo as publicações Plano Infalível + Alma",
+        "value": 18009719.04,
+        "flags": [
+          "sem licitação"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?k3f_6Smu0zKOh7wEGKkuyX1fsuUuWXzYAuROyQXuv4mPUqxDIw4sDOD7ELSMVyfucp8sZexLksD9FsuzEKEK2RVjD_LXIMldWXNBUpH8V7xrXeWtsMwOKN4-GwdyC1ze"
+      },
+      {
+        "org": "Secretaria Municipal da Educação",
+        "kind": "contrato",
+        "contractor": "PANINI BRASIL LTDA",
+        "object": "Contratação de empresa, por inexigibilidade de licitação, com fundamento no art. 74, I, da Lei Federal nº 14.133/2021, para Aquisição de 39.378 (trinta e nove mil trezentas e setenta e oito) assinaturas de obras da coleção Graphic MSP, da Editora Panini Brasil",
+        "value": 7433858.54,
+        "flags": [
+          "sem licitação"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?nXXMf_Ett90DflMjkcuXVwb_LwwG53giKuv_L_MIEG9mACCLiPtr_aKrO7eSBHeVY2Sua5Xr2Hd-w87pRJTOjggIbpM3anpooI-Vg9WSHzhpQaJiqeMWNTMX-tjuVq9v"
+      },
+      {
+        "org": "Secretaria Municipal da Educação",
+        "kind": "contrato",
+        "contractor": "ROTEC CONSTRUTORA LTDA, inscrita no",
+        "object": "DIRETORIA REGIONAL DE EDUCAÇÃO - SÃO MIGUEL EXTRATO DE TERMO DE CONTRATO Processo SEI nº 6016.2026/0128542-8. Extrato do Termo de Contrato nº 429/DREMP/DIAF/2026, oriundo da Concorrência Eletrônica nº 01/DRE-MP/2026. CONTRATANTE: PMSP/SME/Diretoria Regional de",
+        "value": 120000.0,
+        "flags": [
+          "emenda parlamentar"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?S3P5Q5bP2UF0k1bA8GLQ1LNCbtl1l0xxMVeJFV7CZy7tThukDtliCvVtR3mfSMwUmbp60eWj2CYWVsLKQdKYjs0SnlYjSOeiUTvrXBQwFcmR3eiBf6j2LZnKs7H2PIgP"
+      },
+      {
+        "org": "Secretaria Municipal de Saúde",
+        "kind": "aditivo",
+        "contractor": "FANEM LTDA. //",
+        "object": "Prestação de serviços de manutenção preventiva e corretiva, além da emissão de certificados de calibração para 39 (trinta e nove) equipamentos de marca FANEM, sendo 03 (três) CENTRÍFUGAS, 01 (uma) ESTUFA DE CULTURA, 01 (uma) CÂMARA INTERFERON e 34 (trinta e qu",
+        "value": 19920.67,
+        "flags": [
+          "sem licitação"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?sT1yQJGt1dWKX_CjWgwXaJVE49BBeuRAo2wsPXbRhiY6OKaP_PoJX1VmQmwal7SxNh0yGnqxetNvW7IctpYnbICEaPF4OxnM1VO27pFJEiomqPGbd3CL86Avgl98J2la"
+      },
+      {
+        "org": "Secretaria Municipal de Esportes e Lazer",
+        "kind": "parceria",
+        "contractor": "ORGANIZAÇÃO DA SOCIEDADE CIVIL DE INTERESSE PUBLICOESPORTIVO E CULTURA PORTUGUEZINHA DO CARRAOZINHO",
+        "object": "12º EDIÇÃO PROJETO JUVENTUDE DA PERIFERIA",
+        "value": null,
+        "flags": [
+          "emenda parlamentar"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?jHHpZF0HCMMXO0BHAazWXpCeyYuJXvms6l5i5lbMpnAcPQy3cyFJeVdJ46bk6E_-MTCSCJ4xZjxttZkh71qT2Edeo64Uu2ZZQ2AHKGXIRc0ZBd0vM5EOkbNXnQ5S85vf"
+      },
+      {
+        "org": "Secretaria Municipal de Esportes e Lazer",
+        "kind": "parceria",
+        "contractor": "CENTRAL ÚNICA DAS PERIFERIAS - A VOZ DO POVO NÃO SECALA - CUPE",
+        "object": "PROJETO SUAVE - JIU-JITSU",
+        "value": null,
+        "flags": [
+          "emenda parlamentar"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?B50ez2yFbigQVDzqMjUkFd1n8QYh30Umptqbf6dUtWvWp3v9egKngUrcB4LbAUN6zWnCVJ6SYWCdzdq43SCellKBadB1Ti1N0fEbB6P20t84CzPx0TOgkQFgcAE0b0E8"
+      },
+      {
+        "org": "Secretaria Municipal de Esportes e Lazer",
+        "kind": "parceria",
+        "contractor": "INSTITUTO ASSISTENCIAL E SOCIAL ACOLHER E SOBRE-VIVER (I.A.S.A.S)",
+        "object": "ESPORTE E BRINCADEIRAS NA PERIFERIA",
+        "value": null,
+        "flags": [
+          "emenda parlamentar"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?I34TBCvwYlBHhAfJf7U8CtQ3YAt9FAFdwQ6fmUAHIXDEFdYgvZNc7C6X2T6A6cJruG4KHc0fgyqMtfOwheTNU2kRJUQyU5Y61dnzZYVT-kr5-j0vyTgu6gXAQ5qlNYTN"
+      },
+      {
+        "org": "Secretaria Municipal de Esportes e Lazer",
+        "kind": "parceria",
+        "contractor": "ASSOCIAÇÃO BRASILEIRA DE ENSINO PRÓ FUTURO -ABEPF",
+        "object": "PRÓ FUTURO PELO ESPORTE - Oficinas esportivas e depráticas corporais no bairro do Imirim",
+        "value": null,
+        "flags": [
+          "emenda parlamentar"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?sZ_H1aXyCHk1YYlx-fGubjFFcMeV8MJUkbm-xTaPXTvr9r1z1cCAgWEmYRt4fhSGA1gZIHyp-Ru4273WyEk8lZ4D0abGdeEFoh244htyFPfY362yawD0zVJTW4VoZHQj"
+      }
+    ],
+    "date": "02/12/2026",
+    "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_controlador.php?acao=edicao_consultar&dta=02%2F12%2F2026",
+    "tenders": 46
+  },
+  "date": "2026-12-02",
+  "date_label": "Quarta, 2 de dezembro de 2026",
+  "status": "rascunho",
+  "agenda_source_url": "https://www.saopaulo.sp.leg.br/audienciaspublicas/",
+  "checks": []
+}
