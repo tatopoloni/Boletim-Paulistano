@@ -1,0 +1,35 @@
+{
+  "title": "Câmara realiza solenidade pela Restauração da Independência de Portugal e homenageia membros da comunidade luso-brasileira",
+  "body_name": "Solenidade da Restauração da Independência de Portugal (proposta do vereador Marcelo Messias, MDB, com o Arouca São Paulo Clube)",
+  "kind": "solenidade",
+  "newsworthy": false,
+  "summary": [
+    "A Câmara Municipal de São Paulo sediou, no Auditório Prestes Maia, solenidade em memória da Restauração da Independência de Portugal, data de 1º de dezembro de 1640. O evento foi proposto pelo vereador Marcelo Messias (MDB) em parceria com o Arouca São Paulo Clube. A mesa teve o presidente do clube, Fábio Dias Vaz, e o presidente do Conselho da Comunidade Luso-Brasileira de São Paulo, Marcelo Guerra (grafia a confirmar). Foram executados os hinos de Portugal e do Brasil.",
+    "Messias abriu a cerimônia e deixou o local em seguida. Disse que a Câmara estava em votação no plenário ao lado. Fábio Dias Vaz fez um resumo histórico, da crise dinástica de 1580 ao Tratado de Lisboa, de 1668. O orador da noite foi Antônio Carlos Castanheira, ex-presidente da Associação Portuguesa de Desportos. Ele ligou a data à reconstrução da Portuguesa. Marcelo Guerra falou em apoio às associações e aos grupos folclóricos.",
+    "Foram homenageados Adérito Antunes Damaso, Andrea Aouas, Antônio Carlos Castanheira, Antônio Manuel Teixeira Martins, Antônio Soares Gomes (o Mina), Armando Henrique de Oliveira, José Correia Botelho, Marcelo Guerra, Maria Isabel Botelho Madeira, Tereza de Jesus Pires Morgado e João Graça, do Roda Roda Vira Podcast. Joyce Helena Giorgetti Fernandes, José Roberto Marques (representado por Thais Alves) e Leão Lobo não estavam presentes. Joyce e Leão Lobo receberão a homenagem em outra ocasião. A cerimônia foi encerrada por Fábio Dias Vaz."
+  ],
+  "decisions": [],
+  "quotes": [
+    {
+      "speaker": "Marcelo Messias, vereador (MDB), proponente",
+      "text": "Nós estamos em votação aqui no plenário do lado. Então, eu vim aqui saudar. Vou passar a presidência aqui para o Fábio, para vocês continuarem o evento.",
+      "t": "00:29:20"
+    },
+    {
+      "speaker": "Fábio Dias Vaz, presidente do Arouca São Paulo Clube",
+      "text": "Porque em 1640, Portugal não recuperou apenas sua independência, recuperou o direito de ser simplesmente Portugal.",
+      "t": "00:36:09"
+    },
+    {
+      "speaker": "Antônio Carlos Castanheira, orador da noite",
+      "text": "Mas finalizo dizendo que os próximos 100 anos de portuguesa de desportos já estão plantados.",
+      "t": "00:46:34"
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Auditório Prestes Maia",
+  "started": "2026-12-02T18:53:47-03:00",
+  "ended": "2026-12-02T20:20:09-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-02/auditorio-prestes-maia-1853.md",
+  "cut_at_window_end": false
+}
