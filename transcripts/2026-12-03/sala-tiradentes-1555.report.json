@@ -1,0 +1,19 @@
+{
+  "title": "Transmissão da Sala Tiradentes não traz conteúdo aproveitável na transcrição",
+  "body_name": "não identificado (Sala Tiradentes)",
+  "kind": "outro",
+  "newsworthy": false,
+  "summary": [
+    "A transcrição da transmissão iniciada em 3 de dezembro de 2026, às 15h55, na Sala Tiradentes, traz apenas a repetição de \"Legenda Adriana Zanotto\" e a frase \"A Câmara Municipal de São Paiulo\", aos 00:01:00.",
+    "Não há falas de parlamentares, do presidente ou de outros participantes. Também não é possível identificar o órgão, a pauta, debates ou votações.",
+    "Não foi possível relatar o conteúdo da reunião com base neste material."
+  ],
+  "decisions": [],
+  "quotes": [],
+  "dropped_quotes": 0,
+  "room_name": "Sala Tiradentes",
+  "started": "2026-12-03T15:55:45-03:00",
+  "ended": "2026-12-03T16:03:47-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-03/sala-tiradentes-1555.md",
+  "cut_at_window_end": true
+}

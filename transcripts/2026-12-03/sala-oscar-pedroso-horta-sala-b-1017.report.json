@@ -1,0 +1,31 @@
+{
+  "title": "Homenagem a conselheiros tutelares é transferida de sala na Câmara, e organizador anuncia ato em defesa do padre Júlio Lancelotti",
+  "body_name": "Não identificado (evento de homenagem a conselheiros e ex-conselheiros; transmissão da Sala Oscar Pedroso Horta)",
+  "kind": "solenidade",
+  "newsworthy": false,
+  "summary": [
+    "A transmissão da Sala Oscar Pedroso Horta mostrou os preparativos de uma homenagem a conselheiros e ex-conselheiros. A transcrição não identifica o órgão nem o nome de quem conduz. Boa parte do áudio tem só trechos ininteligíveis e legendas repetidas. Por volta de 00:12:57, falas soltas citam a presença de conselheiros e o CMDCA.",
+    "Às 00:15:30, quem conduz o ato cumprimenta os presentes e pede desculpas pelo atraso. Segundo a fala, a atividade estava programada para 26 de novembro e foi suspensa. A transcrição indica que houve conflito com uma atividade do Conselho Tutelar, e o trecho está truncado. A pessoa também diz que, em novembro, os vereadores usam muito os espaços da Casa.",
+    "A fala diz que outro espaço havia sido reservado, mas que, com a mudança, só aquela sala estava disponível. O condutor menciona restrições do Corpo de Bombeiros à lotação e à entrada de cadeiras. Ele diz que pediram o oitavo andar, mas que as salas de lá são menores. Depois, o grupo decide ir para o Prestes Maia (grafia a confirmar).",
+    "Às 00:17:38, o condutor anuncia um primeiro ato em defesa do padre Júlio Lancelotti, que, segundo ele, foi atacado \"ontem\". A transcrição não traz detalhes do ataque. Não há votações nem debate na parte transcrita."
+  ],
+  "decisions": [],
+  "quotes": [
+    {
+      "speaker": "não identificado (condutor do evento)",
+      "text": "E a gente vai fazer um ato, um primeiro ato nosso, em defesa do padre Júlio Lancelotti, que foi atacado ontem, né?",
+      "t": "00:17:38"
+    },
+    {
+      "speaker": "não identificado (condutor do evento)",
+      "text": "E para não deixar de fazer essa homenagem, a gente decidiu fazer aqui.",
+      "t": "00:16:28"
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Sala Oscar Pedroso Horta",
+  "started": "2026-12-03T10:17:58-03:00",
+  "ended": "2026-12-03T10:37:16-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-03/sala-oscar-pedroso-horta-sala-b-1017.md",
+  "cut_at_window_end": false
+}

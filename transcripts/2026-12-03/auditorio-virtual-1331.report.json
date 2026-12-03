@@ -1,0 +1,50 @@
+{
+  "title": "Câmara aprova em primeiro turno orçamento de 2027, com R$ 146,5 bilhões, e projetos sobre poda de árvores e área do Canindé",
+  "body_name": "Rede Câmara São Paulo – Jornal da Câmara (edição sobre o Plenário e as comissões)",
+  "kind": "outro",
+  "newsworthy": true,
+  "summary": [
+    "O Jornal da Câmara resumiu a semana na Câmara Municipal de São Paulo. O Plenário aprovou em primeiro turno, em votação simbólica, a lei orçamentária anual para 2027, que prevê R$ 146,5 bilhões em despesas da Prefeitura. Houve votos contrários registrados das bancadas do PSOL e do PT. Parlamentares da oposição criticaram cortes em habitação, CET, cultura, esporte e subprefeituras, e a falta de reserva para a data-base dos servidores. A base governista disse que o primeiro substitutivo atende às demandas, com reforço de R$ 54 milhões para zeladoria e R$ 100 milhões para tapa-buracos. O prazo para emendas é de duas sessões ordinárias antes da segunda votação.",
+    "O Plenário também aprovou em primeiro turno o projeto sobre publicidade dos serviços de poda e corte de árvores, com votos contrários de PSOL, PT e PSB, e o projeto de venda, por leilão, de área pública no Canindé. Quem arrematar o terreno terá de manter o estádio por ao menos 20 anos e ceder o espaço à Prefeitura por seis dias ao ano durante dez anos. O projeto que muda as etapas de concursos para procurador do município, auditor fiscal e outras carreiras foi debatido, mas a votação ficou para outra sessão.",
+    "Nas comissões, a audiência sobre poda de árvores na Comissão de Política Urbana teve críticas da sociedade civil. O líder do governo, vereador Fábio Riva, disse que deve haver nova audiência pública na próxima quarta-feira antes do texto final para a segunda votação. A Comissão de Educação, Cultura e Esportes debateu o Sistema Municipal de Cultura, com pedidos de mais debate, de paridade no conselho e de alternância na presidência. Houve ainda debates sobre poluição sonora (PSIL) e sobre o barulho no entorno de Congonhas, além de parecer favorável da CCJ à venda de áreas no Paraíso e no Canindé, e a assinatura do novo regimento que inclui o combate ao assédio nas atribuições da CIPA.",
+    "A edição também registrou homenagem à restauração da independência de Portugal e a iluminação natalina do Palácio Anchieta."
+  ],
+  "decisions": [
+    "Aprovado em primeiro turno, em votação simbólica, o projeto da lei orçamentária anual de 2027 (R$ 146,5 bilhões), com votos contrários de PSOL e PT; segue para o segundo turno.",
+    "Prazo para emendas ao orçamento: duas sessões ordinárias antes da segunda votação.",
+    "Aprovado em primeiro turno o projeto sobre publicidade dos serviços de poda e corte de árvores, com votos contrários de PSOL, PT e PSB.",
+    "Aprovada em primeiro turno a venda por leilão da área pública do Canindé, com obrigação de manter o estádio por pelo menos 20 anos.",
+    "Votação do projeto sobre concursos de procurador, auditor fiscal e outras carreiras adiada para outra sessão.",
+    "CCJ deu parecer favorável à legalidade dos projetos de venda de áreas no Paraíso e no Canindé, com uma abstenção e um voto contrário da vereadora professora Silvia Ferraro (PSOL).",
+    "Novo regimento assinado pelo presidente Ricardo Teixeira inclui o combate ao assédio nas atribuições da CIPA, que passa a se chamar Comissão Interna de Prevenção de Acidentes e de Assédio.",
+    "Nova audiência pública sobre poda de árvores prevista para a próxima quarta-feira, antes do texto final."
+  ],
+  "quotes": [
+    {
+      "speaker": "não identificado (parlamentar da oposição)",
+      "text": "não há um centavo timbrado para a data base dos servidores públicos de qualquer nível de aumento.",
+      "t": "00:01:57"
+    },
+    {
+      "speaker": "não identificado (parlamentar da base governista)",
+      "text": "E colocamos também 100 milhões de reais para o Tapa ao Buracos, porque a gente está tendo bastante reclamações na cidade.",
+      "t": "00:03:42"
+    },
+    {
+      "speaker": "não identificado (vereador)",
+      "text": "São só dois dias agora que ele quer diminuir de tempo para que a população possa contestar alguma poda de árvore.",
+      "t": "00:05:32"
+    },
+    {
+      "speaker": "não identificado (representante da sociedade civil)",
+      "text": "Não é possível mandar um projeto dessa magnitude, do tamanho que é esse projeto, da importância que ele tem, aos 45 de segundo tempo.",
+      "t": "00:13:43"
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Auditório Virtual 1",
+  "started": "2026-12-03T13:31:13-03:00",
+  "ended": "2026-12-03T14:02:54-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-03/auditorio-virtual-1331.md",
+  "cut_at_window_end": false
+}
