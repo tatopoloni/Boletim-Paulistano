@@ -3,9 +3,9 @@
     "kicker": "Orçamento 2027",
     "title": "Câmara aprova em primeiro turno orçamento de R$ 146,5 bilhões para 2027",
     "body": [
-      "O Plenário da Câmara Municipal aprovou na quarta-feira (2), em votação simbólica, a lei orçamentária anual de 2027, que prevê R$ 146,5 bilhões em despesas da Prefeitura. As bancadas do PSOL e do PT registraram voto contrário. O projeto segue para o segundo turno, e o prazo para emendas é de duas sessões ordinárias antes dessa votação.",
-      "A base governista disse que o primeiro substitutivo atende às demandas apresentadas nas audiências, com reforço de R$ 54 milhões para zeladoria e R$ 100 milhões para tapa-buracos. Um parlamentar da base, não identificado na transcrição, afirmou: \"E colocamos também 100 milhões de reais para o Tapa ao Buracos, porque a gente está tendo bastante reclamações na cidade.\"",
-      "Parlamentares da oposição criticaram cortes em habitação, CET, cultura, esporte e subprefeituras. Um deles, também não identificado, disse que \"não há um centavo timbrado para a data base dos servidores públicos de qualquer nível de aumento\"."
+      "O Plenário da Câmara Municipal aprovou em primeiro turno, em votação simbólica, a lei orçamentária anual de 2027. O texto prevê R$ 146,5 bilhões em despesas da Prefeitura. As bancadas do PSOL e do PT registraram voto contrário. O projeto segue para o segundo turno.",
+      "Parlamentares da oposição criticaram cortes em habitação, CET, cultura, esporte e subprefeituras. Também apontaram a falta de reserva para a data-base dos servidores. Um parlamentar da oposição, não identificado na gravação, disse que \"não há um centavo timbrado para a data base dos servidores públicos\". A base governista afirmou que o primeiro substitutivo atende às demandas e incluiu reforço de R$ 54 milhões para zeladoria e R$ 100 milhões para tapa-buracos.",
+      "O prazo para emendas é de duas sessões ordinárias antes da segunda votação. Na mesma sessão, os vereadores aprovaram em primeiro turno os projetos sobre a publicidade da poda de árvores e sobre a venda de área pública no Canindé. A votação das regras de concursos para procurador do município, auditor fiscal e outras carreiras ficou para outra sessão."
     ],
     "source": "Transcrição da reunião",
     "source_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-03/auditorio-virtual-1331.md"
@@ -13,200 +13,192 @@
   "figures": [
     {
       "value": "R$ 146,5 bilhões",
-      "label": "orçamento de 2027 aprovado em primeiro turno na Câmara"
+      "label": "despesas previstas no orçamento de 2027, aprovado em primeiro turno"
     },
     {
       "value": "R$ 145 milhões",
-      "label": "em 4.349 acordos do Fique em Dia desde 16 de novembro, segundo o presidente da CPI dos Grandes Devedores"
+      "label": "em 4.349 acordos do Fique em Dia desde 16 de novembro"
     },
     {
       "value": "280 anos",
-      "label": "para eliminar o passivo das calçadas com o investimento atual, segundo relatório da Câmara"
+      "label": "para eliminar o passivo das calçadas com o investimento médio atual, segundo relatório da Câmara"
     }
   ],
   "stories": [
     {
-      "kicker": "Câmara",
-      "title": "Primeiro turno: projeto reduz aviso sobre poda de árvores para dois dias",
-      "body": "A Câmara aprovou na quarta-feira (2), em primeiro turno, o PL 775/2026, da Prefeitura, que muda a lei de 1990 sobre a divulgação de podas e cortes de árvores. Pelo texto, a população seria avisada com dez dias de antecedência sobre supressão e transplante e com dois dias sobre podas, salvo urgência técnica. PSOL, PT, PSB e a vereadora Simone Ganem (PODE) votaram contra. Segundo o líder do governo, Fabio Riva (MDB), o texto pode ter ajustes. Nova audiência pública está marcada para 14/12, às 11h.",
+      "kicker": "Árvores",
+      "title": "Câmara aprova em primeiro turno novas regras de aviso sobre poda e corte de árvores",
+      "body": "A Câmara aprovou em primeiro turno, na quarta-feira (2), o PL 775/2026, da Prefeitura, que altera a lei de 1990 sobre a divulgação de podas e cortes de árvores. Pelo texto, a população seria avisada com dez dias de antecedência sobre supressão e transplante, e com dois dias sobre podas, salvo urgência técnica. PSOL, PT e PSB votaram contra. Segundo o líder do governo, Fabio Riva (MDB), o texto pode ter novos ajustes. Nova audiência pública está marcada para 14/12, às 11h.",
       "source": "Câmara Municipal",
       "source_url": "https://www.saopaulo.sp.leg.br/blog/vereadores-aprovam-projeto-com-novas-regras-para-o-manejo-de-arvores/"
     },
     {
-      "kicker": "Câmara",
-      "title": "Projeto autoriza leilão de terreno de quase 30 mil m² no Canindé",
-      "body": "O PL 861/2026, do Executivo, foi aprovado em primeiro turno na quarta-feira (2). Ele autoriza vender, por leilão, um terreno de quase 30 mil metros quadrados na Rua Comendador Nestor Pereira, com pagamento à vista ou em até 100 vezes. Quem comprar deverá manter o estádio por ao menos 20 anos e ceder o espaço à Prefeitura seis dias por ano, durante dez anos. O texto também prevê a concessão de outra área, de pouco mais de 16 mil m², à Associação Portuguesa de Desportos, por 20 anos. Na CCJ, a vereadora Professora Silvia Ferraro (PSOL) votou contra.",
+      "kicker": "Patrimônio público",
+      "title": "Projeto autoriza leilão de terreno no Canindé e exige manutenção do estádio por 20 anos",
+      "body": "A Câmara aprovou em primeiro turno o PL 861/2026, do Executivo. Ele autoriza a venda, por leilão, de área de quase 30 mil metros quadrados na Rua Comendador Nestor Pereira, no Canindé. O pagamento poderá ser à vista ou em até 100 vezes. Quem comprar terá de manter o estádio por ao menos 20 anos e ceder o espaço à Prefeitura seis dias por ano, durante dez anos. O texto também prevê concessão de outra área, de pouco mais de 16 mil metros quadrados, à Associação Portuguesa de Desportos por 20 anos.",
       "source": "Câmara Municipal",
       "source_url": "https://www.saopaulo.sp.leg.br/blog/vereadores-aprovam-projeto-com-novas-regras-para-o-manejo-de-arvores/"
     },
     {
-      "kicker": "Calçadas",
-      "title": "Comissão aprova relatório que calcula 280 anos para recuperar calçadas",
-      "body": "A Comissão de Transportes da Câmara aprovou na quinta-feira (3), por votação simbólica e sem contagem de votos, o relatório final da Subcomissão de Calçadas e Mobilidade a Pé, de cerca de 180 páginas. Segundo o relator, vereador Nabil Bonduki (grafia a confirmar), recuperar as calçadas custaria cerca de R$ 7,1 bilhões, conforme a FGV. Com o investimento médio de R$ 25 milhões ao ano, \"seriam necessários nada menos do que 280 anos para eliminar o passivo\". O texto propõe governança e plano de financiamento, e será levado ao Executivo e ao Tribunal de Contas.",
-      "source": "Transcrição da reunião",
-      "source_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-03/plenario-1o-de-maio-1251.md"
-    },
-    {
-      "kicker": "CPI",
-      "title": "CPI dos Grandes Devedores convida diretoria do Salvá-los e do Juventus",
-      "body": "A CPI dos Grandes Devedores aprovou na quinta-feira (3), em votação simbólica, ofícios, convites, intimações e uma diligência. A maior parte trata do Hospital e Maternidade Salvá-los, após denúncias sobre a morte de bebês. A diretoria foi convidada de novo para 10 de dezembro. A comissão também convidou o Clube Atlético Juventus por débitos tributários. Segundo o presidente da CPI, o programa Fique em Dia somou R$ 145 milhões em 4.349 acordos desde 16 de novembro, e mais de R$ 3 bilhões entraram nos cofres desde o início dos trabalhos.",
+      "kicker": "CPI dos Grandes Devedores",
+      "title": "CPI aprova convites a Salvalus, Juventus e outras empresas; Fique em Dia soma R$ 145 milhões",
+      "body": "A CPI dos Grandes Devedores aprovou, em votação simbólica, requerimentos de ofícios, convites, intimações e uma diligência. A maior parte trata do grupo Hapvida Notredame Intermédica e do Hospital e Maternidade Salvalus, após denúncias de mortes de bebês. A diretoria do hospital foi convidada de novo para 10 de dezembro. Também foi convidado o Clube Atlético Juventus, por débitos tributários. Segundo o presidente da CPI, o Fique em Dia recebeu R$ 145 milhões em 4.349 acordos desde 16 de novembro. A comissão foi prorrogada por 120 dias.",
       "source": "Transcrição da reunião",
       "source_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-03/plenario-1o-de-maio-1406.md"
     },
     {
-      "kicker": "Educação",
-      "title": "Fórum de Educação Integral cobra recomposição de verba para 2027",
-      "body": "No evento de 10 anos do Fórum de Educação Integral, na Câmara, a ex-secretária de Educação Cida Pérez criticou a redução de módulos e de orçamento. Ela disse que o orçamento de 2027 prevê R$ 143 milhões, contra R$ 165 milhões em 2026: \"já não foi executado\". Uma representante da Secretaria Municipal de Educação citou a Portaria 10.412, que atualiza a política de educação integral, e disse que a rede tem 777 escolas em tempo integral. O próximo encontro do grupo de trabalho do tema é em 15 de dezembro.",
+      "kicker": "Calçadas",
+      "title": "Comissão aprova relatório que estima R$ 7,1 bilhões para recuperar calçadas da cidade",
+      "body": "A Comissão de Transportes aprovou, por votação simbólica, o relatório final da Subcomissão de Calçadas e Mobilidade a Pé. O texto, de cerca de 180 páginas, cita levantamento da FGV: de 62 a 68 milhões de metros quadrados de calçadas e custo de recuperação de cerca de R$ 7,1 bilhões. Para o relator, Nabil Bonduki (grafia a confirmar), com o investimento médio de R$ 25 milhões ao ano \"seriam necessários nada menos do que 280 anos\" para zerar o passivo. O relatório será levado ao Tribunal de Contas, ao Executivo e ao prefeito.",
       "source": "Transcrição da reunião",
-      "source_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-03/sala-sergio-vieira-de-mello-sala-1017.md"
-    }
-  ],
-  "cidade": [
-    {
-      "kind": "zeladoria",
-      "title": "Mutirão contra a dengue neste sábado",
-      "body": "Segundo a Prefeitura, as equipes das 32 subprefeituras farão manutenção de vias, roçagem e limpeza no sábado (5). A cidade tem 128 ecopontos para descarte.",
-      "where": "Todas as regiões",
-      "when": "Sábado (5), a partir das 8h30",
-      "source": "Subprefeituras",
-      "source_url": "https://prefeitura.sp.gov.br/web/subprefeituras/w/prefeitura-realiza-mutir%C3%A3o-de-combate-%C3%A0-dengue-neste-s%C3%A1bado-5-em-todas-as-regi%C3%B5es-da-cidade"
+      "source_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-03/plenario-1o-de-maio-1251.md"
     },
     {
-      "kind": "outro",
-      "title": "Rodízio de veículos fica suspenso de 21 de dezembro a 8 de janeiro",
-      "body": "O rodízio de placas volta em 11 de janeiro de 2027, uma segunda-feira. O rodízio de caminhões, a ZMRC e a ZMRF continuam valendo normalmente.",
-      "where": "Centro Expandido",
-      "when": "De 21/12 a 8/1; volta em 11/1",
-      "source": "CET",
-      "source_url": "https://prefeitura.sp.gov.br/web/secretaria_executiva_de_transporte_e_mobilidade_urbana/w/rod%C3%ADzio-municipal-de-ve%C3%ADculos-permanecer%C3%A1-suspenso-entre-21-de-dezembro-e-8-de-janeiro-de-2027"
-    },
-    {
-      "kind": "tempo",
-      "title": "Sexta sem chuva forte; fim de semana volta a chover",
-      "body": "O CGE não prevê chuva significativa para sexta (4). As chuvas mais volumosas voltam no fim de semana, principalmente no domingo (6). Ontem não houve pontos de alagamento.",
-      "where": "Capital",
-      "when": "Sexta (4) a domingo (6)",
-      "source": "CGE",
-      "source_url": "https://www.cgesp.org/v3/noticias.jsp?id=56608"
-    }
-  ],
-  "pela_cidade": [
-    {
-      "kind": "mesas na calçada",
-      "title": "Pinheiros nega sete pedidos de \"Espaço Legal\" em calçadas",
-      "body": "A Subprefeitura de Pinheiros indeferiu pedidos de restaurantes, padarias e bares em Vila Olímpia, Brooklin Novo, Pinheiros, Jardim Paulista, Vila Madalena e Vila Nova Conceição. Os atos citam o Decreto nº 63.560/2024 e a manifestação técnica da CET. Em ao menos três, o motivo são restrições de estacionamento. O link leva ao pedido do Restaurante Mineiro da Vila Olímpia.",
-      "where": "Subprefeitura de Pinheiros",
-      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?SLQejC0176S0suHBYp3cfcC2xClZpcF0KjLrB0aqXatURz1Pn3V99mi-C9b8EwO4mZNQYW32cIlYZes9wZNj7-myIk3Fd-rB4ZO-HlxJHyOFsQkwuGw0NN1uZ_IEiBvL"
-    },
-    {
-      "kind": "fechamento",
-      "title": "Ipiranga mantém interdição de imóvel na Rua Bom Pastor",
-      "body": "A subprefeitura indeferiu a defesa e manteve a interdição do imóvel. Segundo o despacho, o interessado não apresentou documentos que comprovem a execução das obras nem o laudo técnico de estabilidade.",
-      "where": "Rua Bom Pastor, 380/390, Subprefeitura do Ipiranga",
-      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?r5hXClxPwt1fzLAAF_BzUUYepnjoWbC8CNuavctGk6K7g9T5hjHAz2DRTsM9BM9gJlHsVDBXFyZet8VoqFhQJ3Qp09gZn1vwXa5xpC0Yttp0aTAbgjQeAo2jVyu_dbh4"
-    },
-    {
-      "kind": "fechamento",
-      "title": "Pinheiros publica interdição de quatro estabelecimentos na Rua Oscar Freire",
-      "body": "Os autos, de 3 de dezembro, atingem Onae Gastronomia (nº 153), Mester Raw Restaurante (nº 164), Tartuferia Oscar (nº 155) e Gatto Nero Restaurante (nº 608). O trecho publicado cita a Lei nº 13.763/2004 e o Decreto nº 58.027/2017. O link leva ao auto da Onae.",
-      "where": "Rua Oscar Freire, Jardins",
-      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?TMEPZEMKZTlolqVM7kedP5qTtk87TnLdYroZDs9I-SDuu6lDP68KRFrtK7SpjoHdxjI0yPljzfgqp_VA2aYpSqKdp8dOdzyZmr0ntgiA5fudhS0p-3B64pSj2tosz8rk"
-    },
-    {
-      "kind": "novo negócio",
-      "title": "Três sushis delivery licenciados no mesmo endereço",
-      "body": "Federais Sushi, BR Sushi e Kibo Sushi Delivery obtiveram licença na Rua João Fernandes C. Nova Júnior, 698, no Jardim São Luís. Os CNPJs foram abertos em 1º e 2 de abril de 2026. O link leva ao ato da Federais Sushi.",
-      "where": "Rua João Fernandes C. Nova Júnior, 698, Jardim São Luís (M'Boi Mirim)",
-      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?SJsmvCMIs1gU6scVzG_f64WJ_V6Wii4ckYvr9aNU9WTf2FTnWvy6qiNnLaRq4NTnI5B_ZCbbFvyXhVtlIGxzo-FtEOUQHKeBVPzpG473yR6EtESmtDB1RfYl29xT-tEW"
-    },
-    {
-      "kind": "novo negócio",
-      "title": "Loja de suvenires e artesanato recebe licença no Jardim Peri Peri",
-      "body": "O Woolie Studio, que vende suvenires, bijuterias e artesanato, obteve licença de funcionamento. O CNPJ foi aberto em 22 de abril de 2026. É uma das 540 licenças deferidas na edição de hoje.",
-      "where": "Rua Dona Layr Costa Rego, 220, Jardim Peri Peri (Butantã)",
-      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?Eg1B76vyENseHJmdYIvmpwMwSrmrqam9TR53376fBKYjQ8MFZ-WV0YYbES_bkfwM5HvVlIPEAESy9D24tRL6OBwZ6gV0RxOXs_ANPdc1lSOe91aa0zrwkfJZ_xOtySw-"
-    },
-    {
-      "kind": "outro",
-      "title": "Livraria Nobel obtém licença na Vila Olímpia",
-      "body": "A Livraria Nobel obteve ou regularizou a licença de funcionamento para comércio de livros. O cadastro do CNPJ é de fevereiro de 2023.",
-      "where": "Rua Prof. Vahia de Abreu, 728, Vila Olímpia",
-      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?YpowmYtJ63ex66oZ2oDQvQ2I1c291w7DFLrvxxNpQ-w6pkXSXICai7lfYrJbGh6uicB56Dt3MuBxVEq9MlRUg5jxIh0NTQr3ztOWJFGRQhGEtiT3gHcWvKlZ7dk3gVpy"
-    }
-  ],
-  "dinheiro": [
-    {
-      "kind": "contrato",
-      "title": "Verde e Meio Ambiente contrata Prodam para sustentação de sistemas",
-      "body": "A Secretaria do Verde e do Meio Ambiente contratou a Prodam-SP para desenvolvimento, manutenção e sustentação de sistemas de TIC. É o maior compromisso do Diário de hoje, que traz 285 extratos somando R$ 58.271.459,85.",
-      "org": "Secretaria Municipal do Verde e do Meio Ambiente",
-      "value": "R$ 14.609.242,06",
-      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?tWdO8p5rXRXq2Af-LHX6zTMpLAF-j50nmBA839hV1zd7Ip9Yo9w2MNBGYE98TryYwg-dNpsf3JcSb91ajcrtVw3h5lwu_pz46DNOibVHlVW9G4AsCcRKU5imePGBaFaf"
-    },
-    {
-      "kind": "aditivo",
-      "title": "Ipiranga amplia horas de operação de equipamentos da Hanattec",
-      "body": "Termo de aditamento acrescenta 192 horas de operação dos equipamentos padrão combinado e mini combinado, até 31/12/2026.",
-      "org": "Subprefeitura do Ipiranga",
-      "value": "R$ 7.811.328,00",
-      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?kVY2eWHyQFYsU0mzm1Bqy7jUNj-DQQ6jdJeXbS3CSXirQTFXCsfOvTVUsjS6mIfmqJOO-RfbXYikmaD4rwMytprXouufuE2DIn7vR35KtnG3PqWdr3N435dd6cRUq_C2"
-    },
-    {
-      "kind": "contrato",
-      "title": "Prodam contrata Claro, sem licitação, para serviços de segurança digital",
-      "body": "O extrato classifica como emergencial a contratação da Claro S.A. para serviços de SOC e SIEM, voltados ao monitoramento de eventos de segurança. A contratação é sem licitação.",
-      "org": "Empresa de Tecnologia da Informação e Comunicação do Município de São Paulo (Prodam)",
-      "value": "R$ 931.319,82",
-      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?gvH-Rxv90zxWlC2gJhbCPSxbKudBwbu9Fn1ZsbKe6tD7ULXtXud0CdbpST21kwmBW98vYp2eqNpwwezxO6lv8zmS_KaY_FfpG9z9SSpR0DczdNxTEAbqpajP1M0MMNKN"
-    },
-    {
-      "kind": "licitação",
-      "title": "Penha abre licitações para revitalizar três espaços públicos",
-      "body": "A subprefeitura publicou licitações para obras de revitalização na Praça Francisco da Gama (Cangaíba), na Praça Alto Domingos (Vila Ré) e na Rua Nhamunda. O material do dia não traz a data das sessões. O link leva ao edital da Praça Francisco da Gama.",
-      "org": "Subprefeitura Penha",
-      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?440bC8lDvjxukDpQPa4COFwWrCgSZp_eqXmtB4AcLTNQekDFdi2UYiwFmqHl4gQCa8Mu7UI96Dllj0UWzbNOv_sdxFeXRwqLKaerAw_fV3qHmUojkgO7XfIcNY1rDOI6"
+      "kicker": "Participação social",
+      "title": "Prefeitura divulga resultado das eleições dos Conselhos Participativos Municipais",
+      "body": "A Prefeitura anunciou que publicou no Diário Oficial da Cidade de quinta-feira (3) o resultado final das eleições dos Conselhos Participativos Municipais para 2027-2028. A votação foi feita pela internet, com 44.271 eleitores e 132.813 votos. Foram classificados 587 titulares e 519 suplentes nas 32 subprefeituras. Segundo a Prefeitura, os resultados saíram em duas listas: a classificação geral e a relação final, já com a regra de paridade de gênero.",
+      "source": "Prefeitura (comunicado oficial)",
+      "source_url": "https://prefeitura.sp.gov.br/web/subprefeituras/w/prefeitura-divulga-resultado-final-das-elei%C3%A7%C3%B5es-dos-conselhos-participativos-municipais-para-o-bi%C3%AAnio-2027-2028"
     }
   ],
   "agenda": [
     {
       "day": "Sex 4",
       "time": "15h",
-      "body": "Audiência sobre o PL 7/2025, do vereador Lucas Pavanato (PL), que proíbe a realização ou o custeio de tratamentos hormonais e cirúrgicos para mudança de gênero em menores de 18 anos no município.",
-      "what": "Audiência da Comissão de Defesa dos Direitos da Criança, do Adolescente e da Juventude",
-      "where": "Câmara Municipal, Salão Nobre (8º andar)",
+      "body": "Audiência da Comissão Extraordinária de Defesa dos Direitos da Criança, do Adolescente e da Juventude sobre o PL 7/2025, do vereador Lucas Pavanato (PL). O projeto proíbe a realização ou o custeio de tratamentos hormonais e cirúrgicos para mudança de gênero em menores de 18 anos no município.",
+      "what": "Audiência pública sobre o PL 7/2025",
+      "where": "Salão Nobre (8º andar), Câmara Municipal",
       "today": true
-    },
-    {
-      "day": "Sáb 5",
-      "time": "8h30",
-      "body": "Equipes das 32 subprefeituras fazem manutenção de vias, roçagem e limpeza.",
-      "what": "Mutirão de combate à dengue",
-      "where": "Todas as regiões da cidade",
-      "today": false
     },
     {
       "day": "Qua 9",
       "time": "19h",
-      "body": "Debate sobre um programa federal de Tarifa Zero e o Domingão Tarifa Zero em São Paulo. Inscrição virtual até as 12h de 8/12.",
-      "what": "Audiência da Comissão de Trânsito sobre Tarifa Zero",
-      "where": "Câmara Municipal de São Paulo",
+      "body": "A Comissão de Trânsito debate a viabilidade de um programa federal de Tarifa Zero e a adoção em São Paulo. Entre os convidados está a deputada federal Luiza Erundina, proponente da PEC 25/2023.",
+      "what": "Audiência pública sobre Tarifa Zero",
+      "where": "Câmara Municipal (local não informado na agenda)",
       "today": false
     },
     {
       "day": "Qui 10",
       "time": "10h",
-      "body": "Debate sobre asfaltamento, pavimentação e conservação das estradas rurais de Parelheiros e Marsilac.",
-      "what": "Audiência da Comissão de Trânsito sobre estradas rurais",
+      "body": "A Comissão de Trânsito discute asfaltamento, pavimentação e conservação das estradas rurais de Parelheiros e Marsilac, a pedido da vereadora Renata Falzoni.",
+      "what": "Audiência pública sobre estradas rurais de Parelheiros e Marsilac",
       "where": "Sítio Mayumi, Estrada do Caibro, 50, Colônia",
       "today": false
     },
     {
       "day": "Seg 14",
       "time": "11h",
-      "body": "Nova audiência sobre o PL 775/2026, que muda as regras de aviso sobre poda e corte de árvores. Inscrição virtual até as 19h de 13/12.",
-      "what": "Audiência da Comissão de Política Urbana sobre poda de árvores",
-      "where": "Câmara Municipal, Plenário 1º de Maio",
+      "body": "A Comissão de Política Urbana debate o PL 775/2026, que altera as regras de publicidade da poda e do corte de árvores. Inscrições virtuais até as 19h de 13/12.",
+      "what": "Audiência pública sobre o PL 775/2026",
+      "where": "Plenário 1º de Maio (1º andar) e auditório virtual",
       "today": false
+    }
+  ],
+  "cidade": [
+    {
+      "kind": "outro",
+      "title": "Rodízio de veículos será suspenso de 21 de dezembro a 8 de janeiro",
+      "body": "Segundo a Secretaria Executiva de Mobilidade e Trânsito, o rodízio de automóveis volta em 11 de janeiro de 2027. O rodízio de caminhões e as zonas de máxima restrição (ZMRC e ZMRF) continuam valendo.",
+      "where": "Centro Expandido",
+      "when": "De 21/12 a 8/1/2027; volta em 11/1/2027",
+      "source": "CET",
+      "source_url": "https://prefeitura.sp.gov.br/web/secretaria_executiva_de_transporte_e_mobilidade_urbana/w/rod%C3%ADzio-municipal-de-ve%C3%ADculos-permanecer%C3%A1-suspenso-entre-21-de-dezembro-e-8-de-janeiro-de-2027"
+    },
+    {
+      "kind": "zeladoria",
+      "title": "Mutirão contra a dengue neste sábado em todas as regiões",
+      "body": "As equipes das 32 subprefeituras farão manutenção de vias, roçagem e limpeza. A cidade tem 128 ecopontos para descarte, segundo a Prefeitura.",
+      "where": "32 subprefeituras",
+      "when": "Sábado (5/12), a partir das 8h30",
+      "source": "Subprefeituras",
+      "source_url": "https://prefeitura.sp.gov.br/web/subprefeituras/w/prefeitura-realiza-mutir%C3%A3o-de-combate-%C3%A0-dengue-neste-s%C3%A1bado-5-em-todas-as-regi%C3%B5es-da-cidade"
+    },
+    {
+      "kind": "tempo",
+      "title": "Sexta sem chuva; pancadas voltam no sábado",
+      "body": "O CGE prevê sexta com máxima de 22°C e sem chuva significativa. No sábado (5), as primeiras pancadas devem chegar de manhã e, à tarde, as chuvas variam de moderada a forte. Dezembro tem 8,5 mm, cerca de 4,6% dos 184 mm esperados.",
+      "where": "Cidade toda",
+      "when": "Sexta (4) e sábado (5)",
+      "source": "CGE",
+      "source_url": "https://www.cgesp.org/v3/noticias.jsp?id=56610"
+    }
+  ],
+  "pela_cidade": [
+    {
+      "kind": "fechamento",
+      "title": "Quatro restaurantes da Rua Oscar Freire são alvo de autos de interdição",
+      "body": "O Diário Oficial publicou autos de interdição, datados de 3/12, contra Onae Gastronomia (nº 153), Mester Raw Restaurante (nº 164), Tartuferia Oscar Restaurante e Empório (nº 155) e Gatto Nero Restaurante (nº 608). Os autos citam a Lei 13.763/2004 e o Decreto 58.027/2017.",
+      "where": "Rua Oscar Freire, Jardins",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?TMEPZEMKZTlolqVM7kedP5qTtk87TnLdYroZDs9I-SDuu6lDP68KRFrtK7SpjoHdxjI0yPljzfgqp_VA2aYpSqKdp8dOdzyZmr0ntgiA5fudhS0p-3B64pSj2tosz8rk"
+    },
+    {
+      "kind": "mesas na calçada",
+      "title": "Subprefeitura de Pinheiros nega sete pedidos de \"Espaço Legal\" para bares e restaurantes",
+      "body": "Entre os indeferidos estão Restaurante Mineiro da Vila Olímpia (Rua Gomes de Carvalho, 1271), Violeta Pinheiros (Rua Diogo Moreira, 173) e Tep1 Padaria Artesanal (Rua Rodésia, 238). Em vários casos, a decisão cita restrições de estacionamento e o Decreto 63.560/2024.",
+      "where": "Pinheiros, Vila Olímpia, Vila Madalena e região",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?SLQejC0176S0suHBYp3cfcC2xClZpcF0KjLrB0aqXatURz1Pn3V99mi-C9b8EwO4mZNQYW32cIlYZes9wZNj7-myIk3Fd-rB4ZO-HlxJHyOFsQkwuGw0NN1uZ_IEiBvL"
+    },
+    {
+      "kind": "novo negócio",
+      "title": "Três cozinhas de sushi por delivery são licenciadas no mesmo endereço no Jardim São Luís",
+      "body": "Federais Sushi, BR Sushi e Kibo Sushi Delivery, com CNPJs abertos em abril de 2026, receberam licença para fornecer alimentos preparados para consumo domiciliar na Rua João Fernandes C. Nova Junior, 698.",
+      "where": "Rua João Fernandes C. Nova Junior, 698, Jardim São Luís (M'Boi Mirim)",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?SJsmvCMIs1gU6scVzG_f64WJ_V6Wii4ckYvr9aNU9WTf2FTnWvy6qiNnLaRq4NTnI5B_ZCbbFvyXhVtlIGxzo-FtEOUQHKeBVPzpG473yR6EtESmtDB1RfYl29xT-tEW"
+    },
+    {
+      "kind": "novo negócio",
+      "title": "Woolie Studio, de suvenires e artesanato, é licenciado no Jardim Peri Peri",
+      "body": "A loja, com CNPJ aberto em abril de 2026, obteve licença de funcionamento para comércio de suvenires, bijuterias e artesanatos na Rua Dona Layr Costa Rego, 220.",
+      "where": "Rua Dona Layr Costa Rego, 220, Jardim Peri Peri (Butantã)",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?Eg1B76vyENseHJmdYIvmpwMwSrmrqam9TR53376fBKYjQ8MFZ-WV0YYbES_bkfwM5HvVlIPEAESy9D24tRL6OBwZ6gV0RxOXs_ANPdc1lSOe91aa0zrwkfJZ_xOtySw-"
+    },
+    {
+      "kind": "outro",
+      "title": "Livraria Nobel obtém licença de funcionamento na Vila Olímpia",
+      "body": "O cadastro da livraria, na Rua Prof. Vahia de Abreu, 728, tem CNPJ aberto em fevereiro de 2023. A licença para o comércio varejista de livros saiu no Diário Oficial de hoje.",
+      "where": "Rua Prof. Vahia de Abreu, 728, Vila Olímpia",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?YpowmYtJ63ex66oZ2oDQvQ2I1c291w7DFLrvxxNpQ-w6pkXSXICai7lfYrJbGh6uicB56Dt3MuBxVEq9MlRUg5jxIh0NTQr3ztOWJFGRQhGEtiT3gHcWvKlZ7dk3gVpy"
+    },
+    {
+      "kind": "fechamento",
+      "title": "Subprefeitura da Lapa pede mais documentos para desinterditar imóvel de clínica médica",
+      "body": "Ao analisar o pedido de desinterdição de BFRezende Serviços Médicos Ltda., a subprefeitura disse que o relatório de manutenções e a ART não descrevem claramente as obras no local, onde houve desmoronamento ou desbarrancamento.",
+      "where": "Subprefeitura da Lapa",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?ApG_lkZdT8deZB8heN7iknIkXUGPHmHJhUdboePwZzr4TfNAfpWnFviqUEay1M2RqLCXkCt2ssGv8Up21h5uRBoHYFGygnTIpDK6KgwFe4ADK4463yv1dI8mGjepBpDe"
+    }
+  ],
+  "dinheiro": [
+    {
+      "kind": "contrato",
+      "title": "Verde e Meio Ambiente contrata Prodam por R$ 14,6 milhões em serviços de TI",
+      "body": "O contrato é de sustentação de tecnologia da informação e comunicação, com desenvolvimento, manutenção e sustentação de sistemas. É o maior compromisso do dia no Diário Oficial.",
+      "org": "Secretaria Municipal do Verde e do Meio Ambiente",
+      "value": "R$ 14.609.242,06",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?tWdO8p5rXRXq2Af-LHX6zTMpLAF-j50nmBA839hV1zd7Ip9Yo9w2MNBGYE98TryYwg-dNpsf3JcSb91ajcrtVw3h5lwu_pz46DNOibVHlVW9G4AsCcRKU5imePGBaFaf"
+    },
+    {
+      "kind": "aditivo",
+      "title": "Aditivo de R$ 7,8 milhões amplia horas de equipamentos de limpeza no Ipiranga",
+      "body": "O termo com a Hanattec acrescenta horas de operação dos equipamentos padrão combinado e mini combinado, até 31/12/2026. O texto fala em 192 horas de acréscimo.",
+      "org": "Subprefeitura do Ipiranga",
+      "value": "R$ 7.811.328,00",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?kVY2eWHyQFYsU0mzm1Bqy7jUNj-DQQ6jdJeXbS3CSXirQTFXCsfOvTVUsjS6mIfmqJOO-RfbXYikmaD4rwMytprXouufuE2DIn7vR35KtnG3PqWdr3N435dd6cRUq_C2"
+    },
+    {
+      "kind": "contrato",
+      "title": "Prodam contrata Claro de forma emergencial, sem licitação, para serviços de segurança digital",
+      "body": "O contrato cobre SOC (centro de operações de segurança) e SIEM, com serviço técnico especializado. O Diário Oficial o classifica como emergencial e sem licitação.",
+      "org": "Prodam-SP",
+      "value": "R$ 931.319,82",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?gvH-Rxv90zxWlC2gJhbCPSxbKudBwbu9Fn1ZsbKe6tD7ULXtXud0CdbpST21kwmBW98vYp2eqNpwwezxO6lv8zmS_KaY_FfpG9z9SSpR0DczdNxTEAbqpajP1M0MMNKN"
+    },
+    {
+      "kind": "licitação",
+      "title": "Subprefeitura da Penha abre licitações para revitalizar praças e ruas",
+      "body": "Os avisos tratam da Praça Francisco da Gama (Cangaíba), da Rua Nhamunda e da Praça Alto Domingos, na Rua Renato, 1089 (Vila Ré). O Diário não traz valores nos trechos disponíveis.",
+      "org": "Subprefeitura Penha",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?440bC8lDvjxukDpQPa4COFwWrCgSZp_eqXmtB4AcLTNQekDFdi2UYiwFmqHl4gQCa8Mu7UI96Dllj0UWzbNOv_sdxFeXRwqLKaerAw_fV3qHmUojkgO7XfIcNY1rDOI6"
     }
   ],
   "licencas_resumo": {
@@ -431,5 +423,7 @@
   "date_label": "Sexta, 4 de dezembro de 2026",
   "status": "rascunho",
   "agenda_source_url": "https://www.saopaulo.sp.leg.br/audienciaspublicas/",
-  "checks": []
+  "checks": [
+    "source URL not in today's material: https://prefeitura.sp.gov.br/web/subprefeituras/w/prefeitura-divulga-resultado-final-das-elei%C3%A7%C3%B5es-dos-conselhos-participativos-municipais-para-o-bi%C3%AAnio-2027-2028"
+  ]
 }
