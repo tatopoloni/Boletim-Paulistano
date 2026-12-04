@@ -1,0 +1,435 @@
+{
+  "lead": {
+    "kicker": "Orçamento 2027",
+    "title": "Câmara aprova em primeiro turno orçamento de R$ 146,5 bilhões para 2027",
+    "body": [
+      "O Plenário da Câmara Municipal aprovou na quarta-feira (2), em votação simbólica, a lei orçamentária anual de 2027, que prevê R$ 146,5 bilhões em despesas da Prefeitura. As bancadas do PSOL e do PT registraram voto contrário. O projeto segue para o segundo turno, e o prazo para emendas é de duas sessões ordinárias antes dessa votação.",
+      "A base governista disse que o primeiro substitutivo atende às demandas apresentadas nas audiências, com reforço de R$ 54 milhões para zeladoria e R$ 100 milhões para tapa-buracos. Um parlamentar da base, não identificado na transcrição, afirmou: \"E colocamos também 100 milhões de reais para o Tapa ao Buracos, porque a gente está tendo bastante reclamações na cidade.\"",
+      "Parlamentares da oposição criticaram cortes em habitação, CET, cultura, esporte e subprefeituras. Um deles, também não identificado, disse que \"não há um centavo timbrado para a data base dos servidores públicos de qualquer nível de aumento\"."
+    ],
+    "source": "Transcrição da reunião",
+    "source_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-03/auditorio-virtual-1331.md"
+  },
+  "figures": [
+    {
+      "value": "R$ 146,5 bilhões",
+      "label": "orçamento de 2027 aprovado em primeiro turno na Câmara"
+    },
+    {
+      "value": "R$ 145 milhões",
+      "label": "em 4.349 acordos do Fique em Dia desde 16 de novembro, segundo o presidente da CPI dos Grandes Devedores"
+    },
+    {
+      "value": "280 anos",
+      "label": "para eliminar o passivo das calçadas com o investimento atual, segundo relatório da Câmara"
+    }
+  ],
+  "stories": [
+    {
+      "kicker": "Câmara",
+      "title": "Primeiro turno: projeto reduz aviso sobre poda de árvores para dois dias",
+      "body": "A Câmara aprovou na quarta-feira (2), em primeiro turno, o PL 775/2026, da Prefeitura, que muda a lei de 1990 sobre a divulgação de podas e cortes de árvores. Pelo texto, a população seria avisada com dez dias de antecedência sobre supressão e transplante e com dois dias sobre podas, salvo urgência técnica. PSOL, PT, PSB e a vereadora Simone Ganem (PODE) votaram contra. Segundo o líder do governo, Fabio Riva (MDB), o texto pode ter ajustes. Nova audiência pública está marcada para 14/12, às 11h.",
+      "source": "Câmara Municipal",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/vereadores-aprovam-projeto-com-novas-regras-para-o-manejo-de-arvores/"
+    },
+    {
+      "kicker": "Câmara",
+      "title": "Projeto autoriza leilão de terreno de quase 30 mil m² no Canindé",
+      "body": "O PL 861/2026, do Executivo, foi aprovado em primeiro turno na quarta-feira (2). Ele autoriza vender, por leilão, um terreno de quase 30 mil metros quadrados na Rua Comendador Nestor Pereira, com pagamento à vista ou em até 100 vezes. Quem comprar deverá manter o estádio por ao menos 20 anos e ceder o espaço à Prefeitura seis dias por ano, durante dez anos. O texto também prevê a concessão de outra área, de pouco mais de 16 mil m², à Associação Portuguesa de Desportos, por 20 anos. Na CCJ, a vereadora Professora Silvia Ferraro (PSOL) votou contra.",
+      "source": "Câmara Municipal",
+      "source_url": "https://www.saopaulo.sp.leg.br/blog/vereadores-aprovam-projeto-com-novas-regras-para-o-manejo-de-arvores/"
+    },
+    {
+      "kicker": "Calçadas",
+      "title": "Comissão aprova relatório que calcula 280 anos para recuperar calçadas",
+      "body": "A Comissão de Transportes da Câmara aprovou na quinta-feira (3), por votação simbólica e sem contagem de votos, o relatório final da Subcomissão de Calçadas e Mobilidade a Pé, de cerca de 180 páginas. Segundo o relator, vereador Nabil Bonduki (grafia a confirmar), recuperar as calçadas custaria cerca de R$ 7,1 bilhões, conforme a FGV. Com o investimento médio de R$ 25 milhões ao ano, \"seriam necessários nada menos do que 280 anos para eliminar o passivo\". O texto propõe governança e plano de financiamento, e será levado ao Executivo e ao Tribunal de Contas.",
+      "source": "Transcrição da reunião",
+      "source_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-03/plenario-1o-de-maio-1251.md"
+    },
+    {
+      "kicker": "CPI",
+      "title": "CPI dos Grandes Devedores convida diretoria do Salvá-los e do Juventus",
+      "body": "A CPI dos Grandes Devedores aprovou na quinta-feira (3), em votação simbólica, ofícios, convites, intimações e uma diligência. A maior parte trata do Hospital e Maternidade Salvá-los, após denúncias sobre a morte de bebês. A diretoria foi convidada de novo para 10 de dezembro. A comissão também convidou o Clube Atlético Juventus por débitos tributários. Segundo o presidente da CPI, o programa Fique em Dia somou R$ 145 milhões em 4.349 acordos desde 16 de novembro, e mais de R$ 3 bilhões entraram nos cofres desde o início dos trabalhos.",
+      "source": "Transcrição da reunião",
+      "source_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-03/plenario-1o-de-maio-1406.md"
+    },
+    {
+      "kicker": "Educação",
+      "title": "Fórum de Educação Integral cobra recomposição de verba para 2027",
+      "body": "No evento de 10 anos do Fórum de Educação Integral, na Câmara, a ex-secretária de Educação Cida Pérez criticou a redução de módulos e de orçamento. Ela disse que o orçamento de 2027 prevê R$ 143 milhões, contra R$ 165 milhões em 2026: \"já não foi executado\". Uma representante da Secretaria Municipal de Educação citou a Portaria 10.412, que atualiza a política de educação integral, e disse que a rede tem 777 escolas em tempo integral. O próximo encontro do grupo de trabalho do tema é em 15 de dezembro.",
+      "source": "Transcrição da reunião",
+      "source_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-03/sala-sergio-vieira-de-mello-sala-1017.md"
+    }
+  ],
+  "cidade": [
+    {
+      "kind": "zeladoria",
+      "title": "Mutirão contra a dengue neste sábado",
+      "body": "Segundo a Prefeitura, as equipes das 32 subprefeituras farão manutenção de vias, roçagem e limpeza no sábado (5). A cidade tem 128 ecopontos para descarte.",
+      "where": "Todas as regiões",
+      "when": "Sábado (5), a partir das 8h30",
+      "source": "Subprefeituras",
+      "source_url": "https://prefeitura.sp.gov.br/web/subprefeituras/w/prefeitura-realiza-mutir%C3%A3o-de-combate-%C3%A0-dengue-neste-s%C3%A1bado-5-em-todas-as-regi%C3%B5es-da-cidade"
+    },
+    {
+      "kind": "outro",
+      "title": "Rodízio de veículos fica suspenso de 21 de dezembro a 8 de janeiro",
+      "body": "O rodízio de placas volta em 11 de janeiro de 2027, uma segunda-feira. O rodízio de caminhões, a ZMRC e a ZMRF continuam valendo normalmente.",
+      "where": "Centro Expandido",
+      "when": "De 21/12 a 8/1; volta em 11/1",
+      "source": "CET",
+      "source_url": "https://prefeitura.sp.gov.br/web/secretaria_executiva_de_transporte_e_mobilidade_urbana/w/rod%C3%ADzio-municipal-de-ve%C3%ADculos-permanecer%C3%A1-suspenso-entre-21-de-dezembro-e-8-de-janeiro-de-2027"
+    },
+    {
+      "kind": "tempo",
+      "title": "Sexta sem chuva forte; fim de semana volta a chover",
+      "body": "O CGE não prevê chuva significativa para sexta (4). As chuvas mais volumosas voltam no fim de semana, principalmente no domingo (6). Ontem não houve pontos de alagamento.",
+      "where": "Capital",
+      "when": "Sexta (4) a domingo (6)",
+      "source": "CGE",
+      "source_url": "https://www.cgesp.org/v3/noticias.jsp?id=56608"
+    }
+  ],
+  "pela_cidade": [
+    {
+      "kind": "mesas na calçada",
+      "title": "Pinheiros nega sete pedidos de \"Espaço Legal\" em calçadas",
+      "body": "A Subprefeitura de Pinheiros indeferiu pedidos de restaurantes, padarias e bares em Vila Olímpia, Brooklin Novo, Pinheiros, Jardim Paulista, Vila Madalena e Vila Nova Conceição. Os atos citam o Decreto nº 63.560/2024 e a manifestação técnica da CET. Em ao menos três, o motivo são restrições de estacionamento. O link leva ao pedido do Restaurante Mineiro da Vila Olímpia.",
+      "where": "Subprefeitura de Pinheiros",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?SLQejC0176S0suHBYp3cfcC2xClZpcF0KjLrB0aqXatURz1Pn3V99mi-C9b8EwO4mZNQYW32cIlYZes9wZNj7-myIk3Fd-rB4ZO-HlxJHyOFsQkwuGw0NN1uZ_IEiBvL"
+    },
+    {
+      "kind": "fechamento",
+      "title": "Ipiranga mantém interdição de imóvel na Rua Bom Pastor",
+      "body": "A subprefeitura indeferiu a defesa e manteve a interdição do imóvel. Segundo o despacho, o interessado não apresentou documentos que comprovem a execução das obras nem o laudo técnico de estabilidade.",
+      "where": "Rua Bom Pastor, 380/390, Subprefeitura do Ipiranga",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?r5hXClxPwt1fzLAAF_BzUUYepnjoWbC8CNuavctGk6K7g9T5hjHAz2DRTsM9BM9gJlHsVDBXFyZet8VoqFhQJ3Qp09gZn1vwXa5xpC0Yttp0aTAbgjQeAo2jVyu_dbh4"
+    },
+    {
+      "kind": "fechamento",
+      "title": "Pinheiros publica interdição de quatro estabelecimentos na Rua Oscar Freire",
+      "body": "Os autos, de 3 de dezembro, atingem Onae Gastronomia (nº 153), Mester Raw Restaurante (nº 164), Tartuferia Oscar (nº 155) e Gatto Nero Restaurante (nº 608). O trecho publicado cita a Lei nº 13.763/2004 e o Decreto nº 58.027/2017. O link leva ao auto da Onae.",
+      "where": "Rua Oscar Freire, Jardins",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?TMEPZEMKZTlolqVM7kedP5qTtk87TnLdYroZDs9I-SDuu6lDP68KRFrtK7SpjoHdxjI0yPljzfgqp_VA2aYpSqKdp8dOdzyZmr0ntgiA5fudhS0p-3B64pSj2tosz8rk"
+    },
+    {
+      "kind": "novo negócio",
+      "title": "Três sushis delivery licenciados no mesmo endereço",
+      "body": "Federais Sushi, BR Sushi e Kibo Sushi Delivery obtiveram licença na Rua João Fernandes C. Nova Júnior, 698, no Jardim São Luís. Os CNPJs foram abertos em 1º e 2 de abril de 2026. O link leva ao ato da Federais Sushi.",
+      "where": "Rua João Fernandes C. Nova Júnior, 698, Jardim São Luís (M'Boi Mirim)",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?SJsmvCMIs1gU6scVzG_f64WJ_V6Wii4ckYvr9aNU9WTf2FTnWvy6qiNnLaRq4NTnI5B_ZCbbFvyXhVtlIGxzo-FtEOUQHKeBVPzpG473yR6EtESmtDB1RfYl29xT-tEW"
+    },
+    {
+      "kind": "novo negócio",
+      "title": "Loja de suvenires e artesanato recebe licença no Jardim Peri Peri",
+      "body": "O Woolie Studio, que vende suvenires, bijuterias e artesanato, obteve licença de funcionamento. O CNPJ foi aberto em 22 de abril de 2026. É uma das 540 licenças deferidas na edição de hoje.",
+      "where": "Rua Dona Layr Costa Rego, 220, Jardim Peri Peri (Butantã)",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?Eg1B76vyENseHJmdYIvmpwMwSrmrqam9TR53376fBKYjQ8MFZ-WV0YYbES_bkfwM5HvVlIPEAESy9D24tRL6OBwZ6gV0RxOXs_ANPdc1lSOe91aa0zrwkfJZ_xOtySw-"
+    },
+    {
+      "kind": "outro",
+      "title": "Livraria Nobel obtém licença na Vila Olímpia",
+      "body": "A Livraria Nobel obteve ou regularizou a licença de funcionamento para comércio de livros. O cadastro do CNPJ é de fevereiro de 2023.",
+      "where": "Rua Prof. Vahia de Abreu, 728, Vila Olímpia",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?YpowmYtJ63ex66oZ2oDQvQ2I1c291w7DFLrvxxNpQ-w6pkXSXICai7lfYrJbGh6uicB56Dt3MuBxVEq9MlRUg5jxIh0NTQr3ztOWJFGRQhGEtiT3gHcWvKlZ7dk3gVpy"
+    }
+  ],
+  "dinheiro": [
+    {
+      "kind": "contrato",
+      "title": "Verde e Meio Ambiente contrata Prodam para sustentação de sistemas",
+      "body": "A Secretaria do Verde e do Meio Ambiente contratou a Prodam-SP para desenvolvimento, manutenção e sustentação de sistemas de TIC. É o maior compromisso do Diário de hoje, que traz 285 extratos somando R$ 58.271.459,85.",
+      "org": "Secretaria Municipal do Verde e do Meio Ambiente",
+      "value": "R$ 14.609.242,06",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?tWdO8p5rXRXq2Af-LHX6zTMpLAF-j50nmBA839hV1zd7Ip9Yo9w2MNBGYE98TryYwg-dNpsf3JcSb91ajcrtVw3h5lwu_pz46DNOibVHlVW9G4AsCcRKU5imePGBaFaf"
+    },
+    {
+      "kind": "aditivo",
+      "title": "Ipiranga amplia horas de operação de equipamentos da Hanattec",
+      "body": "Termo de aditamento acrescenta 192 horas de operação dos equipamentos padrão combinado e mini combinado, até 31/12/2026.",
+      "org": "Subprefeitura do Ipiranga",
+      "value": "R$ 7.811.328,00",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?kVY2eWHyQFYsU0mzm1Bqy7jUNj-DQQ6jdJeXbS3CSXirQTFXCsfOvTVUsjS6mIfmqJOO-RfbXYikmaD4rwMytprXouufuE2DIn7vR35KtnG3PqWdr3N435dd6cRUq_C2"
+    },
+    {
+      "kind": "contrato",
+      "title": "Prodam contrata Claro, sem licitação, para serviços de segurança digital",
+      "body": "O extrato classifica como emergencial a contratação da Claro S.A. para serviços de SOC e SIEM, voltados ao monitoramento de eventos de segurança. A contratação é sem licitação.",
+      "org": "Empresa de Tecnologia da Informação e Comunicação do Município de São Paulo (Prodam)",
+      "value": "R$ 931.319,82",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?gvH-Rxv90zxWlC2gJhbCPSxbKudBwbu9Fn1ZsbKe6tD7ULXtXud0CdbpST21kwmBW98vYp2eqNpwwezxO6lv8zmS_KaY_FfpG9z9SSpR0DczdNxTEAbqpajP1M0MMNKN"
+    },
+    {
+      "kind": "licitação",
+      "title": "Penha abre licitações para revitalizar três espaços públicos",
+      "body": "A subprefeitura publicou licitações para obras de revitalização na Praça Francisco da Gama (Cangaíba), na Praça Alto Domingos (Vila Ré) e na Rua Nhamunda. O material do dia não traz a data das sessões. O link leva ao edital da Praça Francisco da Gama.",
+      "org": "Subprefeitura Penha",
+      "source_url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?440bC8lDvjxukDpQPa4COFwWrCgSZp_eqXmtB4AcLTNQekDFdi2UYiwFmqHl4gQCa8Mu7UI96Dllj0UWzbNOv_sdxFeXRwqLKaerAw_fV3qHmUojkgO7XfIcNY1rDOI6"
+    }
+  ],
+  "agenda": [
+    {
+      "day": "Sex 4",
+      "time": "15h",
+      "body": "Audiência sobre o PL 7/2025, do vereador Lucas Pavanato (PL), que proíbe a realização ou o custeio de tratamentos hormonais e cirúrgicos para mudança de gênero em menores de 18 anos no município.",
+      "what": "Audiência da Comissão de Defesa dos Direitos da Criança, do Adolescente e da Juventude",
+      "where": "Câmara Municipal, Salão Nobre (8º andar)",
+      "today": true
+    },
+    {
+      "day": "Sáb 5",
+      "time": "8h30",
+      "body": "Equipes das 32 subprefeituras fazem manutenção de vias, roçagem e limpeza.",
+      "what": "Mutirão de combate à dengue",
+      "where": "Todas as regiões da cidade",
+      "today": false
+    },
+    {
+      "day": "Qua 9",
+      "time": "19h",
+      "body": "Debate sobre um programa federal de Tarifa Zero e o Domingão Tarifa Zero em São Paulo. Inscrição virtual até as 12h de 8/12.",
+      "what": "Audiência da Comissão de Trânsito sobre Tarifa Zero",
+      "where": "Câmara Municipal de São Paulo",
+      "today": false
+    },
+    {
+      "day": "Qui 10",
+      "time": "10h",
+      "body": "Debate sobre asfaltamento, pavimentação e conservação das estradas rurais de Parelheiros e Marsilac.",
+      "what": "Audiência da Comissão de Trânsito sobre estradas rurais",
+      "where": "Sítio Mayumi, Estrada do Caibro, 50, Colônia",
+      "today": false
+    },
+    {
+      "day": "Seg 14",
+      "time": "11h",
+      "body": "Nova audiência sobre o PL 775/2026, que muda as regras de aviso sobre poda e corte de árvores. Inscrição virtual até as 19h de 13/12.",
+      "what": "Audiência da Comissão de Política Urbana sobre poda de árvores",
+      "where": "Câmara Municipal, Plenário 1º de Maio",
+      "today": false
+    }
+  ],
+  "licencas_resumo": {
+    "total": 540,
+    "by_sub": [
+      [
+        "Pinheiros",
+        118
+      ],
+      [
+        "Mooca",
+        70
+      ],
+      [
+        "Vila Mariana",
+        56
+      ],
+      [
+        "Sé",
+        48
+      ],
+      [
+        "Santo Amaro",
+        31
+      ],
+      [
+        "Ipiranga",
+        24
+      ],
+      [
+        "Itaquera",
+        22
+      ],
+      [
+        "Lapa",
+        19
+      ]
+    ],
+    "date": "04/12/2026",
+    "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_controlador.php?acao=edicao_consultar&dta=04%2F12%2F2026"
+  },
+  "vigilancia": {
+    "date": "04/12/2026",
+    "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_controlador.php?acao=edicao_consultar&dta=04%2F12%2F2026",
+    "items": [
+      {
+        "business": "Palato Brasileiro Comercio de Alimentos Ltda",
+        "address": "R. da Paz, 533",
+        "cnpj": "",
+        "actions": [
+          "Interdição parcial de estabelecimento"
+        ],
+        "unit": "UVIS Santo Amaro/Cidade Ademar",
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?oz1DrmUyMFHiG2tHjAWGvlkIr3O45RHl1qEYzG2F_Fng2X7XLzQGe-xspkTDRvHcPs2IGSWNK8imCQrsW_-pCAyyEGFuRDH0g_nqYjX8C3AHM4zIMHPuPT9K8MRgd1oN"
+      }
+    ]
+  },
+  "dinheiro_resumo": {
+    "count": 285,
+    "total": 58271459.85,
+    "atas_count": 10,
+    "atas_total": 2043718.79,
+    "by_org": [
+      [
+        "Secretaria Municipal do Verde e do Meio Ambiente",
+        21304404.81
+      ],
+      [
+        "Subprefeitura do Ipiranga",
+        7811328.0
+      ],
+      [
+        "Instituto de Previdência Municipal de São Paulo",
+        5544147.72
+      ],
+      [
+        "Secretaria Municipal de Direitos Humanos e Cidadania",
+        3891925.55
+      ],
+      [
+        "Secretaria Municipal da Pessoa com Deficiência",
+        3187974.62
+      ]
+    ],
+    "top": [
+      {
+        "org": "Secretaria Municipal do Verde e do Meio Ambiente",
+        "kind": "contrato",
+        "contractor": "EMPRESA DE TECNOLOGIA DA INFORMAÇÃO E COMUNICAÇÃO DO MUNICÍPIO DE SÃO PAULO - PRODAM-SP - S.A., insc",
+        "object": "Constitui objeto do presente contrato Prestação de Serviços de Sustentação de Tecnologia da Informação e Comunicação (TIC), compreendendo atividades de desenvolvimento, manutenção e sustentação de sistemas, bem como serviços especiais correlatos, destinados ao",
+        "value": 14609242.06,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?tWdO8p5rXRXq2Af-LHX6zTMpLAF-j50nmBA839hV1zd7Ip9Yo9w2MNBGYE98TryYwg-dNpsf3JcSb91ajcrtVw3h5lwu_pz46DNOibVHlVW9G4AsCcRKU5imePGBaFaf"
+      },
+      {
+        "org": "Subprefeitura do Ipiranga",
+        "kind": "aditivo",
+        "contractor": "HANATTEC - COMÉRCIO DE TECNOLOGIA AMBIENTAL LTDA",
+        "object": "ACRÉSCIMO QUANTITATIVO DE HORAS DE OPERAÇÃO DOS EQUIPAMENTOS PADRÃO COMBINADO E MINI COMBINADO, ATÉ 31/12/2026. CLÁUSULA PRIMEIRA - DO OBJETO1.1. O presente Termo de Aditamento tem por objeto o acréscimo quantitativo de 192 (cento e noventa e duas) horas de op",
+        "value": 7811328.0,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?kVY2eWHyQFYsU0mzm1Bqy7jUNj-DQQ6jdJeXbS3CSXirQTFXCsfOvTVUsjS6mIfmqJOO-RfbXYikmaD4rwMytprXouufuE2DIn7vR35KtnG3PqWdr3N435dd6cRUq_C2"
+      },
+      {
+        "org": "Secretaria Municipal do Verde e do Meio Ambiente",
+        "kind": "aditivo",
+        "contractor": "EMPRESA DE TECNOLOGIA DA INFORMAÇÃO E COMUNICAÇÃO DO MUNICÍPIO DE SÃO PAULO - PRODAM-SP - S.A",
+        "object": "Prestação de Serviços Técnicos Especializados de Tecnologia da Informação, pela CONTRATADA, voltados para os Serviços de Comunicação - Disponibilização de Acesso à Rede Corporativa PMSP, WIFI E INTERNET.CONTRATANTE: PREFEITURA DO MUNICÍPIO DE SÃO PAULO - SECRE",
+        "value": 5905873.91,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?CZkKsdwC40zVWfS34-4HKG-lz7qN8FQNpmMfeOnGo50JLN8LBgYRtu0jF9TYYfjaz0HauFx3gzMIshQ4dZnolJldlyq26EVzQOqfK6L_X5QcEYNDmx1z-27xabRo9Np8"
+      },
+      {
+        "org": "Instituto de Previdência Municipal de São Paulo",
+        "kind": "contrato",
+        "contractor": "Servicorp Serviços e Corporações Ltda",
+        "object": "Contratação de empresa especializada para prestação, de forma contínua, dos serviços de apoio administrativo, na execução de atividades auxiliares, instrumentais e acessórias, para atender as necessidades do IPREM. Objeto do Apostilamento: Aplicação de Repactu",
+        "value": 4919998.8,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?g9AD1m4wBv-W5k1TD51Ec4TqLlve256bWBe3P5Eb9aOmVePCPrpbc8nFZJMauR9WKqyOkBSw8j3Bv0woEkTTNEsyMnulokvy73rwl4FDxnYWeK7uWfQQYqe_rSg-XaNY"
+      },
+      {
+        "org": "Secretaria Municipal de Direitos Humanos e Cidadania",
+        "kind": "aditivo",
+        "contractor": "ASSOCIAÇÃO FALA MULHER",
+        "object": "Centro de Defesa e Convivência da Mulher - CDCM Márcia Martins",
+        "value": 3690320.11,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?n1HFI600x89vtF_H-7eg3d8KmlLHGr1FN-ErrWKHgbEuzOQQuoYYTd6PXsWivhTCDV2ha9_t6zVAcs5XqZ8Cw6iInPM8zgisdgWlVUbF_U0uf_N5DtbdjfOMkIqtE0nF"
+      },
+      {
+        "org": "Secretaria Municipal da Pessoa com Deficiência",
+        "kind": "contrato",
+        "contractor": "Azul Transportes e Turismo LTDA",
+        "object": "Contratação de empresa especializada na prestação de serviços de manutenção preventiva e corretiva de Órteses, Próteses e Meios Auxiliares de Locomoção (OPM), por meio de Unidades Móveis adaptadas para funcionamento como oficinas itinerantes, com fornecimento",
+        "value": 3187974.62,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?CMTgUczv9G-gBdyzQuOu_a3Cuxss3HAAJYD2bxjqUx9xrJxu-wl687NANhX5C8UXRrUcBZqlBfK7yYzx0e9ykpNHWujQx00ssPYhBB_DCl5Np_oQzQOz-0fi60tU00Hh"
+      }
+    ],
+    "top_atas": [
+      {
+        "org": "Secretaria Municipal de Saúde",
+        "kind": "ata de registro de preços",
+        "contractor": "MAXIMA DENTAL IMPORTAÇÃO EXPORTAÇÃO E COMÉRCIO DE PRODUTOS ODONTOLÓGICOS LTDA",
+        "object": "Prorrogação da Ata de Registro de Preços nº 043/26-SMS.G, pelo período de 07/01/2027 a 07/01/2028, conforme despacho autorizatório publicado no DOC/SP de 18/11/2026 pág. 246, ficando mantidas e inalteradas as demais Cláusulas da Ata no que não colidirem com o",
+        "value": 907853.4,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?UkKo1LpIZOUJSpAKAEg-H0dRtaAR7TTl2KkX9QKy3TLlkaLTFv4K666kud2IN-Du8RGov8ndEiXqWEosWGhsEzUOnnI1h7Tk9KtWIkxC4LKMlTdY3RC8iCA4cBW1ZWu2"
+      },
+      {
+        "org": "Subprefeitura de Santo Amaro",
+        "kind": "ata de registro de preços",
+        "contractor": "VIA 80 TRANSPORTES EIRELI LTDA",
+        "object": "PRESTAÇÃO DE SERVIÇOS DE LOCAÇÃO DE CAMINHÃO TIPO GUINCHO, COM FORNECIMENTO DE MÃO DE OBRA E COMBUSTÍVEL POR HORA, COM QUILOMETRAGEM LIVRE;MODALIDADE DE LICITAÇÃO: PREGÃO ELETRÔNICO Nº 023/SMSUB/COGEL/2026 - ATA DE REGISTRO DE PREÇOS Nº 57/SMSUB/COGEL/2026;FUN",
+        "value": 431785.92,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?d2yhIQX1s_XzOLsXhYnIxqD9qVrjfFrFDNoLN-sco4QlFIQxc2lhw5nInPowYDP6WDp3TlE3zVvhRvYnwfkxfVEGqLx6SbqpSXjfbuSVZqAubfdONJjCBw3sGbx0aqbD"
+      },
+      {
+        "org": "Secretaria Municipal de Saúde",
+        "kind": "ata de registro de preços",
+        "contractor": "SUPREMA DENTAL IMPORTAÇÃO, EXPORTAÇÃO E COMÉRCIO DE PRODUTOS ODONTOLÓGICOS EIRELI",
+        "object": "Prorrogação da Ata de Registro de Preços nº 014/26 -SMS.G , pelo período de 06/01/2027 a 06/01/2028, conforme despacho autorizatório publicado no DOC/SP de 18/11/2026 pág. 244, ficando mantidas e inalteradas as demais Cláusulas da Ata no que não colidirem com",
+        "value": 327152.64,
+        "flags": [],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?tcR7Ok2YZ6Bbj05csySQIO_ssgbrNS8taeWDs-EFp18Frv5Zefp2c_teZPx4QOm25kjBCSeMp6GSKnIlZ5WnVTVxWeABHIW8bgD8VKtVw6q2D6Ma2StCjtpKrfEfW_CE"
+      }
+    ],
+    "flagged": [
+      {
+        "org": "Secretaria Municipal de Saúde",
+        "kind": "contrato",
+        "contractor": "ASSOCIAÇÃO CRUZ VERDE",
+        "object": "PROCESSO: 6018.2026/0132439-4CACAC - NÚCLEO DAS EMENDAS PARLAMENTARESEXTRATO DO CONVÊNIO Nº 145/2026/SMS.G.SERMAPCONVENENTE: Prefeitura Municipal de São Paulo/ por meio de sua SECRETARIA MUNICIPAL DA SAÚDE/FUNDO MUNICIPAL DE SAÚDECONVENIADA: ASSOCIAÇÃO CRUZ VE",
+        "value": 400000.0,
+        "flags": [
+          "emenda parlamentar"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?oxncqEyYwpcTF0LiJkuB_T8eE4__BmZaE7iIahw2s9Eud19cmtB6rihyZ64oce4pELGfwN_hzNivmahh_EQx4uYfJ8Om6Q_Irq5W2Wx98Zg6p5jlARrOfyqhUiLla1pL"
+      },
+      {
+        "org": "Controladoria Geral do Município",
+        "kind": "contrato",
+        "contractor": "HGX CAPITAL E SERVICOS LTDA",
+        "object": "SEI 6067.2026/0026279-1 Síntese (Texto do despacho) \"[...] AUTORIZO, com fundamento no artigo 75, inciso II da Lei 14.133/21, a contratação direta, por dispensa de licitação, da seguinte pessoa jurídica de direito privado:HGX CAPITAL E SERVICOS LTDA, inscrita",
+        "value": 50490.0,
+        "flags": [
+          "sem licitação"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?QFrSoeb3XV-mnVcF3VTMS7IRYCkp5a-PPRi60uB3UCwfQU0zKxpFo476yD9cAYYBPABLjaCURgHIyvSbxYJpGnX9BmLul-npxiROYrqwfWHzJYU-oR4HIYuLXEtq7C7h"
+      },
+      {
+        "org": "Empresa de Tecnologia da Informação e Comunicação do Município de São Paulo",
+        "kind": "contrato",
+        "contractor": "TOTVS S.A",
+        "object": "AQUISIÇÃO DE 13 (TREZE) LICENÇAS DE CESSÃO DE DIREITO DE USO (CDU FULL TOTVS TRAD), ACOMPANHADAS DE 13 (TREZE) LICENÇAS TOTVS TEC USER, DESTINADAS À AMPLIAÇÃO DA CAPACIDADE DE ACESSO E UTILIZAÇÃO DO SISTEMA ERP TOTVS PROTHEUS NO AMBIENTE DA PRODAM",
+        "value": 276041.09,
+        "flags": [
+          "sem licitação"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?b5vOlgRaYms-xsn7qyGLnbn_Hdd3a9ngrTuQRE5cjxdiELAA_mKwcKFf8IDEnkc7NnERa_O474mz60lsVSfzcDEezR9sbSL_IhXgNx_Rh-o5OWeCZ-22pZ8kAoN8uzw0"
+      },
+      {
+        "org": "Empresa de Tecnologia da Informação e Comunicação do Município de São Paulo",
+        "kind": "contrato",
+        "contractor": "CLARO S.A",
+        "object": "PRESTAÇÃO DE SERVIÇOS DE SOC (SECURITY OPERATIONS CENTER), SIEM (SECURITY INFORMATION AND EVENT MANAGEMENT), SERVIÇO TÉCNICO ESPECIALIZADO, DE FORMA EMERGENCIAL",
+        "value": 931319.82,
+        "flags": [
+          "emergencial",
+          "sem licitação"
+        ],
+        "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?gvH-Rxv90zxWlC2gJhbCPSxbKudBwbu9Fn1ZsbKe6tD7ULXtXud0CdbpST21kwmBW98vYp2eqNpwwezxO6lv8zmS_KaY_FfpG9z9SSpR0DczdNxTEAbqpajP1M0MMNKN"
+      }
+    ],
+    "date": "04/12/2026",
+    "url": "https://diariooficial.prefeitura.sp.gov.br/md_epubli_controlador.php?acao=edicao_consultar&dta=04%2F12%2F2026",
+    "tenders": 53
+  },
+  "date": "2026-12-04",
+  "date_label": "Sexta, 4 de dezembro de 2026",
+  "status": "rascunho",
+  "agenda_source_url": "https://www.saopaulo.sp.leg.br/audienciaspublicas/",
+  "checks": []
+}
