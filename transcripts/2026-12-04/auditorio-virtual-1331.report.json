@@ -1,0 +1,46 @@
+{
+  "title": "Jornal da Câmara: relatório propõe que Prefeitura assuma calçadas, CPI dos Devedores aprova nove requerimentos e Smart Sampa ganha central",
+  "body_name": "Jornal da Câmara (Rede Câmara São Paulo)",
+  "kind": "outro",
+  "newsworthy": true,
+  "summary": [
+    "A transmissão é uma edição do Jornal da Câmara, com reportagens sobre atividades da Casa, e não uma reunião de comissão ou sessão. A Comissão de Trânsito, Transporte, Mobilidade Urbana e Atividade Econômica aprovou o relatório final da Subcomissão de Calçadas e Mobilidade a Pé, com base em 12 reuniões. O texto defende que a responsabilidade pelas calçadas passe dos proprietários dos imóveis para a Prefeitura, de forma gradual. Também propõe coordenação permanente entre os órgãos municipais, priorização de vias em regiões vulneráveis, revisão das leis e previsão de recursos no orçamento.",
+    "A CPI dos Devedores aprovou nove requerimentos para convocar empresas que devem tributos ao município. A reportagem diz que a medida busca garantir o depoimento de representantes que não têm comparecido. A vereadora Janaína Pascoal (grafia a confirmar) apresentou cinco requerimentos e pediu diligência da CPI no hospital e maternidade Salvalus (grafia a confirmar), do grupo Rede Vida (grafia a confirmar). Ela citou mortes de bebês e de uma médica no hospital. A reportagem não informa o resultado desses cinco requerimentos. O presidente da CPI, que não é nomeado, citou valores arrecadados desde o início dos trabalhos e o programa Fique em Dia.",
+    "O presidente da Câmara, Ricardo Teixeira (União Brasil), participou da inauguração da Central de Inteligência da Cidade, do programa Smart Sampa, na Praça Pedro Lessa. O espaço terá duas centrais de monitoramento e ficará aberto 24 horas para visitação. A reportagem informa que o sistema tem 50 mil câmeras, sendo 20 mil próprias e 30 mil da rede privada. Usa inteligência artificial e reconhecimento facial.",
+    "O programa também registrou o evento dos 10 anos do Fórum de Educação Integral, a homenagem a conselheiros tutelares, o lançamento do livro \"Vossa Excelência à Memória\" (118 entrevistas) e a agenda do dia: audiência da Comissão de Defesa dos Direitos da Criança, do Adolescente e da Juventude às 15h, e o Prêmio Celso Athayde às 19h."
+  ],
+  "decisions": [
+    "Comissão de Trânsito, Transporte, Mobilidade Urbana e Atividade Econômica aprovou o relatório final da Subcomissão de Calçadas e Mobilidade a Pé.",
+    "CPI dos Devedores aprovou nove requerimentos para convocar empresas que devem tributos ao município.",
+    "Vereadora Janaína Pascoal (grafia a confirmar) apresentou cinco requerimentos e pediu diligência da CPI no hospital e maternidade citado; a transcrição não informa o resultado.",
+    "Relatório da subcomissão recomenda ao Executivo a municipalização gradual das calçadas e a previsão de recursos no orçamento."
+  ],
+  "quotes": [
+    {
+      "speaker": "não identificado (fala sobre o relatório das calçadas)",
+      "t": "00:01:28",
+      "text": "vão levar 280 anos para a gente poder requalificar todas as calçadas, isso é inadmissível, mas são 7 bilhões de reais."
+    },
+    {
+      "speaker": "Janaína Pascoal, vereadora (grafia a confirmar)",
+      "t": "00:07:54",
+      "text": "Eu conectei essa negativa em vir aqui prestar depoimento com um episódio horroroso de filme de terror."
+    },
+    {
+      "speaker": "não identificado (apresentado como presidente, provavelmente da CPI)",
+      "t": "00:08:58",
+      "text": "Nesses 16 dias de Fique em Dia, já foram arrecadados 145 milhões."
+    },
+    {
+      "speaker": "não identificado",
+      "t": "00:04:41",
+      "text": "E fica o convite, aqui vai ficar aberto 24 horas, fica o convite para todo mundo."
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Auditório Virtual 1",
+  "started": "2026-12-04T13:31:18-03:00",
+  "ended": "2026-12-04T13:58:15-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-04/auditorio-virtual-1331.md",
+  "cut_at_window_end": false
+}
