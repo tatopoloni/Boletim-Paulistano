@@ -113,3 +113,16 @@ def test_latest_edition_skips_special_editions():
     pages.pop("01%2F12"); pages["27%2F11"] = art * 60
     day, _ = diario.fetch_latest_edition(datetime(2026, 12, 1), session=S())
     assert day.day == 27
+
+
+def test_cut_off_reply_is_retried():
+    from boletim import draft
+    good = SimpleNamespace(stop_reason="tool_use", content=[SimpleNamespace(type="tool_use", name=draft.TOOL["name"], input={"lead": {}})])
+    cut = SimpleNamespace(stop_reason="max_tokens", content=good.content)
+    replies = iter([cut, good])
+    client = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: next(replies)))
+    msg = draft.ask(client, model="x")
+    import pytest
+    with pytest.raises(ValueError):
+        draft.extract(msg)
+    assert draft.extract(draft.ask(client, model="x")) == {"lead": {}}

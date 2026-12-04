@@ -203,11 +203,24 @@ def check(edition: dict, allowed_urls: set[str]) -> list[str]:
 
 
 def extract(msg) -> dict:
+    if getattr(msg, "stop_reason", None) == "max_tokens":
+        raise ValueError("reply cut off at the length limit")
     for b in msg.content:
         if getattr(b, "type", "") == "tool_use" and b.name == TOOL["name"]:
             return dict(b.input)
     text = "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "text") == "text")
     return parse_json(text)
+
+
+MAX_TOKENS = 48000   # busy days (20+ Council posts, hundreds of contracts) ran past 16k and lost sections
+
+
+def ask(client, **kw):
+    """Long replies must be streamed (the SDK refuses big non-streamed requests)."""
+    if hasattr(client.messages, "stream"):
+        with client.messages.stream(**kw) as stream:
+            return stream.get_final_message()
+    return client.messages.create(**kw)
 
 
 def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None, meetings: list[dict] | None = None,
@@ -218,7 +231,7 @@ def draft_edition(date_label: str, posts: list[dict], agenda: dict, client=None,
     messages = [{"role": "user", "content": build_prompt(date_label, posts, agenda, meetings, city)}]
     last_error = None
     for _ in range(2):  # one retry
-        msg = client.messages.create(model=MODEL, max_tokens=16000, system=SYSTEM, tools=[TOOL], messages=messages)
+        msg = ask(client, model=MODEL, max_tokens=MAX_TOKENS, system=SYSTEM, tools=[TOOL], messages=messages)
         try:
             edition = extract(msg)
             break
