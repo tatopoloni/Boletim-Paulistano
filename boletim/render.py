@@ -42,6 +42,7 @@ h1{font-size:clamp(30px,3.6vw,44px);line-height:1.06;letter-spacing:-.02em;margi
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:0 24px;border-block:1px solid var(--rule);margin:0 0 20px}
 .figs div{padding:12px 0;min-width:0}
 .figs strong{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;overflow-wrap:anywhere;margin-bottom:4px}
+.mais{margin:20px 0 0;font-weight:600}.mais a{color:var(--red)}
 .arq{background:var(--tint,rgba(127,127,127,.12));border-left:3px solid var(--red);padding:8px 12px;margin:0 0 12px;font-size:14px}
 .figs span{font-size:14px;color:var(--soft)}
 .serif{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.6}
@@ -283,15 +284,110 @@ def fill_from_archive(ed: dict, older: list[dict]) -> dict:
     return ed
 
 
-def archive_note(html: str, date: str | None) -> str:
+def archive_note(html: str, date: str | None, base: str = "") -> str:
     if not html or not date:
         return html
     note = (f'<p class="arq">Nada novo nesta seção hoje. Abaixo, o que saiu na edição de '
-            f'<a href="edicoes/{e(date)}.html">{e(day_label(date))}</a>.</p>')
+            f'<a href="{base}edicoes/{e(date)}.html">{e(day_label(date))}</a>.</p>')
     return html.replace("</h2>", "</h2>" + note, 1)
 
 
-def render(ed, alerta: dict | None = None):
+def story_html(s: dict) -> str:
+    return (f'<article class="s"><p class="kick">{e(s.get("kicker", ""))}</p><h3>{e(s["title"])}</h3>'
+            f'<div class="serif"><p>{e(s["body"] if isinstance(s["body"], str) else " ".join(s["body"]))}</p></div>'
+            f'<a class="src" href="{e(s["source_url"])}">Fonte: {e(s.get("source") or "Câmara Municipal")}</a>'
+            + (f' · <a class="src" href="{e(s["doc_url"])}">Ato no Diário Oficial</a>' if s.get("doc_url") else "")
+            + '</article>')
+
+
+# ---- Section archives: every earlier day's items for one section, newest first ----
+SECTIONS = {   # id: (title, intro)
+    "camara": ("Câmara e Prefeitura", "Reportagens das edições anteriores sobre a Câmara Municipal e a Prefeitura."),
+    "pela": ("Pela cidade", "Novos negócios, mesas na calçada, leis e fechamentos publicados no Diário Oficial."),
+    "cidade": ("Trânsito, obras e chuva", "Avisos de trânsito, obras e chuva das edições anteriores. Podem estar desatualizados."),
+    "dinheiro": ("Dinheiro público", "Contratos e licitações destacados nas edições anteriores."),
+    "vigilancia": ("Fiscalização sanitária", "Estabelecimentos citados pela Vigilância Sanitária nas edições anteriores."),
+}
+
+
+def contracts_table(rows: list[dict]) -> str:
+    body = "".join(f'<tr><td>{e(c["org"])}</td><td>{e(c["contractor"] or "—")}</td><td>{e(c["object"][:160] + ("…" if len(c["object"]) > 160 else ""))}</td>'
+                   f'<td class="v"><a href="{e(c["url"])}">{brl(c["value"])}</a></td></tr>' for c in rows)
+    return ('<div class="tbl"><table class="stack"><thead><tr><th>Órgão</th><th>Contratada</th><th>Objeto</th><th>Valor</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div>') if body else ""
+
+
+def health_rows(items: list[dict]) -> str:
+    rows = "".join(f'<tr><td><b>{e(i["business"])}</b></td><td>{e(i["address"] or "—")}</td><td>{e(i["unit"])}</td>'
+                   f'<td>{e(", ".join(i["actions"]))}</td><td><a href="{e(i["url"])}">Ato</a></td></tr>' for i in items)
+    return ('<div class="tbl"><table class="stack"><thead><tr><th>Estabelecimento</th><th>Endereço</th><th>Região</th><th>Ação</th><th></th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>') if rows else ""
+
+
+def section_day(sec: str, ed: dict) -> str:
+    """One edition's content for one section, or "" if it had none."""
+    if sec == "camara":
+        lead = dict(ed["lead"], body=" ".join(ed["lead"]["body"])) if ed.get("lead") else None
+        items = ([lead] if lead else []) + (ed.get("stories") or [])
+        return f'<div class="grid">{"".join(story_html(x) for x in items)}</div>' if items else ""
+    if sec == "pela":
+        items = ed.get("pela_cidade") or []
+        return f'<ul class="city">{city_items(items, "Diário Oficial da Cidade")}</ul>' if items else ""
+    if sec == "cidade":
+        return f'<ul class="city">{city_items(ed["cidade"])}</ul>' if ed.get("cidade") else ""
+    if sec == "dinheiro":
+        items = ed.get("dinheiro") or []
+        lis = f'<ul class="city">{city_items(items, "Diário Oficial da Cidade")}</ul>' if items else ""
+        return contracts_table((ed.get("dinheiro_resumo") or {}).get("top", [])) + lis
+    return health_rows((ed.get("vigilancia") or {}).get("items", []))
+
+
+def more_link(sec: str, base: str = "") -> str:
+    return f'<p class="mais"><a href="{base}arquivo/{sec}.html">Leia mais de {e(SECTIONS[sec][0])} em dias anteriores →</a></p>'
+
+
+def add_more(html: str, sec: str, has_archive: set, base: str) -> str:
+    if not html or sec not in has_archive:
+        return html
+    return html[:html.rindex("</section>")] + more_link(sec, base) + "</section>"
+
+
+def shell(title: str, body: str, base: str, nav: str = "", top: str = "") -> str:
+    stripe = "".join(f'<i style="background:{c};flex:{w}"></i>' for c, w in FLAG_STRIPE)
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script>try{{const t=localStorage.getItem("bp-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<style>{CSS}</style></head><body>
+{top}
+<div class="stripe" aria-hidden="true">{stripe}</div>
+<header class="mast"><div class="wrap mrow">
+<div><p class="name"><a href="{base}index.html" style="color:inherit;text-decoration:none">Boletim <b>Paulistano</b></a></p><p class="tag">{e(TAGLINE)}</p></div>
+<div class="mright"><nav aria-label="Seções">{nav}</nav>{THEME_BUTTON}</div>
+</div></header>
+{body}
+<footer><div class="wrap">{SITE_NAME} · São Paulo · Projeto independente, sem vínculo com a Câmara ou a Prefeitura.</div></footer>
+{THEME_SCRIPT}
+</body></html>"""
+
+
+def archive_page(sec: str, editions: list[dict]) -> str:
+    title, intro = SECTIONS[sec]
+    days = "".join(
+        f'<section class="sec"><h2>{e(ed["date_label"])}</h2>{html}'
+        f'<p class="mais"><a href="../edicoes/{e(ed["date"])}.html">Ver a edição completa deste dia →</a></p></section>'
+        for ed in sorted(editions, key=lambda x: x["date"], reverse=True)
+        if (html := section_day(sec, ed)))
+    nav = '<a href="../index.html">Edição de hoje</a>' + "".join(
+        f'<a href="{k}.html"{" aria-current=page" if k == sec else ""}>{e(v[0])}</a>' for k, v in SECTIONS.items())
+    body = (f'<main class="wrap"><section class="sec"><p class="kick">Arquivo</p><h1 style="margin:0 0 8px">{e(title)}</h1>'
+            f'<p class="note">{e(intro)}</p></section>{days}</main>')
+    return shell(f"{title}: arquivo · {SITE_NAME}", body, "../", nav)
+
+
+def render(ed, alerta: dict | None = None, archive: set = frozenset(), base: str = ""):
     lead = ed["lead"]
     figs = "".join(f'<div><strong>{e(f["value"])}</strong><span>{e(f["label"])}</span></div>' for f in ed.get("figures", []))
     lead_body = "".join(f"<p>{e(p)}</p>" for p in lead["body"])
@@ -305,22 +401,18 @@ def render(ed, alerta: dict | None = None):
             f'<span><span class="w">{e(a["what"])}</span><span class="m">{e(a["body"])} · {e(a["where"])}</span></span></li>'
         )
 
-    stories = "".join(
-        f'<article class="s"><p class="kick">{e(s["kicker"])}</p><h3>{e(s["title"])}</h3>'
-        f'<div class="serif"><p>{e(s["body"])}</p></div>'
-        f'<a class="src" href="{e(s["source_url"])}">Fonte: {e(s.get("source") or "Câmara Municipal")}</a>'
-        + (f' · <a class="src" href="{e(s["doc_url"])}">Ato no Diário Oficial</a>' if s.get("doc_url") else "")
-        + '</article>'
-        for s in ed.get("stories", [])
-    )
+    stories = "".join(story_html(x) for x in ed.get("stories", []))
     arq = ed.get("_arquivo", {})
     town, city = town_html(ed.get("pela_cidade", []), ed.get("licencas_resumo")), city_html(ed.get("cidade", []))
-    town = archive_note(town, arq.get("pela"))
+    town = add_more(archive_note(town, arq.get("pela")), "pela", archive, base)
+    city = add_more(city, "cidade", archive, base)
     links = [("hoje", "Hoje"), ("semana", "A semana na Câmara")]
     links += [("pela", "Pela cidade")] if town else []
     links += [("cidade", "Trânsito e chuva")] if city else []
     money, health = money_html(ed.get("dinheiro", []), ed.get("dinheiro_resumo")), health_html(ed.get("vigilancia"))
-    money, health = archive_note(money, arq.get("dinheiro")), archive_note(health, arq.get("vigilancia"))
+    money = add_more(archive_note(money, arq.get("dinheiro")), "dinheiro", archive, base)
+    health = add_more(archive_note(health, arq.get("vigilancia")), "vigilancia", archive, base)
+    camara_more = more_link("camara", base) if "camara" in archive else ""
     links += [("dinheiro", "Dinheiro público")] if money else []
     links += [("vigilancia", "Fiscalização")] if health else []
     links += [("camara", "Câmara e Prefeitura"), ("como", "Como é feito")]
@@ -375,6 +467,7 @@ def render(ed, alerta: dict | None = None):
 <section class="sec" id="camara">
 <h2>Câmara e Prefeitura</h2>
 <div class="grid">{stories}</div>
+{camara_more}
 </section>
 </main>
 <section class="how" id="como"><div class="wrap">
@@ -401,10 +494,15 @@ def main(data_path, out_dir):
     alerta = json.loads(live.read_text(encoding="utf-8")) if live.exists() else None
     out = Path(out_dir)
     (out / "edicoes").mkdir(parents=True, exist_ok=True)
-    (out / "index.html").write_text(render(ed, alerta), encoding="utf-8")
-    (out / "edicoes" / f'{ed["date"]}.html').write_text(render(raw), encoding="utf-8")   # archive: no live banner
+    past = [o for o in older if o["date"] < ed["date"]]
+    has_archive = {sec for sec in SECTIONS if any(section_day(sec, o) for o in past)}
+    (out / "arquivo").mkdir(exist_ok=True)
+    for sec in has_archive:
+        (out / "arquivo" / f"{sec}.html").write_text(archive_page(sec, past), encoding="utf-8")
+    (out / "index.html").write_text(render(ed, alerta, has_archive), encoding="utf-8")
+    (out / "edicoes" / f'{ed["date"]}.html').write_text(render(raw, archive=has_archive, base="../"), encoding="utf-8")
     for o in older:   # every past edition keeps its own page
-        (out / "edicoes" / f'{o["date"]}.html').write_text(render(o), encoding="utf-8")
+        (out / "edicoes" / f'{o["date"]}.html').write_text(render(o, archive=has_archive, base="../"), encoding="utf-8")
     print(f"wrote {out/'index.html'}")
 
 

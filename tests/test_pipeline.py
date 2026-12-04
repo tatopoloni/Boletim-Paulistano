@@ -126,3 +126,18 @@ def test_cut_off_reply_is_retried():
     with pytest.raises(ValueError):
         draft.extract(msg)
     assert draft.extract(draft.ask(client, model="x")) == {"lead": {}}
+
+
+def test_section_archives(tmp_path):
+    import shutil
+    for f in ["2026-11-30.json", "2026-12-01.json"]:
+        shutil.copy(f"data/{f}", tmp_path / f)
+    render.main(tmp_path / "2026-12-01.json", tmp_path / "site")
+    site = tmp_path / "site"
+    front = (site / "index.html").read_text(encoding="utf-8")
+    assert 'href="arquivo/pela.html"' in front and 'href="arquivo/camara.html"' in front
+    pela = (site / "arquivo" / "pela.html").read_text(encoding="utf-8")
+    assert "Praça 18 de Maio" in pela and "Origens Veredas" not in pela   # past days only, not today
+    assert '../edicoes/2026-11-30.html' in pela
+    old = (site / "edicoes" / "2026-11-30.html").read_text(encoding="utf-8")
+    assert 'href="../arquivo/pela.html"' in old
