@@ -1,0 +1,31 @@
+{
+  "title": "Salão Nobre da Câmara recebe solenidade de entrega de medalhas e comendas da ICBRAS",
+  "body_name": "Solenidade da Associação Internacional de Comendas e Honrarias (ICBRAS/AICI-Bras) no Salão Nobre",
+  "kind": "solenidade",
+  "newsworthy": false,
+  "summary": [
+    "O Salão Nobre da Câmara Municipal de São Paulo sediou uma solenidade da Associação Internacional de Comendas e Honrarias (ICBRAS, na grafia da transcrição). A mesa de honra reuniu magistrados, promotor, representantes da segurança pública e o presidente da entidade, comendador Cleilton de Araújo Fiuza. Houve execução do Hino Nacional.",
+    "Fizeram uso da palavra o presidente da associação, um desembargador, um juiz, um promotor, o comandante-geral da Guarda Civil Metropolitana, a presidente regional dos Consegs, um sargento da PM e o secretário municipal de saúde de Ubatuba. Os discursos foram de agradecimento e de elogio à iniciativa. Um dos oradores saudou o vereador Silvinho Leite (grafia a confirmar).",
+    "Em seguida, a cerimonialista chamou os homenageados, primeiro os integrantes da mesa e depois grupos maiores de guardas civis, policiais, advogados, jornalistas, médicos, empresários e parlamentares de outras cidades. Receberam medalhas e certificados de reconhecimento. Houve também posse de novos representantes da entidade, inclusive do Paraguai e de São Paulo.",
+    "Nas considerações finais, Fiuza disse que mais de 25 pessoas não puderam comparecer e que a lista foi refeita. Segundo ele, por isso não foram entregues as medalhas Mérito Penal, Mérito Polícia Militar, Mérito Humanitário e Mérito Global da Proteção à Criança e ao Adolescente. A transcrição tem longos trechos só com legendas repetidas e nomes que podem estar mal grafados."
+  ],
+  "decisions": [],
+  "quotes": [
+    {
+      "speaker": "Comendador Cleilton de Araújo Fiuza, presidente da ICBRAS",
+      "text": "Peço perdão aqui porque estava tudo organizado, mas nós tivemos mais de 25 pessoas que não puderam comparecer.",
+      "t": "01:46:16"
+    },
+    {
+      "speaker": "Jairo Chabari Berry (grafia a confirmar), comandante-geral da Guarda Civil Metropolitana de São Paulo",
+      "text": "Conte sempre com a Guarda Civil Metropolitana de São Paulo,",
+      "t": "01:13:31"
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Salão Nobre",
+  "started": "2026-12-04T18:21:46-03:00",
+  "ended": "2026-12-04T20:39:36-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-04/salao-nobre-presidente-joao-brasil-vita-1821.md",
+  "cut_at_window_end": false
+}

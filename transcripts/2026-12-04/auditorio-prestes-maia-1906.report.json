@@ -1,0 +1,40 @@
+{
+  "title": "Câmara faz solenidade pelos 10 anos do Instituto Federal de São Miguel Paulista; campus pede mais espaço",
+  "body_name": "Solenidade em homenagem aos 10 anos do Instituto Federal de São Paulo, campus São Miguel Paulista (Auditório Prestes Maia)",
+  "kind": "solenidade",
+  "newsworthy": false,
+  "summary": [
+    "A Câmara Municipal realizou, por iniciativa do vereador Hélio Rodrigues (PT), solenidade pelos 10 anos do campus São Miguel Paulista do Instituto Federal de São Paulo. Hélio Rodrigues conduziu a sessão e anunciou que, no ano que vem, a Casa entregará uma salva de prata ao instituto, em sessão no próprio campus. Compuseram a mesa o vereador João Ananias, o diretor-geral Altair Aparecido de Oliveira Filho, o ex-diretor Luiz Fernando de Freitas Camargo, Manuel Romão de Souza, o pró-reitor Adalto Mazalo Ozaki (grafia a confirmar), que representou o reitor Silmário, e lideranças estudantis.",
+    "O diretor Altair apresentou a história do campus, que nasceu como centro de referência em 2016, começou a funcionar em 2018 com 80 alunos e passou de campus avançado a pleno em janeiro de 2025. Disse que o campus foi a escola pública da capital com a melhor nota do Enem em 2024 e que a maioria dos alunos são mulheres. Informou que o campus pretende dobrar de 400 para 800 matrículas, com novos cursos a partir de 2027. O principal problema citado foi o espaço: cerca de 2.900 m². A direção pediu ao MEC a compra de terrenos vizinhos ou o uso de áreas ociosas, como antigas áreas da Sabesp e da Indúza (grafia a confirmar).",
+    "Luiz Fernando e Manuel Romão relembraram a mobilização que transformou o centro de referência em campus, com apoio da Prefeitura na gestão Haddad e de parlamentares. Os presidentes do Grêmio Estudantil Elza Soares, Pietro Gabriel Xavier Cândido, e da União Estadual dos Estudantes, Wesley Gabriel Silva, cobraram alimentação estudantil e mais recursos para os institutos. Wesley convocou os estudantes para um ato no dia 13, no MASP. Dois ex-alunos, Lucas Lima e Cailane Abreu Silva Alexandre, deram depoimentos. A solenidade foi encerrada com entrega de lembranças pelo diretor Altair e foto coletiva."
+  ],
+  "decisions": [],
+  "quotes": [
+    {
+      "speaker": "Altair Aparecido de Oliveira Filho, diretor-geral do campus São Miguel Paulista",
+      "text": "A gente, no ano 2024, foi a escola pública da cidade de São Paulo com a melhor nota do Enem.",
+      "t": "00:19:03"
+    },
+    {
+      "speaker": "Altair Aparecido de Oliveira Filho, diretor-geral do campus São Miguel Paulista",
+      "text": "Daria uma pichincha em torno de uns 10, 20 milhões, o que não é muito para o MEC.",
+      "t": "00:25:11"
+    },
+    {
+      "speaker": "Hélio Rodrigues, vereador (PT)",
+      "text": "ano que vem nós vamos entregar para o Instituto Federal de São Miguel Paulista uma honraria aqui da casa, uma salva de prata para o Instituto Federal",
+      "t": "00:08:08"
+    },
+    {
+      "speaker": "Lucas Lima, ex-aluno do curso técnico em produção audiovisual",
+      "text": "as marmitas do Instituto Federal salvaram minha vida.",
+      "t": "01:11:46"
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Auditório Prestes Maia",
+  "started": "2026-12-04T19:06:38-03:00",
+  "ended": "2026-12-04T20:29:32-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-04/auditorio-prestes-maia-1906.md",
+  "cut_at_window_end": false
+}

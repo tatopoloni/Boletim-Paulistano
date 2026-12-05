@@ -1,0 +1,36 @@
+{
+  "title": "Abrace celebra 201 anos de D. Pedro II na Câmara, empossa quatro acadêmicos e entrega medalhas",
+  "body_name": "Solenidade da Academia Brasileira de Ciências, Artes, História e Literatura (Abrace) – Sala Sérgio Vieira de Mello, Palácio Anchieta",
+  "kind": "solenidade",
+  "newsworthy": false,
+  "summary": [
+    "A Abrace realizou, na Sala Sérgio Vieira de Mello, solenidade em comemoração aos 201 anos do nascimento de D. Pedro II. O evento teve apoio e proposição da vereadora Sandra Santana (MDB). A presidente da academia, Valdirene Moraes Chelala, abriu a cerimônia, que teve hino nacional, linha do tempo sobre o Império, vídeo institucional da academia e falas sobre o legado do imperador na ciência, na fotografia e na Biblioteca Nacional.",
+    "Foram empossados quatro novos acadêmicos: Eric de Castro Ramos (cadeira 107, Ciências Humanas), Cassiano Carlos Escudeiro (cadeira 91, Ciências Exatas), Ricardo Benetti de Araújo (cadeira 108, Ciências Humanas) e Daiane Marciano de Oliveira Castro (cadeira 203, Ciências Jurídicas). Cada um leu o juramento acadêmico.",
+    "A academia entregou ainda medalhas e comendas: Homens de Honra, Mérito da Misericórdia, Ordem do Mérito Ada Pellegrini Grinover, Comenda Marechal Deodoro da Fonseca e Medalha Cívica aos três soldados brasileiros que resistiram em Montese, na Itália. Também houve título de doutor honoris causa em Ciências Jurídicas, concedido a Aur Santucci (grafia a confirmar), e certificado de embaixador internacional da Ordem Templária a um acadêmico. A Mobiú e a Conduza homenagearam a presidente e o acadêmico Jansen Marcial Ribeiro.",
+    "A presidente declarou encerrada a solenidade. Ela disse que foi a última do ano em São Paulo e citou eventos no Rio de Janeiro, em Niterói e em Brasília, no dia 15. Não houve votação nem debate legislativo. A transcrição tem longos trechos sem fala, apenas com legendas automáticas."
+  ],
+  "decisions": [],
+  "quotes": [
+    {
+      "speaker": "Valdirene Moraes Chelala, presidente da Abrace (identificação pelo contexto)",
+      "text": "Agradeço a Câmara Municipal de São Paulo pelo acolhimento nesta sala, Sérgio Vieira de Mello.",
+      "t": "01:08:35"
+    },
+    {
+      "speaker": "Apresentador da cerimônia (não identificado)",
+      "text": "Em 1885, a Lei dos Sexagenários estabeleceu a libertação de pessoas escravizadas idosas sobre condições específicas.",
+      "t": "01:27:03"
+    },
+    {
+      "speaker": "Apresentador da cerimônia (não identificado)",
+      "text": "Nossa última solenidade do ano aqui em São Paulo. Ainda temos a semana que vem no Rio de Janeiro, em Niterói, e no dia 15, em Brasília.",
+      "t": "02:34:41"
+    }
+  ],
+  "dropped_quotes": 0,
+  "room_name": "Sala Sérgio Vieira de Mello",
+  "started": "2026-12-04T18:05:37-03:00",
+  "ended": "2026-12-04T20:43:03-03:00",
+  "transcript_url": "https://github.com/tatopoloni/Boletim-Paulistano/blob/main/transcripts/2026-12-04/sala-sergio-vieira-de-mello-sala-1805.md",
+  "cut_at_window_end": false
+}
