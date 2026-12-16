@@ -1,8 +1,22 @@
 {
-  "active": false,
-  "checked": "2026-11-28T12:53-03:00",
-  "points": 0,
-  "impassable": 0,
-  "streets": [],
-  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=28/11/2026"
+  "active": true,
+  "checked": "2026-12-16T11:55-03:00",
+  "points": 21,
+  "impassable": 11,
+  "streets": [
+    "AV NSRA DO O (Casa Verde)",
+    "R CHICO PONTES (Vila Maria/ Vila Guilherme)",
+    "AV OTAVIANO ALVES DE LIMA (Pirituba/Jaraguá)",
+    "R GLICERIO (Sé)",
+    "R TEIXEIRA LEITE (Sé)",
+    "AV PRES CASTELO BRANCO (Sé)",
+    "R TEIXEIRA LEITE (Sé)",
+    "AV JULES RIMET (Butantã)"
+  ],
+  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16/12/2026",
+  "bulletin": {
+    "title": "Término do estado de Alerta para transbordamentos de córregos em algumas subprefeituras. Cidade Permanece em atenção para alagamentos",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56724",
+    "published": "2026-12-16T10:57-03:00"
+  }
 }
