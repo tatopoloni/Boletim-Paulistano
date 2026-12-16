@@ -1,22 +1,22 @@
 {
   "active": true,
-  "checked": "2026-12-16T11:55-03:00",
-  "points": 21,
-  "impassable": 11,
+  "checked": "2026-12-16T19:35-03:00",
+  "points": 9,
+  "impassable": 5,
   "streets": [
-    "AV NSRA DO O (Casa Verde)",
-    "R CHICO PONTES (Vila Maria/ Vila Guilherme)",
-    "AV OTAVIANO ALVES DE LIMA (Pirituba/Jaraguá)",
-    "R GLICERIO (Sé)",
-    "R TEIXEIRA LEITE (Sé)",
+    "AV MORVAN DIAS DE FIGUEIREDO (Santana)",
     "AV PRES CASTELO BRANCO (Sé)",
-    "R TEIXEIRA LEITE (Sé)",
-    "AV JULES RIMET (Butantã)"
+    "PC ALFREDO GOMES (Butantã)",
+    "AV PDE LEBRET (Butantã)",
+    "MARGINAL TIETE CBAS CENTRAL (Lapa)",
+    "MARGINAL PINHEIROS INTCB (Pinheiros)",
+    "RUA DR FRANCISCO MUNHOZ FILHO (Itaim Paulista)",
+    "AVENIDA AIRTON PRETINI (Penha)"
   ],
   "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16/12/2026",
   "bulletin": {
-    "title": "Término do estado de Alerta para transbordamentos de córregos em algumas subprefeituras. Cidade Permanece em atenção para alagamentos",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56724",
-    "published": "2026-12-16T10:57-03:00"
+    "title": "Novas áreas de chuva se deslocam para a capita paulista. Estado de atenção permanece",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56730",
+    "published": "2026-12-16T18:13-03:00"
   }
 }
