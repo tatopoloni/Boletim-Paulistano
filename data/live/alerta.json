@@ -1,22 +1,13 @@
 {
   "active": true,
-  "checked": "2026-12-16T23:53-03:00",
-  "points": 12,
-  "impassable": 8,
-  "streets": [
-    "R DOMINGOS MARCHETTI (Casa Verde)",
-    "AV MOYSES ROYSEN (Vila Maria/ Vila Guilherme)",
-    "R JOSE BERNARDO PINTO (Vila Maria/ Vila Guilherme)",
-    "AV MORVAN DIAS DE FIGUEIREDO (Santana)",
-    "AV MORVAN DIAS DE FIGUEIREDO (Santana)",
-    "R SERGIO TOMAS (Sé)",
-    "AV MARQ DE SAO VICENTE (Lapa)",
-    "AV DAS NACOES UNIDAS (Pinheiros)"
-  ],
-  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16/12/2026",
+  "checked": "2026-12-17T06:36-03:00",
+  "points": 0,
+  "impassable": 0,
+  "streets": [],
+  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=17/12/2026",
   "bulletin": {
-    "title": "Fim do estado de atenção na Marginal Tietê às 22h18. Permanece em alerta a Subprefeitura de São Miguel Paulista",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56732",
-    "published": "2026-12-16T22:34-03:00"
+    "title": "Amanhecer com chuviscos e garoa isolada na Capital",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56735",
+    "published": "2026-12-17T05:57-03:00"
   }
 }
