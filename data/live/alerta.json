@@ -1,22 +1,22 @@
 {
   "active": true,
-  "checked": "2026-12-16T19:35-03:00",
-  "points": 9,
-  "impassable": 5,
+  "checked": "2026-12-16T23:53-03:00",
+  "points": 12,
+  "impassable": 8,
   "streets": [
+    "R DOMINGOS MARCHETTI (Casa Verde)",
+    "AV MOYSES ROYSEN (Vila Maria/ Vila Guilherme)",
+    "R JOSE BERNARDO PINTO (Vila Maria/ Vila Guilherme)",
     "AV MORVAN DIAS DE FIGUEIREDO (Santana)",
-    "AV PRES CASTELO BRANCO (Sé)",
-    "PC ALFREDO GOMES (Butantã)",
-    "AV PDE LEBRET (Butantã)",
-    "MARGINAL TIETE CBAS CENTRAL (Lapa)",
-    "MARGINAL PINHEIROS INTCB (Pinheiros)",
-    "RUA DR FRANCISCO MUNHOZ FILHO (Itaim Paulista)",
-    "AVENIDA AIRTON PRETINI (Penha)"
+    "AV MORVAN DIAS DE FIGUEIREDO (Santana)",
+    "R SERGIO TOMAS (Sé)",
+    "AV MARQ DE SAO VICENTE (Lapa)",
+    "AV DAS NACOES UNIDAS (Pinheiros)"
   ],
   "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=16/12/2026",
   "bulletin": {
-    "title": "Novas áreas de chuva se deslocam para a capita paulista. Estado de atenção permanece",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56730",
-    "published": "2026-12-16T18:13-03:00"
+    "title": "Fim do estado de atenção na Marginal Tietê às 22h18. Permanece em alerta a Subprefeitura de São Miguel Paulista",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56732",
+    "published": "2026-12-16T22:34-03:00"
   }
 }
