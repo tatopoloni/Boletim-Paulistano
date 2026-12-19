@@ -1,13 +1,13 @@
 {
   "active": true,
-  "checked": "2026-12-19T16:44-03:00",
+  "checked": "2026-12-19T19:35-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
   "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=19/12/2026",
   "bulletin": {
-    "title": "Toda a Capital paulista em estado de atenção para alagamentos às 14h05",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56758",
-    "published": "2026-12-19T14:16-03:00"
+    "title": "Término dos estados de atenção para alagamentos às 17h10",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56760",
+    "published": "2026-12-19T17:35-03:00"
   }
 }
