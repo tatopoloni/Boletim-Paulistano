@@ -1,13 +1,13 @@
 {
   "active": true,
-  "checked": "2026-12-18T18:03-03:00",
+  "checked": "2026-12-18T21:28-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
   "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=18/12/2026",
   "bulletin": {
-    "title": "Término do Estado de atenção para alagamentos, às 16h04",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56747",
-    "published": "2026-12-18T16:12-03:00"
+    "title": "Término de todos os estados de atenção para alagamentos às 20h52",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56751",
+    "published": "2026-12-18T21:12-03:00"
   }
 }
