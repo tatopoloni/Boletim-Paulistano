@@ -1,13 +1,13 @@
 {
   "active": true,
-  "checked": "2026-12-19T02:39-03:00",
+  "checked": "2026-12-19T08:04-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
   "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=19/12/2026",
   "bulletin": {
-    "title": "Madrugada começa com nebulosidade na Capital",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56752",
-    "published": "2026-12-19T00:08-03:00"
+    "title": "Amanhecer com termômetros em 21ºC",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56754",
+    "published": "2026-12-19T06:06-03:00"
   }
 }
