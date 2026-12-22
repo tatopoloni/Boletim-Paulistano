@@ -1,8 +1,13 @@
 {
-  "active": false,
-  "checked": "2026-12-21T19:58-03:00",
+  "active": true,
+  "checked": "2026-12-22T00:48-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
-  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=21/12/2026"
+  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=22/12/2026",
+  "bulletin": {
+    "title": "Madrugada de terça-feira (22) começa com tempo quente e sem previsão de chuva ",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56778",
+    "published": "2026-12-22T00:00-03:00"
+  }
 }
