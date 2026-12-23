@@ -1,13 +1,13 @@
 {
   "active": true,
-  "checked": "2026-12-23T07:25-03:00",
+  "checked": "2026-12-23T14:31-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
   "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=23/12/2026",
   "bulletin": {
-    "title": "Capital amanhece com elevação das temperaturas ",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56793",
-    "published": "2026-12-23T06:03-03:00"
+    "title": "Manhã de quarta-feira (23) termina com céu nublado, sensação de calor e sem chuvas na cidade",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56795",
+    "published": "2026-12-23T12:16-03:00"
   }
 }
