@@ -1,13 +1,8 @@
 {
-  "active": true,
-  "checked": "2026-12-25T05:52-03:00",
+  "active": false,
+  "checked": "2026-12-25T13:27-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
-  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25/12/2026",
-  "bulletin": {
-    "title": "SP observa 22°C ",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56815",
-    "published": "2026-12-25T03:50-03:00"
-  }
+  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25/12/2026"
 }
