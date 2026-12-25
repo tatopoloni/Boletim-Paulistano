@@ -1,8 +1,13 @@
 {
-  "active": false,
-  "checked": "2026-12-25T13:27-03:00",
+  "active": true,
+  "checked": "2026-12-25T18:30-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
-  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25/12/2026"
+  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25/12/2026",
+  "bulletin": {
+    "title": "Estado de atenção para alagamentos, nas Zonas Norte e Zona Oeste, às 17h23",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56820",
+    "published": "2026-12-25T17:35-03:00"
+  }
 }
