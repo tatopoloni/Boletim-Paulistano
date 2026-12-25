@@ -1,13 +1,13 @@
 {
   "active": true,
-  "checked": "2026-12-24T18:40-03:00",
+  "checked": "2026-12-24T22:55-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
   "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=24/12/2026",
   "bulletin": {
-    "title": "Estado de atenção para alagamentos",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56809",
-    "published": "2026-12-24T17:43-03:00"
+    "title": "Término do estado de atenção para alagamentos, Zona Leste, às 21h28",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56813",
+    "published": "2026-12-24T21:41-03:00"
   }
 }
