@@ -1,13 +1,8 @@
 {
-  "active": true,
-  "checked": "2026-12-25T22:39-03:00",
+  "active": false,
+  "checked": "2026-12-26T04:50-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
-  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25/12/2026",
-  "bulletin": {
-    "title": "Noite de sexta-feira (25) segue com céu nublado e com termômetros em 26ºC",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56822",
-    "published": "2026-12-25T20:33-03:00"
-  }
+  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=26/12/2026"
 }
