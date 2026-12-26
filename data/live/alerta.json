@@ -1,13 +1,13 @@
 {
   "active": true,
-  "checked": "2026-12-25T18:30-03:00",
+  "checked": "2026-12-25T22:39-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
   "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=25/12/2026",
   "bulletin": {
-    "title": "Estado de atenção para alagamentos, nas Zonas Norte e Zona Oeste, às 17h23",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56820",
-    "published": "2026-12-25T17:35-03:00"
+    "title": "Noite de sexta-feira (25) segue com céu nublado e com termômetros em 26ºC",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56822",
+    "published": "2026-12-25T20:33-03:00"
   }
 }
