@@ -1,8 +1,13 @@
 {
-  "active": false,
-  "checked": "2026-12-26T23:26-03:00",
+  "active": true,
+  "checked": "2026-12-27T13:31-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
-  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=26/12/2026"
+  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27/12/2026",
+  "bulletin": {
+    "title": "Término do estado de atenção para alagamento, Zona Norte, às 13h11",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56837",
+    "published": "2026-12-27T13:22-03:00"
+  }
 }
