@@ -1,8 +1,20 @@
 {
-  "active": false,
-  "checked": "2026-12-27T17:57-03:00",
-  "points": 0,
-  "impassable": 0,
-  "streets": [],
-  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27/12/2026"
+  "active": true,
+  "checked": "2026-12-27T21:53-03:00",
+  "points": 6,
+  "impassable": 6,
+  "streets": [
+    "AV ORDEM E PROGRESSO (Casa Verde)",
+    "AV ENG CAETANO ALVARES (Casa Verde)",
+    "AV GAL EDGAR FACO (Pirituba/Jaraguá)",
+    "AV GAL EDGAR FACO (Pirituba/Jaraguá)",
+    "AV MARQ DE SAO VICENTE (Lapa)",
+    "AV MARQ DE SAO VICENTE (Lapa)"
+  ],
+  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=27/12/2026",
+  "bulletin": {
+    "title": "Término do estado de atenção e alerta para alagamentos às 20h58",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56841",
+    "published": "2026-12-27T21:05-03:00"
+  }
 }
