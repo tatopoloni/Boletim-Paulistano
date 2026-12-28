@@ -1,13 +1,8 @@
 {
-  "active": true,
-  "checked": "2026-12-28T04:56-03:00",
+  "active": false,
+  "checked": "2026-12-28T15:53-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
-  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=28/12/2026",
-  "bulletin": {
-    "title": "Tempo segue inalterado em SP",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56843",
-    "published": "2026-12-28T03:10-03:00"
-  }
+  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=28/12/2026"
 }
