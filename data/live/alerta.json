@@ -1,8 +1,13 @@
 {
-  "active": false,
-  "checked": "2026-12-30T15:31-03:00",
+  "active": true,
+  "checked": "2026-12-30T20:58-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
-  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=30/12/2026"
+  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=30/12/2026",
+  "bulletin": {
+    "title": "Noite de quarta-feira (30) começa com céu claro, sem chuvas e com sensação de calor na cidade",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56867",
+    "published": "2026-12-30T18:31-03:00"
+  }
 }
