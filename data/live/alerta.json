@@ -1,13 +1,13 @@
 {
   "active": true,
-  "checked": "2026-12-31T02:59-03:00",
+  "checked": "2026-12-31T11:18-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
   "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=31/12/2026",
   "bulletin": {
-    "title": "Início de madrugada com poucas nuvens e com sensação de calor",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56869",
-    "published": "2026-12-31T00:09-03:00"
+    "title": "Predomínio de sol e temperaturas em rápida elevação na manhã paulistana",
+    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56872",
+    "published": "2026-12-31T08:50-03:00"
   }
 }
