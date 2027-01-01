@@ -1,13 +1,8 @@
 {
-  "active": true,
-  "checked": "2026-12-31T22:51-03:00",
+  "active": false,
+  "checked": "2027-01-01T06:37-03:00",
   "points": 0,
   "impassable": 0,
   "streets": [],
-  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=31/12/2026",
-  "bulletin": {
-    "title": "Fim de noite com variação de nuvens em SP",
-    "url": "https://www.cgesp.org/v3/noticias.jsp?id=56876",
-    "published": "2026-12-31T21:27-03:00"
-  }
+  "flood_url": "https://www.cgesp.org/v3/alagamentos.jsp?dataBusca=01/01/2027"
 }
